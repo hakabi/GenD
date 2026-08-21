@@ -80,20 +80,38 @@ requires empty routes for all of these**, in this order.
 
 | Group | Item | Handler |
 |---|---|---|
-| **Overview** | At a Glance | `glance` |
+| **OVERVIEW** | At a Glance | `glance` |
 | | Risk | `risk` |
 | | Allocation | `allocation` |
 | | Cash Forecast | `cashfc` |
-| **Performance** | Summary | `perf` |
+| **PERFORMANCE** | Summary | `perf` |
 | | Top Funds *(badge: 10)* | `topfunds` |
 | | Bottom Funds | `bottomfunds` |
-| **Models** | Risk Model | `showModel('risk')` |
+| **MODELS** | Risk Model | `showModel('risk')` |
 | | Cash Forecast Model | `showModel('cash')` |
 | | Equity Beta Model | `showModel('beta')` |
-| **Funds** | Public Funds | `publicfunds` |
+| **PORTFOLIO** | Public Funds | `publicfunds` |
 | | Private Funds | `privatefunds` |
 
-Header shows `KSBE IMG · Investment Management Group` and a status chip: `Aloha · Port 3000 · Live`.
+> ⚠️ **Corrected 21 Aug, from the rendered mockup.** Two errors in the first version of this file:
+> the fourth group is **PORTFOLIO**, not "Funds"; and the `Aloha · Port 3000 · Live` chip is in the
+> **sidebar** under the logo, **not** in the header.
+
+**App chrome.** Sidebar: `KSBE IMG` logo + *Investment Management Group* · the green
+`Aloha · Port 3000 · Live` chip · the four nav groups · footer with a user row (`IM` / **IMG Team** /
+*Endowment Portal*) and the **theme switch** (*Dark Mode · ON*).
+
+Top bar, left to right: **Search** · an **individual** user chip (different identity from the sidebar's
+*IMG Team*) · **⬆ Upload** · **+ Fund Setup** · a **sun icon** that is
+`<button aria-label="Settings" onclick="return false;">` — drawn as a sun, labelled Settings, does
+nothing. Page header also carries `Aloha Workbench · <date>`.
+
+🔴 **Upload and Fund Setup have no screens behind them.** The entry points are designed; the
+destinations are not.
+
+**Full detail and the feedback raised on these:**
+[Design Reference](https://gendvn.atlassian.net/wiki/spaces/FINDS/pages/538705921) §4b and
+[Round 1](https://gendvn.atlassian.net/wiki/spaces/FINDS/pages/538574850) items C1, D1, A6.
 
 ## 5. Model sub-tabs
 
