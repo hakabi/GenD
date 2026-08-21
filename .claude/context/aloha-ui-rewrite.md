@@ -5,7 +5,22 @@ KS UAT. **Jira project KS**, Epic **[KS-1102](https://gendvn.atlassian.net/brows
 
 **Sequence:** Program 1 (this) → Program 3 (Postgres, KS-1103) → Program 2 (Airflow, KS-1104).
 
-> **Repository home: [`Aloha Modernization/`](../../Aloha%20Modernization/)** *(created 21 Aug 2026)*.
+> ### 🔴 Confluence is authoritative from 21 Aug 2026
+> This programme's documents live in **Confluence space FINDS**, under *Aloha Modernization* (page `538640385`).
+> **Fetch the live page with `getConfluencePage` before relying on a value.** The repo copy under
+> `Aloha Modernization/` is a **snapshot** and will drift as the team edits pages.
+>
+> | Page | ID |
+> |---|---|
+> | Aloha Modernization *(root)* | `538640385` |
+> | Programme Charter | `538640413` |
+> | Decision Log | `538345474` |
+> | Open Questions | `538345494` |
+> | Design Reference | `538705921` |
+> | Screen Inventory | `538411010` |
+> | Gap Analysis | `538738689` |
+>
+> **Repository snapshot: [`Aloha Modernization/`](../../Aloha%20Modernization/)** *(created 21 Aug 2026)*.
 > Start at its `README.md`, then `Aloha Modernization/00_Program/Program_Charter.md`. Several documents there are deliberate
 > skeletons awaiting an answer — they say so at the top. The epics remain the authority for scope and
 > ticket status; read them directly.

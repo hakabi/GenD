@@ -6,6 +6,12 @@
 **Audience:** PO · dev · QA · KS (the customer).
 **Owner:** BA · **Started:** 20 August 2026
 
+> ### 🔴 Snapshot — Confluence is authoritative
+> Published to **Confluence space FINDS** on 21 Aug 2026 as *[Aloha Modernization](https://gendvn.atlassian.net/wiki/spaces/FINDS/pages/538640385)* — 17 pages.
+> **The team reads, comments and edits there.** These files are the snapshot as published and will
+> drift. Read Confluence for current content; keep this copy for git history and for the
+> `Aloha Modernization/01_UI_Rewrite_KS-1102/source/index.html` handoff, which cannot be attached to a page.
+
 > **New here? Read [`00_Program/Program_Charter.md`](./00_Program/Program_Charter.md) first.** It explains
 > what the three programmes are, how they depend on each other, and what is deliberately out of scope.
 
