@@ -89,3 +89,24 @@ setting you change, and say so.
 - 203 distinct `feature` values; `category` is `default` on all cases
 - Two measured token defects: `--surface-hover` equals `--surface` in light mode (hover invisible in
   Day); `ai` and `duplicate` status pills are byte-identical in both themes
+
+## 7. Ticket conventions
+
+Project **QG**, epic **QG-138**. Shape and budgets: `_ticket-style.md`.
+
+**Acceptance is Gherkin in this pack**, and it is not a style choice — `Harness/QOps_Harness/js/nl-flow.js`
+line 85 (`parseGivenWhenThen`) parses `Given`/`When`/`Then`/`And` into spec `navigate` and `check` steps,
+so a criterion written to the contract pastes into a Harness request and becomes a spec. One that misses
+it falls back to a single untyped `"Primary flow"` blob with no checks.
+
+The contract, in full:
+
+1. **At least two** `Given`/`When`/`Then`/`And` lines, or the parser returns `null`.
+2. `Then` → `check`. `Given` / `When` → `navigate`.
+3. `And` reaches `check` **only** if it contains *verify*, *check*, *confirm*, *assert*, *visible* or
+   *shows*. Write `And the header shows …`, not `And the header has …`.
+
+Use a **decision table** instead of scenarios when a rule must be total over an enum — the Outcome
+derivation covers seven statuses, and a table proves coverage that seven scenarios only imply.
+
+Budget: behavioural story 150–300 words, 3–6 scenarios (cap 8). Past that, split the story.

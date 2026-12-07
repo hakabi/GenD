@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-176 &mdash; A case row opens the case</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--brand);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  .cap.bad{color:var(--danger-fg);background:var(--danger-bg)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td b{color:var(--text)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .note.warn{border-left-color:var(--warn-bd);background:var(--warn-bg)}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .urlbar{display:flex;align-items:center;gap:8px;padding:6px 11px;background:var(--sunken);
+          border-bottom:1px solid var(--border);font-family:"Fira Code",ui-monospace,Consolas,monospace;
+          font-size:10.5px;color:var(--text2)}
+  .urlbar em{font-style:normal;color:var(--brand-text);font-weight:600}
+  .crumb{padding:6px 13px;font-size:10px;color:var(--muted);border-bottom:1px solid var(--border)}
+  .crumb a{color:var(--brand-text);font-weight:600;text-decoration:none}
+  .row{display:grid;grid-template-columns:22px 12px 1fr 78px;gap:10px;padding:7px 13px;align-items:start;
+       border-bottom:1px solid var(--border)}
+  .row.hot{background:var(--brand-subtle);outline:2px solid var(--brand);outline-offset:-2px}
+  .row.dead{opacity:.6}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:3px;display:inline-block}
+  .nm{display:block;font-size:10.5px;font-weight:600;line-height:1.32}
+  .pp{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+  .tg{display:inline-block;font-size:9px;padding:1px 6px;border-radius:var(--r);background:var(--brand-subtle);color:var(--brand-text)}
+  .ix{font-size:9px;color:var(--disabled)}
+  .tabs{display:flex;gap:18px;padding:0 13px;border-bottom:1px solid var(--border)}
+  .tab{padding:7px 0;font-size:11px;color:var(--muted)}
+  .tab.on{color:var(--brand-text);font-weight:650;box-shadow:inset 0 -2px 0 var(--brand)}
+  .arrow{text-align:center;font-size:18px;color:var(--brand-text);margin:8px 0 0}
+  .warnpill{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+            padding:1px 6px;border-radius:var(--r);background:var(--warn-bg);color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-176</span><span class="id">OPENCASE</span></div>
+  <h1>A case row opens the case</h1>
+  <p>The row is the way out of the request and into the catalog. It is a <b>link, not an editor</b> &mdash; this page reads.</p>
+
+  <div class="card">
+    <div class="cap">On the request &mdash; the whole row is the target</div>
+    <div class="ui">
+      <div class="urlbar"><span>qops-harness.lab.gend.vn/requests/REQ-201<em>?tab=cases</em></span></div>
+      <div class="row"><span class="m ix">12</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Total Risk handles 500+ holdings without truncation</span><span class="pp">Checks no rows are dropped at high volume</span></span><span class="tg">boundary</span></div>
+      <div class="row hot"><span class="m ix">13</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify the Risk report URL is not guessable</span><span class="pp">Checks report links are tokenised rather than sequential</span></span><span class="tg">security</span></div>
+      <div class="row"><span class="m ix">14</span><span class="dot" style="background:var(--danger)"></span>
+        <span><span class="nm">Verify an expired session cannot download the report</span><span class="pp">Checks export is blocked once the session has lapsed</span></span><span class="tg">security</span></div>
+    </div>
+  </div>
+
+  <div class="arrow">&darr;</div>
+
+  <div class="card">
+    <div class="cap good">In the catalog &mdash; the case at its own address, with a way back</div>
+    <div class="ui">
+      <div class="urlbar"><span>qops-harness.lab.gend.vn/cases/<em>risk-model-dashboard-total-risk-461dc2</em>?from=REQ-201</span></div>
+      <div class="crumb"><a href="#">&#8592; REQ-201</a> &nbsp;/&nbsp; Test cases &nbsp;/&nbsp; Verify the Risk report URL is not guessable</div>
+      <div class="tabs"><span class="tab on">Info</span><span class="tab">Steps</span><span class="tab">History</span><span class="tab">Groups</span></div>
+      <div style="padding:11px 13px;font-size:10.5px;color:var(--text2)">
+        The case workbench, unchanged. <b>Nothing on this screen was reached by editing from the request</b> &mdash;
+        the request linked here and stopped.</div>
+    </div>
+  </div>
+
+  <h2>What the link is keyed on</h2>
+  <table>
+  <thead><tr><th style="width:26%">Candidate</th><th style="width:14%">Used</th><th>Why</th></tr></thead>
+  <tr><td><b class="mono">case_id</b></td><td><b>Yes</b></td><td>The catalog's unique identity since 3 August, with a repair CLI behind it. Stable across renames</td></tr>
+  <tr><td>Row index (<span class="mono">01</span>&hellip;<span class="mono">15</span>)</td><td>No</td><td>It is the position in <i>this</i> request, not an identity. It changes with ordering</td></tr>
+  <tr><td>Case name</td><td>No</td><td>Names are edited, and 202 of them are already near-duplicates of each other</td></tr>
+  <tr><td>Spec slug</td><td>No</td><td>Derived from the name, so it inherits the same instability</td></tr>
+  </table>
+
+  <div class="card">
+    <div class="cap bad">The case is gone &mdash; the row says so and does nothing</div>
+    <div class="ui">
+      <div class="row dead"><span class="m ix">07</span><span class="dot" style="background:var(--disabled)"></span>
+        <span><span class="nm">Verify Download Report is disabled when there is no data</span>
+        <span class="pp"><span class="warnpill">Removed from catalog</span> deleted after this request produced it</span></span><span class="tg">negative</span></div>
+    </div>
+  </div>
+
+  <h2>Rules</h2>
+  <ul>
+    <li><b>Coming back lands on the Cases tab.</b> Browser Back returns to <span class="mono">?tab=cases</span> with that tab selected &mdash; never to Info, and never to a page with the tab missing.</li>
+    <li><b>The whole row is the click target</b>, as on the Requests list. No dead zone, and no separate open icon.</li>
+    <li>The request key travels with the link, so the case shows <b>&#8592; REQ-201</b> and the reader can return to the batch.</li>
+    <li><b>Back restores the group and the scroll position</b> &mdash; a reader working the security group returns to the security group, not to the top.</li>
+    <li><b>Nothing is editable from the request.</b> No inline rename, no retag, no run. Those live in the case workbench.</li>
+    <li>A row whose case no longer exists <b>renders and does not navigate</b>. It is not hidden &mdash; the request did produce it.</li>
+  </ul>
+
+  <div class="note warn"><b class="h">Confirm before build</b>
+  The removed-case row assumes a request keeps its case references after a case is deleted from the catalog.
+  If those references are hard-deleted, that state cannot occur and the scenario comes out of the story.</div>
+
+  <div class="ft">Mockup for <b>QG-176</b>, under epic QG-171 &middot; Business Analyst, 3 September 2026 &middot; <b>revised 4 September</b> against the shipped QG-141, QG-164 and QG-165 &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

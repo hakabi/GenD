@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1285 RM-4 As of Date</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css"><link rel="stylesheet" href="../2026-11-30_ks-1267-portfolio/portfolio.css"><link rel="stylesheet" href="rm.css"></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1285 · RM-4 — Risk Model, Parameters: As of Date missing from Basic Settings · BA, 2026-12-01</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Risk Model → Parameters → Basic Settings</h1>
+  <div class="sub">Top: v2 today. Bottom: expected, with v1's three fields filled on load.</div>
+
+  <div class="ba" style="grid-template-columns:1fr">
+    <div class="now"><div class="lbl">V2 TODAY</div><div class="box"><div class="pb">
+      <span class="field">BENCHMARK AS OF DATE *<span class="in" style="color:var(--dn)">—</span></span>
+      <span class="field">CASH INDEX *<span class="in">FTSE 3 Month T-Bill Index</span></span>
+      <span class="chip" style="vertical-align:bottom">FTSE 3 Month T-Bill Index · SBMMTB3 Index.USD</span>
+      <div style="font-size:12px;color:var(--dn);margin-top:8px">No As of Date field. Benchmark As of Date is blank.</div>
+    </div></div></div>
+    <div class="fix"><div class="lbl">EXPECTED (AS V1)</div><div class="box"><div class="pb">
+      <span class="field hl" style="padding:5px;border-radius:8px">AS OF DATE * <span class="pin">1</span><span class="in">12/01/2026 📅</span></span>
+      <span class="field hl" style="padding:5px;border-radius:8px">BENCHMARK AS OF DATE <span class="pin">2</span><span class="in">12/01/2026 📅</span></span>
+      <span class="field">CASH INDEX *<span class="in">FTSE 3 Month T-Bill Index ▾</span></span>
+      <span class="chip" style="vertical-align:bottom">FTSE 3 Month T-Bill Index · SBMMTB3 Index.USD</span>
+    </div></div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected (as v1)</h3>
+    <ol>
+      <li><span class="pin">1</span> <b>As of Date *</b> (required) is the first field in Basic Settings, with a date picker.</li>
+      <li><span class="pin">2</span> <b>Benchmark As of Date</b> fills on load, as v1 (today both show 12/01/2026). In v1 it isn't marked required; v2 marks it *. Keep v1's rule unless PO decides otherwise.</li>
+    </ol>
+    <p style="margin-top:6px">Values read from v1 Parameters on 2026-12-01. v2 Cash Index chip as seen on 2026-11-30.</p>
+  </div>
+</div>
+</body></html>

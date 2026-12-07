@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite. Light theme measured on aloha-v2, same sheet as the KS-1241 series. -->
+<html lang="en"><head><meta charset="utf-8"><title>KS-1291 MD-1 as-of time</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css">
+<style>
+  body { width: 760px; }
+  .stamp { display: inline-flex; align-items: center; gap: 8px; margin: 8px 14px 14px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 600; color: #111; }
+  .stamp.bad { color: var(--dn); }
+  .stamp.hl { background: #fff !important; color: #111; }
+  .where { padding: 10px 14px 0; font-size: 12px; font-weight: 700; letter-spacing: .05em; color: var(--t3); }
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1291 · MD-1 — Equity Beta, Scenario Test: as-of time 7 hours earlier than v1 · BA, 2026-12-03</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Equity Beta Model · Scenario Test</h1>
+  <div class="sub">Same run, read 2026-11-30. v2 sandbox, Equity Beta v3.1. v2's stamp is 7 hours earlier than v1, so the data can look older than it is.</div>
+
+  <div class="ba" style="grid-template-columns:1fr">
+    <div class="now"><div class="lbl">V2 TODAY · /models/equity-beta-model</div><div class="box">
+      <div class="where">AS OF</div>
+      <div class="stamp bad">11/27/2026 09:01 HST</div>
+    </div></div>
+    <div class="fix"><div class="lbl">EXPECTED · SAME STAMP AS V1</div><div class="box">
+      <div class="where">AS OF <span class="pin">1</span></div>
+      <div class="stamp hl">11/27/2026 16:01 HST</div>
+      <div class="where">V1 PAGE HEADER, SAME RUN</div>
+      <div class="stamp">November 27, 2026 16:01 HST</div>
+      <div class="where"><span class="pin">2</span> OTHER AS-OF STAMPS IN V2</div>
+      <div style="padding:0 14px 14px;font-size:13px;color:#111">Not checked on 2026-11-30. Look for the same 7-hour shift before closing.</div>
+    </div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected</h3>
+    <ol>
+      <li><span class="pin">1</span> v2's Scenario Test shows <b>11/27/2026 16:01 HST</b>, the same as-of date and time as v1. v1's page header for that screen is <b>November 27, 2026 16:01 HST</b>.</li>
+      <li><span class="pin">2</span> Every other as-of stamp in v2 is checked for the same 7-hour shift. That pass was not done on 2026-11-30, so no second stamp is drawn.</li>
+    </ol>
+    <p class="src">v1 path: Total Endowment → Scenario Test. The 7-hour gap is the bug. The cause (a time zone applied twice) is a hypothesis, not a confirmed finding. Owning tickets: KS-1177 and KS-1173.</p>
+  </div>
+</div>
+</body></html>

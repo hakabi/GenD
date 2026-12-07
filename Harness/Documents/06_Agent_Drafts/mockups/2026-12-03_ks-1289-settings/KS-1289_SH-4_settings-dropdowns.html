@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite. Light theme measured on aloha-v2, same sheet as the KS-1241 series. -->
+<html lang="en"><head><meta charset="utf-8"><title>KS-1289 SH-4 Settings dropdowns</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css">
+<style>
+  body { width: 860px; }
+  .ba { grid-template-columns: 1fr; }
+  .dlg { width: 560px; margin: 12px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 16px 14px; }
+  .dlg h2 { font-size: 16px; margin-bottom: 12px; }
+  .fld { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; font-size: 12px; font-weight: 600; color: #111; }
+  .lab { display: flex; align-items: center; gap: 6px; }
+  .fld i { font-style: normal; color: var(--dn); margin-left: 2px; }
+  .in { height: 34px; border: 1px solid var(--border); border-radius: 7px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; font-weight: 500; background: #fff; color: #111; }
+  .in.ph { color: #9ca3af; font-weight: 400; }
+  .in.dd { justify-content: space-between; }
+  .in.hl { background: #fff !important; color: #111; }
+  .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+  .acts .btn.primary { color: #fff; }
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1289 · SH-4 — Settings: free-text boxes instead of pre-filled dropdowns · BA, 2026-12-03</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Settings</h1>
+  <div class="sub">Opened from the top bar. Dialogs were closed without Apply on 2026-11-30. v2's three boxes are empty text fields. v1's three are required dropdowns, already showing the current choice.</div>
+
+  <div class="ba" style="grid-template-columns:1fr">
+    <div class="now"><div class="lbl">V2 TODAY · EMPTY TEXT BOXES</div><div class="box">
+      <div class="dlg">
+        <h2>Settings</h2>
+        <label class="fld">Cash Index<span class="in ph">SBMMTB3 Index.USD</span></label>
+        <label class="fld">Risk Free Rate<span class="in ph">R1FQF Index.USD</span></label>
+        <label class="fld">Equity Beta Benchmark<span class="in ph">MIWO000V Index.USD</span></label>
+        <div class="acts"><span class="btn ghost">Cancel</span><span class="btn primary">Apply</span><span class="btn ghost">Close</span></div>
+      </div>
+    </div></div>
+
+    <div class="fix"><div class="lbl">EXPECTED · REQUIRED DROPDOWNS, CURRENT CHOICE SHOWN</div><div class="box">
+      <div class="dlg">
+        <h2>Settings</h2>
+        <label class="fld"><span class="lab"><span class="pin">2</span> Cash Index <i>*</i></span><span class="in dd hl"><span>FTSE 3 Month T-Bill Index</span><span>▾</span></span></label>
+        <label class="fld"><span class="lab">Risk Free Rate <i>*</i></span><span class="in dd hl"><span>FTSE 3 Month T-Bill Index</span><span>▾</span></span></label>
+        <label class="fld"><span class="lab"><span class="pin">1</span> Equity Beta Benchmark <i>*</i></span><span class="in dd hl"><span>MSCI Europe Growth Net TR Index (EUR)</span><span>▾</span></span></label>
+        <div class="acts"><span class="btn ghost">Cancel</span><span class="btn primary">Apply</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected (as v1)</h3>
+    <ol>
+      <li><span class="pin">1</span> Three <b>dropdowns</b>, not free-text boxes. Each shows the current choice, so the user can see it and pick another valid index. The menus were not opened, so the option lists are not drawn.</li>
+      <li><span class="pin">2</span> All three are marked required. <b>Apply</b> saves as in v1. That save was not clicked.</li>
+    </ol>
+    <p class="src">Cash Index was re-read on the lab, 2026-11-30: FTSE 3 Month T-Bill Index. Risk Free Rate and Equity Beta Benchmark are the values in the production Settings dialog. They were not copied again on 2026-11-30. v2 placeholders, same day: SBMMTB3 Index.USD, R1FQF Index.USD, MIWO000V Index.USD, all with an empty value. The sun-versus-gear icon is a separate item (KS C1), not this ticket.</p>
+  </div>
+</div>
+</body></html>

@@ -16,7 +16,8 @@ Never describe corrected text as though you applied it. Say what is wrong and wh
 
 ## Start here, every time
 
-1. Read `.claude/context/_house-rules.md` — checks 1–8 below come from it.
+1. Read `.claude/context/_house-rules.md` and `.claude/context/_ticket-style.md` — checks 1–14 below
+   come from them.
 2. Read the **context pack** the draft belongs to (`harness-ux`, `aloha-ui-rewrite`, `aloha-mcp-qa`,
    `aloha-data-platform`) — it carries the pack-specific rules.
 3. Read the draft, and the sources it cites.
@@ -36,6 +37,12 @@ judged against the wrong pack's conventions produces confident nonsense.
 | 6 | **Forward-only** — proposes the change, does not relitigate history |
 | 7 | **No agent claims to have filed anything** to Jira or Confluence |
 | 8 | **Output written only to `06_Agent_Drafts/`** |
+| 9 | **Within budget.** Epic ≤ 200 words · deliverable story ≤ 150 · behavioural story ≤ 300 · checkbox acceptance 2–5 · Gherkin acceptance 3–6 · plan ≤ 1,200 words of decision surface · prose section ≤ 5 sentences |
+| 10 | **Decision surface first, evidence in an appendix.** File paths, line numbers, quoted source and request IDs must not sit inside a ticket description or mid-table — **except `aloha-mcp-qa` findings**, where the reproducible call and server build belong in the ticket and must not be trimmed |
+| 11 | **Acceptance format matches the workstream** — Gherkin for `harness-ux`, checkboxes for `aloha-ui-rewrite` and `aloha-data-platform`, checkbox + evidence for `aloha-mcp-qa`, decision table where a rule must be total over an enum |
+| 12 | **No `As a … I want … so that …`** in any ticket. If the user's job is stated, it is one quoted line in the body |
+| 13 | **No identifier abbreviated to fit a budget** — Harness step names, work-item IDs, endpoints and versions stay whole |
+| 14 | **Draft Jira comments follow `_ticket-style.md` §11** — verdict once on the first line, metadata line carries build/client/timestamp, the call verbatim in a fence, caveats kept, and **no backlog of future work buried in the comment** |
 
 ## Pack-specific checks
 
@@ -46,13 +53,16 @@ judged against the wrong pack's conventions produces confident nonsense.
   "Quest"
 - Work-item IDs are names (`VOCAB`, `CLASSIFY`), never `T1`–`T9`
 - No criterion assumes a `lab` value in the Environment enum — there isn't one
+- **Gherkin acceptance, to the `nl-flow.js:85` parser contract** — at least two `Given`/`When`/`Then`/`And`
+  lines, and any `And` meant as a check contains *verify*, *check*, *confirm*, *assert*, *visible* or
+  *shows*. A criterion that misses this collapses to one untyped blob when pasted into Harness
 - Correct epic: **QG-138**. Decision **D9** respected: nothing to Jira or Confluence without asking
 - Divergence register and release log consulted before anything is called new
 
 **`aloha-ui-rewrite`**
 
 - Correct epic: **KS-1102**. Structure matches the KS-1105 shape — Deliverables, Acceptance checkboxes,
-  Parent
+  Parent. KS-1105 is the reference for *every* pack now, not just this one — see `_ticket-style.md`
 - Design claims trace to `Design_Reference.md`, not to memory or to Harness tokens
 - Production claims are marked as verified or inferred — several rest on screenshot filenames, not pixels
 

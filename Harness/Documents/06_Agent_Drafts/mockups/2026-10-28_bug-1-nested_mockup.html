@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-182 &mdash; One header, one tab bar on the request detail page</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--danger);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.bad{color:var(--danger-fg);background:var(--danger-bg)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;align-items:start}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .top{padding:9px 13px;border-bottom:1px solid var(--border)}
+  .chip{border:1px solid var(--border);background:var(--input);border-radius:var(--r);padding:2px 7px;
+        font-size:9.5px;color:var(--text2);display:inline-flex;align-items:center;
+        font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .btn{border-radius:var(--r);padding:3px 9px;font-size:10px;display:inline-flex;align-items:center;white-space:nowrap}
+  .bs{background:var(--raised);border:1px solid var(--border);color:var(--text2)}
+  .k{font-size:12px;font-weight:700;color:var(--brand-text)}
+  .lz{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+      padding:1px 6px;border-radius:var(--r)}
+  .raw{background:var(--brand-subtle);color:var(--brand-text);font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .urlbar{display:flex;align-items:center;gap:8px;padding:6px 11px;background:var(--sunken);
+          border-bottom:1px solid var(--border);font-family:"Fira Code",ui-monospace,Consolas,monospace;
+          font-size:10.5px;color:var(--text2);overflow:hidden;white-space:nowrap}
+  .urlbar em{font-style:normal;color:var(--brand-text);font-weight:600}
+  .tabs{display:flex;gap:18px;padding:0 13px;border-bottom:1px solid var(--border)}
+  .tab{padding:7px 0;font-size:11px;color:var(--muted)}
+  .tab.on{color:var(--brand-text);font-weight:650;box-shadow:inset 0 -2px 0 var(--brand)}
+  .lb{font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .stats{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .stat{border:1px solid var(--border);border-radius:var(--r);padding:4px 8px;min-width:54px;background:var(--sunken)}
+  .stat .n{font-size:12px;font-weight:700;line-height:1.2}
+  .stat .t{font-size:8.5px;color:var(--muted)}
+  .sec{border:1px solid var(--border);border-radius:var(--r);padding:7px 9px;margin-top:7px;background:var(--raised)}
+  .sec .h{font-size:10px;font-weight:650}
+  .body{padding:9px 13px 12px;background:var(--sunken)}
+
+  /* ---- annotation ---- */
+  .dup{position:relative;outline:2px dashed var(--danger);outline-offset:-2px;background:var(--danger-bg)}
+  .dup .tabs{border-bottom-color:var(--danger)}
+  .mk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;
+      background:var(--danger);color:#fff;font-size:9.5px;font-weight:700;flex:none}
+  .mk.g{background:var(--success)}
+  .pin{position:absolute;right:6px;top:6px}
+  .legend{list-style:none;padding:0;margin:8px 0 0}
+  .legend li{display:flex;gap:8px;align-items:flex-start}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-182</span><span class="id">NESTED</span></div>
+  <h1>One header, one tab bar on the request detail page</h1>
+  <p>On <span class="mono">/requests/{key}</span>, the Info, Execution and History tabs embed the <b>whole old side pane</b>: its own header, a raw status pill and its own tab bar. The fix keeps the strip and the top tab bar, and shows only the tab&rsquo;s <b>content</b> below them. The Cases tab already works this way.</p>
+
+  <div class="two">
+    <!-- BEFORE -->
+    <div class="card">
+      <div class="cap bad">Today &mdash; REQ-93, Info tab (live, 28 Oct)</div>
+      <div class="ui">
+        <div class="urlbar">qops-harness.lab.gend.vn<em>/requests/REQ-93?tab=info</em></div>
+        <div style="padding:6px 13px 0;font-size:10px;color:var(--muted)">&lsaquo; <span style="color:var(--brand-text)">Requests</span></div>
+        <div class="tabs"><span class="tab">Cases</span><span class="tab on">Info</span><span class="tab">Execution</span><span class="tab">History</span></div>
+        <div class="top">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <span class="k">REQ-93</span><span style="font-size:10px;color:var(--text2)">13 cases created</span>
+            <span class="btn bs">View prompt</span>
+          </div>
+          <div style="font-size:9.5px;color:var(--muted);margin-top:3px">nguyenhoangly103 &middot; 3 months ago &middot; Copy link</div>
+          <div class="stats">
+            <div class="stat"><div class="n">13</div><div class="t">cases produced</div></div>
+            <div class="stat"><div class="n" style="color:var(--success)">0</div><div class="t">passed</div></div>
+            <div class="stat"><div class="n" style="color:var(--danger-fg)">0</div><div class="t">failed</div></div>
+            <div class="stat"><div class="n">13</div><div class="t">never run</div></div>
+          </div>
+        </div>
+        <div class="dup">
+          <span class="mk pin">1</span>
+          <div style="padding:9px 13px 6px">
+            <div style="display:flex;align-items:center;gap:8px;padding-right:22px">
+              <span style="font-size:12px;font-weight:650">Project: aloha</span>
+              <span class="lz raw" style="margin-left:auto">AWAITING_REVIEW</span><span class="mk">2</span>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+              <span class="chip">REQ-93</span><span class="chip">Tests for a new feature</span><span class="chip">13 test cases</span><span class="chip">1848:54:37</span>
+            </div>
+          </div>
+          <div style="position:relative">
+            <div class="tabs" style="padding-right:30px"><span class="tab on">Info</span><span class="tab">Execution</span><span class="tab">History</span></div>
+            <span class="mk pin" style="top:7px">3</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="sec"><div class="h">Request ID</div><div class="m" style="font-size:9.5px;color:var(--text2)">c4d9d4f2-1585-4751-8b0a-e96c75278418</div></div>
+          <div class="sec"><div class="h">Request attributes</div><div style="font-size:9.5px;color:var(--muted)">Status &middot; Request mode &middot; Created &hellip;</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTER -->
+    <div class="card">
+      <div class="cap good">After the fix &mdash; same request, Info tab</div>
+      <div class="ui">
+        <div class="urlbar">qops-harness.lab.gend.vn<em>/requests/REQ-93?tab=info</em></div>
+        <div style="padding:6px 13px 0;font-size:10px;color:var(--muted)">&lsaquo; <span style="color:var(--brand-text)">Requests</span></div>
+        <div class="tabs"><span class="tab">Cases</span><span class="tab on">Info</span><span class="tab">Execution</span><span class="tab">History</span></div>
+        <div class="top">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <span class="k">REQ-93</span><span style="font-size:10px;color:var(--text2)">13 cases created</span>
+            <span class="btn bs">View prompt</span>
+          </div>
+          <div style="font-size:9.5px;color:var(--muted);margin-top:3px">nguyenhoangly103 &middot; 3 months ago &middot; Copy link</div>
+          <div class="stats">
+            <div class="stat"><div class="n">13</div><div class="t">cases produced</div></div>
+            <div class="stat"><div class="n" style="color:var(--success)">0</div><div class="t">passed</div></div>
+            <div class="stat"><div class="n" style="color:var(--danger-fg)">0</div><div class="t">failed</div></div>
+            <div class="stat"><div class="n">13</div><div class="t">never run</div></div>
+          </div>
+        </div>
+        <div class="body">
+          <div style="display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--success);margin-bottom:2px"><span class="mk g">&check;</span>Tab content starts straight under the strip</div>
+          <div class="sec"><div class="h">Request ID</div><div class="m" style="font-size:9.5px;color:var(--text2)">c4d9d4f2-1585-4751-8b0a-e96c75278418</div></div>
+          <div class="sec"><div class="h">Request attributes</div><div style="font-size:9.5px;color:var(--muted)">Status &middot; Request mode &middot; Created &hellip;</div></div>
+          <div class="sec"><div class="h">Acceptance criteria</div><div style="font-size:9.5px;color:var(--muted)">then Next step, Request setup, Lifecycle, Chat &mdash; same order as today</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>What is removed &mdash; on this page only</h2>
+  <ul class="legend">
+    <li><span class="mk">1</span><span><b>The second header</b> &mdash; &ldquo;Project: aloha&rdquo; and the chip row. The strip already gives the key, author, age and counts.</span></li>
+    <li><span class="mk">2</span><span><b>The raw status pill</b> <span class="mono">AWAITING_REVIEW</span>. The strip shows the outcome (&ldquo;13 cases created&rdquo;), so two vocabularies sit on one screen (QG-141).</span></li>
+    <li><span class="mk">3</span><span><b>The second tab bar</b> &mdash; Info &middot; Execution &middot; History. It mirrors the top bar; selecting either marks both.</span></li>
+  </ul>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>Applies to the <b>Info, Execution and History</b> tabs of <span class="mono">/requests/{key}</span>. The Cases tab is already correct.</li>
+    <li><b>Tab content is unchanged</b>: the same sections, in the same order. The raw status is still readable in Info &rsaquo; Request attributes.</li>
+    <li><span class="mono">?tab=</span> keeps working; there is one tab bar to drive it.</li>
+    <li><b>The side pane on <span class="mono">/requests</span> is untouched</b>. It keeps its own header and tabs, because there it has no strip above it (QG-166).</li>
+  </ul>
+
+  <div class="note"><b class="h">Not in this fix</b>The chip <span class="mono">1848:54:37</span> leaves with the second header. Its meaning is not confirmed. If the dev says it is needed, it belongs in the strip &mdash; a separate decision.</div>
+
+  <div class="ft">Mockup for <b>QG-182 (NESTED)</b>, under epic QG-171 &middot; Business Analyst, 28 October 2026 &middot; &ldquo;Today&rdquo; drawn from the live page <span class="mono">/requests/REQ-93?tab=info</span> on 28 Oct &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

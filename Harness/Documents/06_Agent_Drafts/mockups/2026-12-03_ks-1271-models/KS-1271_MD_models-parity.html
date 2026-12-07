@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite. Light theme measured on aloha-v2, same sheet as the KS-1241 series. -->
+<html lang="en"><head><meta charset="utf-8"><title>KS-1271 MD models parity</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css">
+<style>
+  body { width: 920px; }
+  .tabs { margin-top: 0; }
+  .strip { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; padding: 12px; }
+  .strip div { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+  .strip small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .05em; color: var(--t3); }
+  .strip b { display: block; margin-top: 2px; font-size: 14px; color: #111; }
+  .row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-top: 1px solid var(--border2); font-size: 13px; color: #111; }
+  .tag { font-size: 10px; font-weight: 700; letter-spacing: .05em; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+  .tag.ok { background: var(--up-lt); color: #065f46; }
+  .tag.wait { background: #fffbeb; color: #111; border: 1px solid #fcd34d; }
+  .tag.bug { background: var(--dn-lt); color: #9f1239; }
+  .pair { display: flex; gap: 8px; margin-top: 4px; }
+  .pair span { border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; background: #fff; color: #111; }
+  .pair .bad { color: var(--dn); font-weight: 700; }
+  .pair .okt { background: #fff !important; color: #111; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1271 · MD — Cash Forecast and Equity Beta parity, v2 vs v1 · BA, 2026-12-03</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Cash Forecast Model and Equity Beta Model</h1>
+  <div class="sub">Read 2026-11-30. Both models match v1 on the screens that were opened. One gap is filed. Two checks were not finished, so they are not bugs yet.</div>
+
+  <div class="panel" style="margin-top:14px">
+    <div class="phead"><span class="t">Cash Forecast Model</span><span class="tag ok">THREE TABS MATCH v1</span></div>
+    <div class="tabs" style="padding:0 12px"><span class="on">Dashboard</span><span>Historical Flows</span><span>Details</span></div>
+    <div class="strip">
+      <div><small>TOTAL ENDOWMENT NAV</small><b>$14,065,724,017</b></div>
+      <div><small>PERCENT POLICY NAV</small><b>37.35%</b></div>
+      <div><small>CURRENT ENDOWMENT BETA</small><b>0.734</b></div>
+    </div>
+    <div class="row"><span class="pin">1</span><span class="tag wait">NOT OBSERVED</span><div><b>NET BETA IMPACT</b> on Details. Raised in August. Not seen in v1 or v2 on this pass. Do not file a bug until it is found.</div></div>
+    <div class="row"><span class="pin">2</span><span class="tag wait">NOT OBSERVED</span><div><b>Shared scenario sets.</b> Hypothetical Flows has a set dropdown with Edit, Delete, Share and Clone. A second user was not signed in, so a shared set was not confirmed. KS B5 asked to keep My Flows / Team Flows.</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="phead"><span class="t">Equity Beta Model · Scenario Test</span><span class="tag bug">ONE GAP · KS-1291</span></div>
+    <div class="row" style="border-top:0"><span class="tag ok">MATCHES</span><div>Categories include Non-US Developed Equity and Scenario Cash. Prior Day Comparison is present. Same in both builds.</div></div>
+    <div class="row"><span class="pin">3</span><div style="flex:1"><b>As of, same run of 27 Nov 2026.</b> v2 is 7 hours earlier. The target is v1's stamp.
+      <div class="pair"><span class="bad">v2 today · 11/27/2026 09:01 HST</span><span class="okt hl">target · 11/27/2026 16:01 HST</span></div>
+    </div></div>
+  </div>
+
+  <div class="notes">
+    <h3>What this story is for</h3>
+    <ol>
+      <li><span class="pin">1</span> <span class="pin">2</span> Still to check. Mark them on the story as not observed. File a bug only if the check finds a real gap.</li>
+      <li><span class="pin">3</span> The one gap already filed: <b>KS-1291</b>. v2's Scenario Test should show the same as-of date and time as v1.</li>
+    </ol>
+    <p class="src">Not bugs. Model Detail is still a tab; KS on 24 Aug (C3) said to remove it, and that follow-up sits with the PO. The Scenarios library page is v2-only. The three Cash Forecast figures matched in both builds on 2026-11-30. Historical Flows (start and end date, both charts, Private Equity and Real Assets tables) and Details (Asset Class, Trade Type, Transaction Category, Settlement From and To, the 10-column table, Export CSV) were all present.</p>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,35 @@
+{
+  "testId": "KS-994 / guide v1.5 §8 sample (get_funds happy path, §5.2 shape)",
+  "timestampUtc": { "start": "2026-11-11T03:06:23Z", "end": "2026-11-11T03:06:25Z" },
+  "tester": "BA (QA run delegated to agent)",
+  "agent": "Claude Code desktop (Code tab) — model claude-opus-5-5 — claude.ai Dynamo connector",
+  "mcpServer": { "endpoint": "https://mcp.conceptia.com/dynamo/sse", "version": "not exposed by server (no version field in tool response)" },
+  "promptPolicy": "Direct MCP tool call; per the 2026-04-30 program policy, tool name + verbatim arguments stand in for the exact prompt",
+  "exactCall": { "tool": "get_funds", "arguments": { "limit": 3, "offset": 0 } },
+  "expected": "success true; 3 funds returned; totalRecords stable at 979 (Fourth Test baseline); no token or credential in the response",
+  "actual": "success true; 'Retrieved 3 of 979 total fund(s)'; recordCount 3; totalRecords 979; hasMore true; wasTruncated false; totalPages 327; nextOffset 3; no token or credential present",
+  "verdict": "PASS",
+  "rootCause": null,
+  "redaction": {
+    "rule": "Person names and activity subjects replaced with [REDACTED-PERSON] / [REDACTED-SUBJECT]; fund, manager and classification names kept (same policy as the 2026-04-30 sample)",
+    "unredactedCopy": "Not stored. The full response exists only in the Claude Code session transcript"
+  },
+  "toolOutputRedacted": {
+    "success": true,
+    "message": "Query executed successfully. Retrieved 3 of 979 total fund(s). Response size: 0.00 MB",
+    "data": [
+      { "Name": "2026 Fund", "DateCreated": "2025-07-01T17:05:08.013Z", "LastModified": "2025-10-14T23:32:43.787Z", "ResponsibleName": "[REDACTED-PERSON]", "LastActivitySubject": "[REDACTED-SUBJECT]", "FundManagerName": "Phoenix Equity", "FundManagerPrimaryContactName": "[REDACTED-PERSON]", "PipelineStatus": "1 - Pre-One Pager", "AssetClassName": "Private Equity", "FundLiquidityTypeName": "Drawdown" },
+      { "Name": "36 South", "DateCreated": "2016-10-21T18:16:20.143Z", "LastModified": "2024-04-20T01:24:52.793Z", "ResponsibleName": "[REDACTED-PERSON]", "LastActivitySubject": "[REDACTED-SUBJECT]", "FundManagerName": "36 South Capital Advisors", "FundManagerPrimaryContactName": "[REDACTED-PERSON]", "PipelineStatus": "X - Exited", "AssetClassName": "Absolute Return", "AuditorName": "KPMG", "FundLiquidityTypeName": "Tranche-Based" },
+      { "Name": "59 North Partners, LP", "Vintage/InceptionNew": "2019", "DateCreated": "2022-07-11T22:30:44.027Z", "LastModified": "2026-03-25T17:36:48.253Z", "ResponsibleName": "[REDACTED-PERSON]", "SecondaryResponsibleName": "[REDACTED-PERSON]", "LastActivitySubject": "[REDACTED-SUBJECT]", "FundManagerName": "59 North Capital Management", "FundManagerPrimaryContactName": "[REDACTED-PERSON]", "PipelineStatus": "P - Portfolio", "AssetClassName": "Absolute Return", "FundLiquidityTypeName": "General" }
+    ],
+    "recordCount": 3,
+    "totalRecords": 979,
+    "offset": 0,
+    "limit": 3,
+    "hasMore": true,
+    "wasTruncated": false,
+    "pagination": { "currentPage": 1, "totalPages": 327, "nextOffset": 3 }
+  },
+  "fieldsOmittedFromCopy": "Null-valued and sub-asset-class fields omitted for brevity; no non-null identifying field was dropped silently",
+  "comparisonToPriorRun": "2026-04-30 sample: totalRecords 981, same first three fund names. Fourth Test (2026-11-03 → 11-10): 979"
+}

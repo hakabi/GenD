@@ -1,0 +1,421 @@
+{
+    "testId":  "KS-996 / guide v1.5 §10 drift baseline",
+    "capturedUtc":  "2026-11-11T07:19:08Z",
+    "source":  "Cursor conceptia-dynamo live tool list",
+    "mcpEndpoint":  "https://mcp.conceptia.com/dynamo/sse",
+    "serverBuild":  "not exposed",
+    "redaction":  "Property descriptions and examples removed. Names, types, enums, and required flags kept. No credentials were present.",
+    "guideInventory":  [
+                           "analyze_notes",
+                           "describe_table",
+                           "get_activity",
+                           "get_documents",
+                           "get_fund_description",
+                           "get_funds",
+                           "get_notes",
+                           "list_table",
+                           "llm_text_analysis",
+                           "read_data"
+                       ],
+    "removedToolsAbsent":  [
+                               "get_rating_summary",
+                               "get_rating_details",
+                               "search_aloha_funds"
+                           ],
+    "clientHelperNotInGuide":  [
+                                   "mcp_auth"
+                               ],
+    "tools":  [
+                  {
+                      "name":  "analyze_notes",
+                      "required":  [
+
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "companyNames",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "startDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "endDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "limit",
+                                             "type":  "number"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "describe_table",
+                      "required":  [
+                                       "tableName"
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "tableName",
+                                             "type":  "string"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "get_activity",
+                      "required":  [
+
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "startDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "endDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "activityCategories",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "companyNames",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "authorNames",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "subjectSearch",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "fundNames",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "limit",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "offset",
+                                             "type":  "number"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "get_documents",
+                      "required":  [
+
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "filterType",
+                                             "type":  "string",
+                                             "enum":  [
+                                                          "fund",
+                                                          "company"
+                                                      ]
+                                         },
+                                         {
+                                             "name":  "filterValue",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "documentCategories",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "startDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "endDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "limit",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "offset",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "excludeContent",
+                                             "type":  "boolean"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "get_fund_description",
+                      "required":  [
+
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "fundName",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "fundManagerName",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "assetClass",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "subAssetClass",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "pipelineStatus",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "responsibleName",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "createdAfter",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "createdBefore",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "modifiedAfter",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "modifiedBefore",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "vintage",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "limit",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "offset",
+                                             "type":  "number"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "get_funds",
+                      "required":  [
+
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "fundName",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "fundManagerName",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "assetClass",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "subAssetClass",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "pipelineStatus",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "responsibleName",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "createdAfter",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "createdBefore",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "modifiedAfter",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "modifiedBefore",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "vintage",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "limit",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "offset",
+                                             "type":  "number"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "get_notes",
+                      "required":  [
+
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "startDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "endDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "companyNames",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "activityCategories",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "limit",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "offset",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "includeBody",
+                                             "type":  "boolean"
+                                         },
+                                         {
+                                             "name":  "maxBodyLength",
+                                             "type":  "number"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "list_table",
+                      "required":  [
+
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "parameters",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "llm_text_analysis",
+                      "required":  [
+
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "texts",
+                                             "type":  "string|array"
+                                         },
+                                         {
+                                             "name":  "instructions",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "analysisType",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "provider",
+                                             "type":  "string",
+                                             "enum":  [
+                                                          "openai",
+                                                          "anthropic"
+                                                      ]
+                                         },
+                                         {
+                                             "name":  "model",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "temperature",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "maxTokens",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "json",
+                                             "type":  "boolean"
+                                         },
+                                         {
+                                             "name":  "companyNames",
+                                             "type":  "array",
+                                             "itemType":  "string"
+                                         },
+                                         {
+                                             "name":  "startDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "endDate",
+                                             "type":  "string"
+                                         },
+                                         {
+                                             "name":  "limit",
+                                             "type":  "number"
+                                         },
+                                         {
+                                             "name":  "includeMeta",
+                                             "type":  "boolean"
+                                         }
+                                     ]
+                  },
+                  {
+                      "name":  "mcp_auth",
+                      "required":  [
+                                       null
+                                   ],
+                      "properties":  [
+
+                                     ]
+                  },
+                  {
+                      "name":  "read_data",
+                      "required":  [
+                                       "query"
+                                   ],
+                      "properties":  [
+                                         {
+                                             "name":  "query",
+                                             "type":  "string"
+                                         }
+                                     ]
+                  }
+              ]
+}

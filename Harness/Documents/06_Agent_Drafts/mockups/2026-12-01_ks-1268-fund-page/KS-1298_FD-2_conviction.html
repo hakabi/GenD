@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1298 FD-2 Conviction</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css"><link rel="stylesheet" href="../2026-11-30_ks-1267-portfolio/portfolio.css"><link rel="stylesheet" href="fundpage.css">
+<style>
+.col3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.pc .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;padding:7px 12px}
+.pc .body{padding:14px 16px;font-size:13px}
+.rrow{margin-bottom:14px}
+.rrow .rtop{display:flex;justify-content:space-between;align-items:baseline}
+.rrow .rtop b{font-size:13.5px}
+.rrow .rtop span{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.rrow small{color:var(--t4);font-size:11.5px}
+.track{height:6px;border-radius:3px;background:var(--bg3);margin-top:7px;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--blue)}
+.track em{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--t4);margin-top:4px;font-family:'IBM Plex Mono',monospace}
+.dd{border:1px solid var(--border);border-radius:6px;background:#fff}
+.dd div{padding:6px 10px;font-size:12.5px}
+.dd div.sel{background:var(--blue-lt);color:var(--blue)}
+.seg3{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:8px}
+.seg3 span{padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--t3);border-right:1px solid var(--border2)}
+.seg3 span:last-child{border-right:0}
+.seg3 span.on{background:var(--blue);color:#fff}
+.v1dlg{font-family:Arial,sans-serif}
+.v1dlg .dh{background:#2b3e50;color:#fff;padding:10px 14px;font-weight:700}
+.v1dlg .tabs{display:flex;gap:16px;padding:8px 14px 0;font-size:12px;border-bottom:1px solid #e5e7eb}
+.v1dlg .tabs span{padding-bottom:6px}
+.v1dlg .tabs .on{color:#2563eb;border-bottom:2px solid #2563eb}
+.v1dlg .sl{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;margin:10px 0;font-size:12px}
+.v1dlg .sl .tr{height:5px;background:#2563eb;border-radius:3px}
+.v1dlg .btn1{display:inline-block;background:#3b5bdb;color:#fff;border-radius:14px;padding:5px 14px;font-size:12px;margin-top:8px}
+</style></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1298 · FD-2 — Fund page, Rating tab: Conviction is a 0–10 slider instead of High / Medium / Low · BA, 2026-12-01</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Conviction · ACK Asset Partners II, LP</h1>
+  <div class="sub">Left: v1 ratings dialog (the reference). Middle: v2 Rating tab today. Right: expected v2. Edge, Organization and Track Record stay 0–10 sliders in all three; only Conviction changes.</div>
+
+  <div class="col3">
+    <div class="pc"><div class="lbl" style="background:var(--bg3);color:var(--t2)">V1 · RATINGS DIALOG</div><div class="body v1dlg" style="padding:0">
+      <div class="dh">ACK Asset Partners II, LP</div>
+      <div class="tabs"><span class="on">Ratings</span><span>Rating History</span><span>Team Rating History</span></div>
+      <div style="padding:6px 14px 14px">
+        <div class="sl"><span>Edge:</span><div class="tr"></div><b>10.0</b></div>
+        <div class="sl"><span>Organization:</span><div class="tr"></div><b>10.0</b></div>
+        <div class="sl"><span>Track Record:</span><div class="tr"></div><b>10.0</b></div>
+        <div class="sl" style="align-items:start"><span>Conviction:</span>
+          <div class="hl" style="border-radius:6px"><div class="dd" style="border-color:#2563eb"><div style="display:flex;justify-content:space-between">Select… <span>▾</span></div></div>
+          <div class="dd" style="margin-top:3px; box-shadow:0 6px 16px rgba(0,0,0,.12)"><div style="color:#888">empty</div><div>High</div><div>Medium</div><div>Low</div></div></div><span></span></div>
+        <span class="btn1">✓ Save</span>
+      </div>
+    </div></div>
+
+    <div class="pc"><div class="lbl" style="background:var(--dn-lt);color:var(--dn)">V2 TODAY · RATING TAB</div><div class="body">
+      <div style="font-weight:600">Ratings <small style="color:var(--t4); font-weight:400">· 0 – 10 · one decimal</small></div>
+      <div class="rrow" style="margin-top:10px"><div class="rtop"><b>Edge</b><span>10.0</span></div><small>Information, sourcing, process</small><div class="track"><i style="width:100%"></i><em style="left:calc(100% - 16px)"></em></div></div>
+      <div class="rrow"><div class="rtop"><b>Organization</b><span>10.0</span></div><small>Team, economics, alignment</small><div class="track"><i style="width:100%"></i><em style="left:calc(100% - 16px)"></em></div></div>
+      <div class="rrow"><div class="rtop"><b>Track Record</b><span>10.0</span></div><small>Quality and attribution</small><div class="track"><i style="width:100%"></i><em style="left:calc(100% - 16px)"></em></div></div>
+      <div class="rrow" style="outline:2px dashed var(--dn); outline-offset:6px; border-radius:4px"><div class="rtop"><b>Conviction</b><span>10.0</span></div><small>Excluded from total · <b style="color:var(--t2)">Counts as High</b></small><div class="track"><i style="width:100%; background:var(--purple)"></i><em style="left:calc(100% - 16px); border-color:var(--purple)"></em></div><div class="ticks"><span>0</span><span>5</span><span>10</span></div>
+        <div style="font-size:11.5px; color:var(--dn); margin-top:8px">Any value 0.0–10.0 can be saved (e.g. 6.3). v1 has no such choice, and the mapping to High / Medium / Low isn't stated.</div></div>
+      <span class="btn primary sm">Save</span>
+    </div></div>
+
+    <div class="pc"><div class="lbl" style="background:var(--up-lt);color:var(--up)">EXPECTED · V2 (AS V1)</div><div class="body">
+      <div style="font-weight:600">Ratings <small style="color:var(--t4); font-weight:400">· 0 – 10 · one decimal</small></div>
+      <div class="rrow" style="margin-top:10px"><div class="rtop"><b>Edge</b><span>10.0</span></div><small>Information, sourcing, process</small><div class="track"><i style="width:100%"></i><em style="left:calc(100% - 16px)"></em></div></div>
+      <div class="rrow"><div class="rtop"><b>Organization</b><span>10.0</span></div><small>Team, economics, alignment</small><div class="track"><i style="width:100%"></i><em style="left:calc(100% - 16px)"></em></div></div>
+      <div class="rrow"><div class="rtop"><b>Track Record</b><span>10.0</span></div><small>Quality and attribution</small><div class="track"><i style="width:100%"></i><em style="left:calc(100% - 16px)"></em></div></div>
+      <div class="rrow hl" style="padding:8px; border-radius:8px"><div class="rtop"><b>Conviction <span class="pin">1</span></b></div><small>Excluded from total</small>
+        <div><span class="seg3"><span>—</span><span>Low</span><span>Medium</span><span class="on">High</span></span></div>
+        <div style="font-size:11.5px; color:var(--t3); margin-top:8px"><span class="pin">2</span> Saved value reads the same in v1's list and dialog</div></div>
+      <span class="btn primary sm">Save</span>
+    </div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected</h3>
+    <ol>
+      <li><span class="pin">1</span> Conviction offers v1's four choices: <b>— (empty)</b>, <b>Low</b>, <b>Medium</b>, <b>High</b>. A segmented control fits v2's style; a dropdown, as v1 has, is fine too.</li>
+      <li><span class="pin">2</span> A conviction saved in v2 shows the same in v1 (list and dialog), and the other way round.</li>
+      <li>If PO keeps the 0–10 slider instead: write down the mapping (which numbers count as High, Medium, Low) and convert existing v1 values. v1's Public Fund list already shows ACK's Conviction as <code>10.0</code> while its dialog opened with nothing selected, so check how v1 stores it first.</li>
+    </ol>
+    <p style="margin-top:6px">v2 Rating tab drawn from the page as read on 2026-11-30 (v2 sign-in had expired on 2026-12-01). v1 dialog read on 2026-11-30 and closed without saving.</p>
+  </div>
+</div>
+</body></html>

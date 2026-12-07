@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness &mdash; Request detail, as ticketed</title>
+<style>
+  :root { --pg:#FFFFFF; --tx:#172B4D; --tx2:#42526E; --ln:#DFE1E6; --cd:#F4F5F7; --ac:#0052CC;
+          --brand:#0052CC; --btext:#0052CC; --sub:#DEEBFF;
+          --raised:#FFFFFF; --nav:#FFFFFF; --input:#FAFBFC; --sunken:#F4F5F7;
+          --muted:#6B778C; --disabled:#A5ADBA;
+          --amb:#974F0C; --ambg:#FFF7E6; --amln:#F5CD47;
+          --grn:#006644; --grbg:#E3FCEF; --grln:#ABF5D1;
+          --red:#BF2600; --dangbg:#FFEBE6; --blue:#0747A6;
+          --shadow:0 8px 26px rgba(9,30,66,.13); }
+  @media (prefers-color-scheme: dark) {
+    :root { --pg:#161A1D; --tx:#B6C2CF; --tx2:#9FADBC; --ln:#38414A; --cd:#22272B; --ac:#579DFF;
+            --brand:#0C66E4; --btext:#579DFF; --sub:#1C2B41;
+            --raised:#22272B; --nav:#1D2125; --input:#22272B; --sunken:#161A1D;
+            --muted:#8C9BAB; --disabled:#738496;
+            --amb:#F5CD47; --ambg:#332E1B; --amln:#533F04;
+            --grn:#7EE2B8; --grbg:#1C3329; --grln:#27503B;
+            --red:#FD9891; --dangbg:#42221F; --blue:#579DFF;
+            --shadow:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--pg); color:var(--tx);
+         font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+         font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .page { max-width:1240px; margin:0 auto; padding:32px 20px 70px; }
+  h1 { font-size:28px; font-weight:650; letter-spacing:-.024em; margin:0 0 6px; }
+  h2 { font-size:20px; font-weight:640; letter-spacing:-.018em; margin:38px 0 5px; padding-bottom:7px; border-bottom:2px solid var(--ln); }
+  p, li { font-size:13.5px; color:var(--tx2); }
+  p.lead { font-size:14px; margin:0 0 14px; }
+  b, strong { color:var(--tx); }
+  .mono { font-family:"Fira Code",ui-monospace,Consolas,monospace; font-size:.88em; }
+  .banner { border:1px solid var(--ln); border-left:3px solid var(--grn); border-radius:10px;
+            padding:11px 15px; margin:0 0 20px; font-size:13px; color:var(--tx2); }
+  .banner b { color:var(--tx); }
+  .flag { border:1px solid var(--ln); border-left:3px solid var(--ac); border-radius:10px; padding:12px 15px;
+          margin-top:16px; font-size:12.5px; color:var(--tx2); }
+  .flag b.h { display:block; color:var(--tx); margin-bottom:3px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:12px; }
+  th,td { text-align:left; padding:9px 12px 9px 0; vertical-align:top; border-bottom:1px solid var(--ln); color:var(--tx2); }
+  th { font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; border-bottom:2px solid var(--ln); }
+  td b { color:var(--tx); }
+  .strike { text-decoration:line-through; opacity:.6; }
+  .shotwrap { overflow-x:auto; margin-top:12px; padding-bottom:4px; }
+  .shot { border:1px solid var(--ln); border-radius:11px; overflow:hidden; box-shadow:var(--shadow);
+          width:1180px; }
+  .shot.narrow { width:820px; }
+
+  .pin { display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%;
+         background:#de350b; color:#FFFFFF; font-size:9px; font-weight:800; line-height:1;
+         margin-right:5px; vertical-align:middle; flex:none; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .pinL { display:inline-grid; place-items:center; width:23px; height:23px; border-radius:50%;
+          background:#de350b; color:#FFFFFF; font-size:12px; font-weight:800; line-height:1; flex:none; }
+
+  .zh { display:flex; align-items:baseline; gap:9px; font-size:11px; font-weight:700; letter-spacing:.07em;
+        text-transform:uppercase; color:var(--ac); margin-bottom:2px; }
+  .zh span { letter-spacing:0; text-transform:none; font-weight:400; font-size:12.5px; color:var(--tx2); }
+  .anno { border:1px solid var(--ln); border-radius:12px; background:var(--cd); padding:14px 16px 0; margin-top:11px; }
+  .ah { display:flex; align-items:center; gap:9px; padding-bottom:10px; border-bottom:1px solid var(--ln); flex-wrap:wrap; }
+  .ah .nm { font-size:15px; font-weight:650; color:var(--tx); letter-spacing:-.01em; }
+  .ah .where { margin-left:auto; font-size:10.5px; color:var(--tx2); text-align:right;
+               font-family:"Fira Code",ui-monospace,Consolas,monospace; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:2px 26px; padding:12px 0 4px; }
+  .fld { padding-bottom:9px; }
+  .fld .lb { font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--tx2);
+             margin-bottom:2px; }
+  .fld p { margin:0; font-size:13px; }
+  .full { grid-column:1 / -1; }
+  .opts { margin:2px 0 0; padding-left:17px; }
+  .opts li { font-size:13px; margin-bottom:3px; }
+
+  .done { margin:6px -16px 0; padding:11px 16px; border-top:1px solid var(--grln); background:var(--grbg);
+          border-radius:0 0 11px 11px; font-size:13px; color:var(--tx2); }
+  .done b.h { display:block; font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+              color:var(--grn); margin-bottom:2px; }
+  .ask { margin:6px -16px 0; padding:11px 16px; border-top:1px solid var(--amln); background:var(--ambg);
+         border-radius:0 0 11px 11px; font-size:13px; color:var(--tx2); }
+  .ask b.h { display:block; font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+             color:var(--amb); margin-bottom:2px; }
+
+  .qg { display:inline-block; font-size:10px; font-weight:800; letter-spacing:.04em;
+        padding:2px 8px; border-radius:3px; background:var(--grbg); color:var(--grn);
+        font-family:"Fira Code",ui-monospace,Consolas,monospace; }
+  .qg.open { background:var(--ambg); color:var(--amb); }
+  .qg.newc { background:var(--sub); color:var(--btext); }
+  @media (max-width:700px) { .fields { grid-template-columns:1fr; } }
+
+  /* ===== app chrome ===== */
+  .ui { display:flex; font-size:11px; line-height:1.45;
+        background:var(--sunken); color:var(--tx); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .ui *, .ui *::before, .ui *::after { box-sizing:border-box; }
+  .ui .m { font-family:"Fira Code",ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .nav { width:190px; flex:none; background:var(--raised); border-right:1px solid var(--ln); display:flex; flex-direction:column;
+         opacity:.5; }
+  .brand { padding:12px 13px 10px; border-bottom:1px solid var(--ln); }
+  .brand b { font-size:13.5px; font-weight:700; color:var(--tx); letter-spacing:-.01em; }
+  .brand b i { font-style:normal; color:var(--btext); }
+  .brand span { display:block; font-size:9px; color:var(--muted); margin-top:1px; }
+  .ni { padding:8px 13px; display:flex; align-items:center; gap:9px; font-size:11.5px; color:var(--tx); }
+  .ni.on { background:var(--sub); color:var(--btext); font-weight:650; }
+  .ni.sub { padding-left:33px; }
+  .ni .ico { color:var(--muted); font-size:11px; }
+  .ni.on .ico { color:var(--btext); }
+  .ns { padding:9px 13px; display:flex; align-items:center; gap:9px; font-size:10px; font-weight:700;
+        letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+  .ns .ico { color:var(--muted); font-size:11px; }
+  .ns em { margin-left:auto; font-style:normal; color:var(--muted); font-size:10px; }
+  .navtag { margin-top:auto; padding:9px 13px; font-size:9px; color:var(--muted); border-top:1px solid var(--ln); line-height:1.4; }
+  .main { flex:1; display:flex; flex-direction:column; min-width:0; background:var(--raised); }
+
+  .crumb { padding:7px 15px; border-bottom:1px solid var(--ln); font-size:10.5px; color:var(--muted);
+           display:flex; align-items:center; }
+  .crumb a { color:var(--btext); font-weight:650; text-decoration:none; }
+  .top { border-bottom:1px solid var(--ln); padding:10px 15px 11px; }
+  .r1 { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .k { font-size:11px; font-weight:650; color:var(--btext); }
+  .ttl { font-size:14px; font-weight:600; letter-spacing:-.01em; }
+  .oc { font-size:11px; font-weight:650; color:var(--grn); }
+  .btn { border-radius:3px; padding:4px 10px; font-size:10.5px; font-weight:500; display:inline-flex; align-items:center;
+         white-space:nowrap; border:1px solid var(--ln); background:var(--raised); color:var(--tx2); }
+  .prompt { margin-top:6px; font-size:10px; color:var(--muted); white-space:nowrap; overflow:hidden;
+            text-overflow:ellipsis; display:flex; align-items:center; }
+  .prompt span.t { overflow:hidden; text-overflow:ellipsis; }
+  .meta { margin-top:5px; font-size:10px; color:var(--muted); display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
+  .tag { display:inline-block; font-size:9px; padding:1px 6px; border-radius:3px; background:var(--sub); color:var(--btext);
+         font-family:"Fira Code",ui-monospace,Consolas,monospace; }
+  .cnts { display:flex; gap:7px; margin-top:9px; flex-wrap:wrap; align-items:center; }
+  .ct { border:1px solid var(--ln); border-radius:3px; padding:5px 10px; background:var(--sunken); min-width:82px; }
+  .ct b { display:block; font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.12; }
+  .ct span { font-size:9px; color:var(--muted); }
+
+  .tabs { display:flex; gap:20px; padding:0 15px; border-bottom:1px solid var(--ln); background:var(--raised); }
+  .tab { padding:8px 0; font-size:11.5px; color:var(--muted); display:flex; align-items:center; }
+  .tab.on { color:var(--btext); font-weight:650; box-shadow:inset 0 -2px 0 var(--brand); }
+
+  .acbar { display:flex; align-items:center; gap:8px; padding:7px 15px; background:var(--sub);
+           border-bottom:1px solid var(--ln); font-size:10px; color:var(--btext); }
+  .acbar b { font-size:10.5px; color:var(--btext); }
+  .gh { display:flex; align-items:center; gap:8px; padding:6px 15px; background:var(--sunken);
+        border-bottom:1px solid var(--ln); font-size:10px; color:var(--muted); }
+  .gh b { font-size:10.5px; color:var(--tx); }
+  .chev { color:var(--muted); font-size:9px; width:11px; display:inline-flex; align-items:center; }
+  .crh, .cr { display:grid; grid-template-columns:34px 14px 1fr 112px 88px; gap:11px; padding:8px 15px;
+              align-items:start; border-bottom:1px solid var(--ln); }
+  .crh { font-size:9px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted);
+         background:var(--raised); align-items:center; }
+  .cr.hov { background:var(--sub); box-shadow:inset 3px 0 0 var(--btext); }
+  .dot { width:9px; height:9px; border-radius:50%; margin-top:3px; display:inline-block; }
+  .nm2 { display:block; font-size:11px; font-weight:600; line-height:1.32; color:var(--tx); }
+  .pp { display:block; font-size:9.5px; color:var(--muted); margin-top:2px; line-height:1.34; }
+  .ix { font-size:9.5px; color:var(--disabled); display:flex; align-items:center; }
+  .lastrun { font-size:9.5px; color:var(--muted); }
+  .legend { display:flex; gap:18px; flex-wrap:wrap; padding:8px 15px; font-size:10px; color:var(--muted);
+            background:var(--raised); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="banner"><b>The Request detail page as it is now ticketed.</b> Every element points at the QG issue that specifies it, and the
+screen is drawn to match those issues. <b>This is the specification of record for the page</b> &mdash; read it with the six issues under
+<b>QG-171</b> and nothing else. It replaces <i>Harness_Request_CaseFirst_Three_Designs.html</i>, which was a choice between three
+layouts and contains elements the product cannot yet support. Prepared by the Business Analyst, 3 September 2026.
+<br><br><b>Revised the same evening.</b> QG-141, QG-164 and QG-165 shipped and are live on lab. Everything below has been checked
+against the running system and the developer&rsquo;s notes; the changes are listed under <i>What shipped, and what it changed here</i>.</div>
+
+<h1>Request detail &mdash; as ticketed</h1>
+<p class="lead">Seven issues under <b>QG-171</b> &mdash; <i>Harness Request Detail as Built</i> &mdash; specify this page.
+The screen below is what those issues describe: <b>the cases a request produced are the page</b>, grouped by category with
+collapsible headers, under a request that has shrunk to a single header strip. The page is <b>read-only</b> &mdash; there is no
+accept, no merge and no reject anywhere on it. Each element points at the issue that owns it.</p>
+
+<h2>The seven issues</h2>
+<table>
+<thead><tr><th style="width:14%">Issue</th><th style="width:24%">ID</th><th>What it delivers on this page</th></tr></thead>
+<tbody>
+<tr><td><b>QG-172</b></td><td><span class="qg">CASEFIRST</span></td><td>The route. Cases becomes the fourth tab <i>and</i> the tab the page opens on. <span class="mono">?tab=cases</span></td></tr>
+<tr><td><b>QG-173</b></td><td><span class="qg">STRIP</span></td><td>The header strip &mdash; key, one-line prompt, Outcome, inherited labels, and the five counts</td></tr>
+<tr><td><b>QG-174</b></td><td><span class="qg">MANIFEST</span></td><td>The grouped case list. Group headers, collapse, row anatomy, full names never truncated</td></tr>
+<tr><td><b>QG-175</b></td><td><span class="qg">GAPS</span></td><td>Unclassified grouping, missing purpose, and a decision table total over all seven request statuses</td></tr>
+<tr><td><b>QG-176</b></td><td><span class="qg">OPENCASE</span></td><td>A row opens that case in the catalog, keyed on <span class="mono">case_id</span>, with a way back</td></tr>
+<tr><td><b>QG-177</b></td><td><span class="qg">ROUNDTRIP</span></td><td>The contract with the Requests list &mdash; one count, one route, one way back</td></tr>
+<tr><td><b>QG-179</b></td><td><span class="qg">CRITERIA</span></td><td>The request&rsquo;s acceptance criteria in a collapsed bar above the manifest &mdash; element 13</td></tr>
+</tbody>
+</table>
+
+<p class="lead" style="margin-top:14px"><b>QG-179 was added on 4 September</b>, after the shipped page turned out to carry an
+<i>Acceptance criteria</i> section this epic never accounted for. It is the only element of this document that was not in the
+original six.</p>
+
+<h2>What shipped, and what it changed here</h2>
+<p class="lead">Four issues outside this epic gate it. Three of them landed on 3 September and are live on lab, which
+is why this document was revised the same day.</p>
+<table>
+<thead><tr><th style="width:13%">Issue</th><th style="width:12%">Status</th><th>What it gives this page &mdash; and what it corrected in this document</th></tr></thead>
+<tbody>
+<tr><td><b>QG-141</b> <span class="qg">OUTCOME</span></td><td><b style="color:var(--grn)">Done</b></td>
+  <td>PR&nbsp;#81. The list payload now carries <span class="mono">key</span>, <span class="mono">key_url</span>,
+  <span class="mono">cases_count</span>, <span class="mono">action_needed</span>, <span class="mono">work_outcome</span> and
+  <span class="mono">work_outcome_bucket</span>. <b>Two corrections:</b> the derived Outcome has a name &mdash;
+  <span class="mono">work_outcome</span> &mdash; and it is a <b>pre-rendered string</b>, not something this page composes.
+  And there is a <b>second enum</b>, <span class="mono">work_outcome_bucket</span>, which zone&nbsp;C now maps to.</td></tr>
+<tr><td><b>QG-165</b> <span class="qg">DETAIL</span></td><td><b style="color:var(--grn)">Done</b></td>
+  <td>PR&nbsp;#82. <span class="mono">/requests/REQ-114</span> is a real page with Info, Execution and History, a not-found that names
+  the key, and no shadow in Night. <b>Three corrections:</b> <b>no Cases tab exists</b>, so QG-172 is an addition and that open
+  question is closed; the Info tab carries <b>nine</b> sections, not five; and request keys are <span class="mono">REQ-114</span>,
+  three digits, not <span class="mono">REQ-1042</span>.</td></tr>
+<tr><td><b>QG-164</b> <span class="qg">SEARCH</span></td><td><b style="color:var(--grn)">Done</b></td>
+  <td>PR&nbsp;#83. Collapsible Created-between range and debounced body-text search on the list. Nothing on this page depends on it.</td></tr>
+<tr><td><b>QG-166</b> <span class="qg">SWAP</span></td><td><b style="color:var(--amb)">Held</b></td>
+  <td>Deliberately not started &mdash; the QG-165 guard requires QA to use the detail page for real work first.
+  <b>Contract 5 cannot be verified until it lands</b>, and QG-152, QG-167 and QG-170 all queue behind it.</td></tr>
+<tr><td><b>QG-168</b> <span class="qg">PURPOSE</span></td><td><b style="color:var(--amb)">Next</b></td>
+  <td>The next unblocked child. An 80-character purpose stored on the case at build time, not recomputed on read, shown on
+  <b>All cases and Linked test cases</b>. <b>It may land before this page does</b>, which shortens the life of the degraded state
+  in zone C &mdash; and puts effort into a block contract 5 deletes.</td></tr>
+</tbody>
+</table>
+
+<div class="flag" style="border-left-color:var(--red)">
+<b class="h">Blocking defect, raised as QG-180 &mdash; <span class="mono">key</span> is not unique</b>
+Measured 4 September: 60 requests carry only <b>45 distinct keys</b>, and <b>15 keys name two different requests</b> with different
+<span class="mono">cases_count</span> &mdash; for example one key covering a <span class="mono">failed</span> request with 1 case
+submitted 20 August <i>and</i> an <span class="mono">awaiting_review</span> request with 13 cases submitted 5 August. The keys are stable,
+so this is a collision rather than drift.
+<br><br><b>This undermines the page's foundation.</b> QG-165's route <span class="mono">/requests/{key}</span> cannot resolve to one
+request, and <b>contracts 1 and 3 in zone D are undefined</b> until it is fixed. QG-177 is marked blocked on it.
+</div>
+
+<div class="flag" style="border-left-color:var(--red)">
+<b class="h">Live defect, raised as QG-178</b>
+<span class="mono">work_outcome</span> reads <b>&ldquo;1 cases created&rdquo;</b> when a request produced exactly one case.
+Plural counts are correct. Because the string is pre-rendered server-side, <b>the strip in element 6 will print the defect
+verbatim</b> &mdash; fixing it at the source fixes both pages. Verified on lab: <span class="mono">REQ-114</span> has
+<span class="mono">cases_count: 1</span> and <span class="mono">work_outcome: &ldquo;1 cases created&rdquo;</span>, while
+<span class="mono">REQ-93</span> and <span class="mono">REQ-92</span> read <span class="mono">&ldquo;13 cases created&rdquo;</span>
+and <span class="mono">&ldquo;10 cases created&rdquo;</span> correctly.
+</div>
+
+<div class="shotwrap">
+<div class="shot">
+<div class="ui" style="height:520px">
+
+  <div class="nav">
+    <div class="brand"><b>QOps <i>Harness</i></b><span>Web UI for test ops</span></div>
+    <div class="ni on"><span class="ico">&#9636;</span>Requests</div>
+    <div class="ns"><span class="ico">&#9636;</span>Test cases <em>&#8964;</em></div>
+    <div class="ni sub"><span class="ico">&#8801;</span>Failed</div>
+    <div class="ni sub"><span class="ico">&#8801;</span>All cases</div>
+    <div class="ni sub"><span class="ico">&#9701;</span>Executed history</div>
+    <div class="ns"><span class="ico">&#9880;</span>Test groups <em>&#8250;</em></div>
+    <div class="ns"><span class="ico">&#9707;</span>Knowledge <em>&#8250;</em></div>
+    <div class="ns"><span class="ico">&#9638;</span>Dashboards <em>&#8250;</em></div>
+    <div class="navtag">Left panel &mdash; unchanged<br>and out of scope</div>
+  </div>
+
+  <div class="main">
+
+    <div class="crumb"><span class="pin">1</span><a href="#">&#8592; Requests</a>
+      <span style="margin-left:9px" class="m">qops-harness.lab.gend.vn/requests/REQ-114?tab=cases</span></div>
+
+    <div class="top">
+      <div class="r1"><span class="pin">2</span><span class="k">REQ-114</span>
+        <span class="ttl">Risk dashboard &mdash; Total Risk table &amp; download report</span>
+        <span class="oc">15 cases created</span>
+        <span class="lz" style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 6px;border-radius:3px;background:var(--ambg);color:var(--amb)">to_review &middot; 3</span>
+        <span style="margin-left:auto" class="btn"><span class="pin">4</span>View prompt</span></div>
+      <div class="prompt"><span class="pin">3</span><span class="t">Project: aloha Go to workbench-app.lab.gend.vn Click on Risk tab Verify the Total Risk table is displayed Verify the Download Report button is present and enabled Verify risk values format to two decimals&hellip;</span></div>
+      <div class="meta"><span class="pin">5</span>nguyenhoangly103 &middot; 2h &middot; all cases inherit <b>risk / dashboard</b>
+        <span class="tag">fund:public</span><span class="tag">env:lab</span></div>
+      <div class="cnts"><span class="pin">6</span>
+        <div class="ct"><b>15</b><span>cases produced</span></div>
+        <div class="ct"><b style="color:var(--grn)">9</b><span>passed</span></div>
+        <div class="ct"><b style="color:var(--red)">3</b><span>failed</span></div>
+        <div class="ct"><b style="color:var(--muted)">3</b><span>never run</span></div>
+        <div class="ct"><b>6</b><span>categories covered</span></div>
+      </div>
+    </div>
+
+    <div class="tabs"><span class="tab on"><span class="pin">7</span>Cases</span>
+      <span class="tab">Info</span><span class="tab">Execution</span><span class="tab">History</span></div>
+
+    <div class="acbar"><span class="pin">13</span><span class="chev">&#9656;</span><b>Acceptance criteria</b>
+      <span>4 criteria from the request</span>
+      <span style="margin-left:auto">collapsed by default &mdash; what these cases are supposed to satisfy</span></div>
+
+    <div class="crh"><span>#</span><span></span><span>Case &middot; what it verifies</span><span>Category</span><span>Last run</span></div>
+
+    <div class="gh"><span class="pin">8</span><span class="chev">&#9662;</span><b>Positive</b><span>5 cases</span></div>
+
+    <div class="cr hov"><span class="m ix"><span class="pin">9</span>01</span>
+      <span class="dot" style="background:var(--grn)"></span>
+      <span><span class="nm2">Verify Total Risk table is displayed</span>
+        <span class="pp">Checks the dashboard renders its totals table on first load</span></span>
+      <span class="tag">positive</span><span class="lastrun m">passed &middot; 1:01</span></div>
+
+    <div class="cr"><span class="m ix">02</span>
+      <span class="dot" style="background:var(--grn)"></span>
+      <span><span class="nm2">Verify Download Report button is displayed</span>
+        <span class="pp">Checks the export control is present and enabled on the dashboard</span></span>
+      <span class="tag">positive</span><span class="lastrun m">passed &middot; 0:47</span></div>
+
+    <div class="cr"><span class="m ix">04</span>
+      <span class="dot" style="background:var(--red)"></span>
+      <span><span class="nm2">Verify Total Risk table renders 8 metric rows</span>
+        <span class="pp">Checks the expected metric set is complete and none are dropped</span></span>
+      <span class="tag">positive</span><span class="lastrun m">failed &middot; 0:19</span></div>
+
+    <div class="gh" style="background:var(--sub)"><span class="pin">10</span><span class="chev">&#9656;</span><b>Negative</b><span>4 cases</span>
+      <span style="margin-left:auto; color:var(--btext); font-weight:650">collapsed &mdash; rows hidden, the count still counts</span></div>
+
+    <div class="gh"><span class="chev">&#9662;</span><b>Boundary</b><span>3 cases</span></div>
+
+    <div class="cr"><span class="m ix">10</span>
+      <span class="dot" style="background:var(--red)"></span>
+      <span><span class="nm2"><span class="pin">11</span>Application loads without redirect loop and displays main fund navigation and Overview tab when navigating to workbench-app.lab.gend.vn</span>
+        <span class="pp">Catches the redirect loop that leaves a signed-in user stranded</span></span>
+      <span class="tag">boundary</span><span class="lastrun m">failed &middot; 0:19</span></div>
+
+    <div class="cr"><span class="m ix">12</span>
+      <span class="dot" style="background:var(--disabled)"></span>
+      <span><span class="nm2">Verify Total Risk handles 500+ holdings without truncation</span>
+        <span class="pp">Checks no rows are dropped at high volume</span></span>
+      <span class="tag">boundary</span><span class="lastrun m">&mdash;</span></div>
+
+    <div class="legend">
+      <span><i class="dot" style="background:var(--grn)"></i> passed</span>
+      <span><i class="dot" style="background:var(--red)"></i> failed</span>
+      <span><i class="dot" style="background:var(--disabled)"></i> never run</span>
+      <span>The dot is the <b>last run</b>. It is not an approval state &mdash; there is no approval state.</span>
+    </div>
+
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ================= ZONE A ================= -->
+<h2>A &middot; The header strip</h2>
+<div class="zh">Elements 1&ndash;6 <span>Everything about the request, in the space nine sections used to take</span></div>
+<p class="lead">The shipped Info tab carries <b>nine</b> stacked sections, in this order: <span class="mono">Test request</span> &middot;
+<span class="mono">Request ID</span> &middot; <span class="mono">Request attributes</span> &middot;
+<span class="mono">Linked test cases</span> &middot; <span class="mono">Acceptance criteria</span> &middot;
+<span class="mono">Next step</span> &middot; <span class="mono">Direct test</span> &middot; <span class="mono">Lifecycle</span> &middot;
+<span class="mono">Request setup</span>. <b>All nine stay on Info</b> and none of them moves &mdash; with one exception,
+<i>Acceptance criteria</i>, which element 13 also surfaces above the manifest.</p>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">1</span><span class="nm">Back to Requests</span><span class="qg">QG-177 &middot; ROUNDTRIP</span><span class="where">above the strip &middot; left</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>A link back to the list, beside the page&rsquo;s own address.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The reader arrived from a filtered list. This is how they get back to it with the filter intact.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; QG-177</b>
+    <b>Back restores the list exactly as it was left</b> &mdash; filter chips, search text and scroll position. This is the QG-166 rule
+    extended to the Cases view, and it is the difference between QA opening ten cases and QA opening one. The URL itself is
+    <span class="mono">/requests/REQ-114?tab=cases</span> &mdash; a paste-into-Teams link that opens the cases for a reader who has
+    never used the list. <b>Shipped and verified:</b> QG-165 put the page at that address, and QG-141 returns the absolute link as
+    <span class="mono">key_url</span>, so nothing needs to build it by hand.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">2</span><span class="nm">Key, title and Outcome</span><span class="qg">QG-173 &middot; QG-141</span><span class="where">strip &middot; first line</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The request key, its one-line title, and the derived Outcome string.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Confirms in one glance that this is the request the reader meant to open.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; one Outcome, and it has a name</b>
+    The field is <b><span class="mono">work_outcome</span></b>, shipped by QG-141 and <b>computed on read as a finished string</b> &mdash;
+    <span class="mono">&ldquo;13 cases created&rdquo;</span>. The strip <b>prints it verbatim</b>; it does not compose the sentence from
+    <span class="mono">cases_count</span>, and it is not a second implementation that can drift from the list.
+    <span class="mono">status</span> stays the raw stored field and is never displayed, and the pipeline&rsquo;s own
+    <span class="mono">outcome</span> is untouched and null on every row observed.
+    <b>Not yet true:</b> the shipped detail page displays <span class="mono">work_outcome</span> nowhere &mdash; QG-173 is what makes
+    contract 2 hold. And see <b>QG-178</b>: the string is wrong at a count of one.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">3</span><span class="nm">The prompt, clamped to one line</span><span class="qg">QG-173 &middot; STRIP</span><span class="where">strip &middot; second line</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Today&rsquo;s raw prompt text, truncated to a single line. No derived title.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Enough to recognise the request. Not enough to push the cases below the fold.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; one line here, two on the list</b>
+    The Requests list clamps the prompt to <b>two</b> lines because it is the only description a row has. Here the title carries that
+    weight, so one line is enough &mdash; and every extra line is a case pushed off the screen. <b>Raw text, never a generated summary</b>,
+    consistent with QG-166.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">4</span><span class="nm">View prompt</span><span class="qg">QG-173 &middot; STRIP</span><span class="where">strip &middot; right</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Expands the prompt in full, untruncated.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Judging whether a generated case actually answers what was asked.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; the only control in the strip</b>
+    It is a <b>secondary</b> button, not filled. There is <b>no primary action on this page at all</b>: the one filled button in Harness
+    stays <i>New request</i>, on the list. A page that reads should not look like a page that acts.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">5</span><span class="nm">Inherited feature and labels, stated once</span><span class="qg">QG-173 &middot; STRIP</span><span class="where">strip &middot; third line</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The <span class="mono">feature</span> and <span class="mono">labels[]</span> every case from this request carries, plus author and age.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Says what the whole batch has in common, so the rows do not have to.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; never repeated on a row</b>
+    All fifteen cases inherit the <b>same</b> <span class="mono">feature</span> and the <b>same</b> <span class="mono">labels[]</span>;
+    only <span class="mono">category</span> differs between siblings. Printing an identical pair of tags fifteen times adds noise and no
+    information. <b>Age counts from the last state change</b>, not from creation &mdash; the QG-166 rule, unchanged.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">6</span><span class="nm">The five counts</span><span class="qg">QG-173 &middot; STRIP</span><span class="where">strip &middot; fourth line</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p><b>Cases produced</b>, <b>passed</b>, <b>failed</b>, <b>never run</b>, <b>categories covered</b>.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The shape of the batch before a single row is read.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; counts derive from cases, and nothing else</b>
+    <b>Cases produced is <span class="mono">cases_count</span></b> &mdash; the same field the list shows in its Cases column, never
+    recomputed here, and <b>confirmed live</b> on the shipped payload. The other four derive from the last run of each case and from the
+    distinct <span class="mono">category</span> values. <b>The counts must equal the rows below</b>, collapsed groups included.
+    <b><i>3 need a decision</i> and <i>12 ready to create</i> are not built</b>: no proposed or accepted state exists on a Harness case to
+    count, and a request's cases are already in the catalog rather than waiting to be created.
+    <span class="mono">Categories covered</span> reads <b>1</b> until classification runs, and that is correct.
+    <br><br><b>Added 4 September &mdash; <span class="mono">action_needed</span>.</b> QG-141 also ships an ordered request-level verdict &mdash;
+    <span class="mono">failing &middot; n</span>, <span class="mono">to_review &middot; n</span>, <span class="mono">fix_retry</span>,
+    <span class="mono">none</span>, first match wins. The strip prints it as a pill beside the Outcome and <b>hides it entirely at
+    <span class="mono">none</span></b>. Same string the list shows in its <i>Needs you</i> column.
+    <b>It is not <i>3 need a decision</i>:</b> one verdict for the whole request, not a tally of cases each awaiting a human choice.</div>
+</div>
+
+<!-- ================= ZONE B ================= -->
+<h2>B &middot; The case manifest</h2>
+<div class="zh">Elements 7&ndash;11 <span>The tab, the groups, and the row that is the whole point of the page</span></div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">7</span><span class="nm">Cases &mdash; first tab, and the landing tab</span><span class="qg">QG-172 &middot; CASEFIRST</span><span class="where">tab bar &middot; position 1</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>A fourth tab beside Info, Execution and History &mdash; placed first, and selected when no tab is named.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Makes the cases the subject of the page instead of an appendix to it.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; the landing tab, and a permanent one</b>
+    <b>The Cases tab stays in the bar.</b> It is added at the front and is always visible and always selectable, whichever tab is
+    active &mdash; being the landing view does not dissolve it into the page. <b>Nothing in this epic removes it</b>; the only thing
+    QG-171 retires is the <i>Linked test cases</i> block on Info, under contract 5.
+    <br><br>
+    QG-165 states the Cases tab is out of scope; this fills the slot. <b>Nothing moves between the other three tabs</b> &mdash; Info,
+    Execution and History keep their content and their order. <span class="mono">?tab=</span> gains one value,
+    <span class="mono">cases</span>, and that is what an address with no tab resolves to. A bookmark on
+    <span class="mono">?tab=info</span> keeps working; an unknown value falls back to Cases rather than erroring.
+    <b>A fourth tab alone would have left the request as the subject</b> &mdash; which is the problem this epic exists to fix.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">8</span><span class="nm">Group header</span><span class="qg">QG-174 &middot; MANIFEST</span><span class="where">list &middot; above each group</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The <span class="mono">category</span> name and the number of cases in it.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Turns a flat list of fifteen into five answers about coverage.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; ordered by size, unclassified always last</b>
+    Groups are ordered by <b>case count, largest first</b>, with <span class="mono">unclassified</span> pinned last whatever its size &mdash;
+    it is a work queue, not a category, and it never leads the page. Rows inside a group keep <b>catalog order</b>, so the list is stable
+    between visits. The index column is the position in the request, <b>not a rank</b>.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">10</span><span class="nm">Collapse</span><span class="qg">QG-174 &middot; MANIFEST</span><span class="where">group header &middot; chevron</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>A header can be collapsed to hide its rows, leaving its name and count.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>QA usually work one category at a time. Collapsing the rest brings the one that matters to the top of the screen.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; 3 September, and remembered per user</b>
+    <b>All groups open expanded.</b> A collapsed group is remembered <b>per user, keyed on the signed-in email</b> &mdash; copying the
+    mechanism the request Info panel already uses for its field choices, rather than introducing a second one.
+    <b>Collapse is display-only</b>: the counts in the strip keep describing every case the request produced, collapsed or not.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">9</span><span class="nm">The case row</span><span class="qg">QG-174 &middot; QG-168</span><span class="where">list &middot; five fields, in order</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Index, a status dot for the last run, the case name in full, the one-line purpose, the category tag &mdash; and the last run result.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Lets a reader judge a case without opening it. That is the entire thesis of the page.</p></div>
+    <div class="fld full"><div class="lb">Not on the row</div><p><span class="mono">feature</span> and <span class="mono">labels[]</span> &mdash; element 5 states them once. No priority: <b>there is no priority field on a Harness case</b>.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; the dot is the last run, and the name is never truncated</b>
+    The dot reports <b>passed, failed or never run</b>, with the run date on hover. It is not <i>ready</i> / <i>duplicate</i> /
+    <i>needs a decision</i>: those are approval states, and Harness has none.
+    <b>The name is never truncated</b> &mdash; element 11 is a real 135-character case name, wrapped to two lines, because the end of a
+    Harness case name is usually the part that identifies it. The <b>purpose sentence</b> under it comes from QG-168 and is absent, not
+    faked, when it has not been generated.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">11</span><span class="nm">Opening a case</span><span class="qg">QG-176 &middot; OPENCASE</span><span class="where">whole row &middot; click target</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The row is a link into the catalog, carrying the request key so the reader can come back.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The one case that needs a closer look, without losing the batch.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; keyed on <span class="mono">case_id</span>, and nothing is editable here</b>
+    The link uses <b><span class="mono">case_id</span></b>, the catalog&rsquo;s unique identity since 3 August &mdash; not the display index,
+    not the case name, not the spec slug, all of which change. <b>The whole row is the target</b>, as on the Requests list; no dead zone and
+    no separate open icon. <b>Nothing about a case is editable from the request.</b> A row whose case has since been deleted renders with a
+    <i>removed from catalog</i> note and does not navigate &mdash; the request did produce it, so it is not hidden.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">13</span><span class="nm">Acceptance criteria, above the manifest</span><span class="qg">QG-179 &middot; CRITERIA</span><span class="where">between the tabs and the first group</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The request&rsquo;s own acceptance criteria, in a bar that is <b>collapsed by default</b> and expands in place above the groups.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The cases below are supposed to satisfy these. Judging a batch means comparing the two, and today that costs a tab switch.</p></div>
+    <div class="fld full"><div class="lb">Where it comes from</div><p>The <span class="mono">Acceptance criteria</span> section shipped on the Info tab by QG-165. This element <b>surfaces the same content</b>; it does not move it, and Info keeps its copy.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; QG-179, filed 4 September</b>
+    Raised by the BA after the shipped page turned out to carry a section this document never accounted for.
+    <b>It is not in QG-173 and not in QG-174</b>, and it was not bolted onto either: the strip is about the request&rsquo;s identity,
+    and the manifest is about the cases. This is a third thing, so it is a seventh story.
+    <b>Collapsed by default</b>, expanding pushes the groups down rather than covering them, and <b>Info keeps its own copy</b> &mdash;
+    the two render the same field, and neither is the master.</div>
+</div>
+
+<!-- ================= ZONE C ================= -->
+<h2>C &middot; When the data is not there</h2>
+<div class="zh">Element 12 <span>What the page does on the day it ships, and while a request is still running</span></div>
+
+<p class="lead"><b>On the day this ships, <span class="mono">category</span> is <span class="mono">default</span> on all 333 catalog
+cases and nothing generates the purpose sentence.</b> The page must be honest about that without being broken by it, and without
+inventing placeholder text to fill the space.</p>
+
+<div class="shotwrap">
+<div class="shot narrow">
+<div class="ui">
+  <div class="main">
+    <div class="gh"><span class="pin">12</span><span class="chev">&#9662;</span><b>Unclassified</b><span>15 cases</span></div>
+    <div class="cr"><span class="m ix">01</span><span class="dot" style="background:var(--grn)"></span>
+      <span><span class="nm2">Verify Total Risk table is displayed</span></span>
+      <span class="tag">default</span><span class="lastrun m">passed &middot; 1:01</span></div>
+    <div class="cr"><span class="m ix">02</span><span class="dot" style="background:var(--red)"></span>
+      <span><span class="nm2">Verify Download Report button is displayed</span></span>
+      <span class="tag">default</span><span class="lastrun m">failed &middot; 0:19</span></div>
+    <div class="cr"><span class="m ix">03</span><span class="dot" style="background:var(--disabled)"></span>
+      <span><span class="nm2">Verify Risk tab opens from the Public Fund menu</span></span>
+      <span class="tag">default</span><span class="lastrun m">&mdash;</span></div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">12</span><span class="nm">Unclassified, and the missing sentence</span><span class="qg">QG-175 &middot; GAPS</span><span class="where">list &middot; degraded state</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>One group named <span class="mono">Unclassified</span> holding every case, and rows with no second line.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Ships the layout now and lets the data catch up, with no further change to this page.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; degrade, never fake</b>
+    All cases <span class="mono">default</span> renders <b>one</b> group named <span class="mono">Unclassified</span> &mdash; not fifteen
+    groups of one, and not an unlabelled list. A case with no purpose shows <b>no second line at all</b>: no
+    <i>&ldquo;no description&rdquo;</i>, no italic apology, and <b>no empty reserved row</b> that shifts the layout when the sentence
+    finally arrives. As classification and QG-168 land, groups and sentences appear on their own.
+    <b>QG-168 is therefore not a blocker for this epic.</b></div>
+</div>
+
+<h2>What the Cases view shows, by request status</h2>
+<p class="lead">A rule that must be <b>total over the enum</b>, so it is a table rather than seven scenarios &mdash; the same treatment
+QG-141 gave the derived Outcome. <b>There are now two enums, and the table carries both.</b> The page branches on the raw
+<span class="mono">status</span>, because it needs distinctions the bucket collapses &mdash; <span class="mono">pending</span> from
+<span class="mono">running</span>, and <span class="mono">rejected</span> from <span class="mono">duplicate</span>. The
+<span class="mono">work_outcome_bucket</span> column is what the Requests list filters on, and is here so the two cannot drift apart.</p>
+<table>
+<thead><tr><th style="width:17%"><span class="mono">status</span></th><th style="width:19%"><span class="mono">work_outcome_bucket</span></th><th>Cases view shows</th></tr></thead>
+<tbody>
+<tr><td><b class="mono">pending</b></td><td><span class="mono">queued</span></td><td><i>Queued &mdash; no cases yet</i>, and a link to the Execution tab</td></tr>
+<tr><td><b class="mono">running</b></td><td><span class="mono">running</span></td><td>The cases produced so far, above a <i>still running</i> note naming the current step</td></tr>
+<tr><td><b class="mono">awaiting_review</b></td><td><span class="mono">cases_created</span> &middot; <span class="mono">no_cases</span> at 0</td><td>The full list, exactly as for a finished request</td></tr>
+<tr><td><b class="mono">successful</b></td><td><span class="mono">cases_created</span> &middot; <span class="mono">no_cases</span> at 0</td><td>The full list</td></tr>
+<tr><td><b class="mono">failed</b></td><td><span class="mono">no_cases</span> &middot; <span class="mono">cases_created</span> if some landed first</td><td>The cases produced before the failure, above the failure reason and a link to Execution</td></tr>
+<tr><td><b class="mono">rejected</b></td><td><span class="mono">closed</span></td><td><i>This request was closed</i>, and the case count as it stood</td></tr>
+<tr><td><b class="mono">duplicate</b></td><td><span class="mono">closed</span></td><td><i>This request was closed as a duplicate</i>, and a link to the request it duplicates</td></tr>
+</tbody>
+</table>
+<p class="lead" style="margin-top:8px"><b>Observed on lab, 3 September:</b> <span class="mono">awaiting_review</span> with
+<span class="mono">cases_count 1</span> and <span class="mono">13</span> both bucket to <span class="mono">cases_created</span>, and
+<span class="mono">successful</span> with <span class="mono">10</span> does the same. The four remaining status values had no live
+example in the first sixty rows, so <b>their bucket mapping is specified here, not measured</b> &mdash; confirm with the developer
+before QG-175 is closed.</p>
+
+<!-- ================= ZONE D ================= -->
+<h2>D &middot; The contract with the Requests list</h2>
+<div class="zh">QG-177 <span>Five rules that stop the two pages from drifting apart</span></div>
+<table>
+<thead><tr><th style="width:5%">#</th><th style="width:44%">Contract</th><th>How it breaks if ignored</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td><b>One number.</b> The list&rsquo;s <span class="mono">Cases</span> column and the strip&rsquo;s <i>cases produced</i> are the same <span class="mono">cases_count</span>. <b>Undefined until QG-180</b> &mdash; a shared key names two requests with different counts</td><td>Two counters drift, and QA stop trusting both</td></tr>
+<tr><td><b>2</b></td><td><b>One Outcome.</b> Both pages print <span class="mono">work_outcome</span> verbatim &mdash; neither composes it</td><td>The list says <i>13 cases created</i> while the detail says <i>Running</i>. <b>Unmet today:</b> the detail page prints it nowhere</td></tr>
+<tr><td><b>3</b></td><td><b>One route.</b> A row opens <span class="mono">/requests/{key}?tab=cases</span>. <b>Undefined until QG-180</b> &mdash; the route cannot resolve a key that names two requests</td><td>The reader lands on Info and has to find the cases again</td></tr>
+<tr><td><b>4</b></td><td><b>One way back.</b> Browser Back restores filters, search and scroll</td><td>Every case opened costs a re-filter, so QA stop opening them</td></tr>
+<tr><td><b>5</b></td><td><b>One list of cases.</b> The old <i>Linked test cases</i> block dies with the right-hand pane</td><td>Two differently-shaped lists of the same cases, disagreeing</td></tr>
+</tbody>
+</table>
+
+<div class="flag" style="border-left-color:var(--red)">
+<b class="h">Contract 5 is the one that gets forgotten</b>
+The <i>Linked test cases</i> block on the Info tab &mdash; a case name, a raw UUID, no grouping and no purpose &mdash; is exactly what this
+view replaces. <b>It goes when QG-166 deletes the right-hand pane</b>, and QG-177 is not closed until it is gone. Without that,
+Harness ends up with two lists of one request&rsquo;s cases that can disagree with each other.
+</div>
+
+<!-- ================= ZONE E ================= -->
+<h2>E &middot; What D1 showed that is not built</h2>
+<p class="lead">The three case-first layouts were drawn in August as a choice of shape, not against the fields the product has.
+<b>Six elements of D1 have no data behind them.</b> Each would be an invented field or a new state machine, not a layout &mdash;
+so each is out of this epic, and the table below is the record of why.</p>
+<table>
+<thead><tr><th style="width:28%">In the D1 mockup</th><th style="width:36%">Why it cannot ship</th><th>What this page shows instead</th></tr></thead>
+<tbody>
+<tr><td class="strike"><b>3 need you</b> &middot; <b>12 ready to create</b></td><td>No proposed or accepted state exists on a case</td><td>Counts by last-run outcome &mdash; passed, failed, never run</td></tr>
+<tr><td class="strike">Amber rail, <i>needs a decision</i> group</td><td>The same missing state</td><td>Grouping by <span class="mono">category</span> only</td></tr>
+<tr><td class="strike">Status dot: ready / duplicate / conflict</td><td>The same missing state</td><td>The dot reports the last run</td></tr>
+<tr><td class="strike"><b>Accept all 12 ready</b> &middot; <b>Accept group</b></td><td>Writes a state that does not exist. It is an approval workflow, not a page</td><td>Nothing. Its own epic, if the PO wants it</td></tr>
+<tr><td class="strike"><i>Extends 0042</i> &middot; <i>Duplicate</i> &middot; <i>Similar 91%</i></td><td>The Spec 039 ANN dedup verdict exists in the engine but is <b>not exposed on the case API</b></td><td>Nothing. Cheap to add once the verdict is surfaced</td></tr>
+<tr><td class="strike"><span class="mono">P1</span> / <span class="mono">P2</span> / <span class="mono">P3</span></td><td><b>There is no priority field</b> on a Harness case</td><td>Nothing</td></tr>
+<tr><td class="strike">Left nav <i>Repository &middot; Proposed &middot; Failed</i></td><td>The navigation was frozen by the 19 August decision</td><td>The live nav, unchanged and out of scope</td></tr>
+</tbody>
+</table>
+
+<!-- ================= OPEN ================= -->
+<h2>Open on 3 September</h2>
+<p class="lead">Everything above is decided and in Jira, element 13 included. <b>Three questions remain</b> &mdash;
+two field questions that each sit inside a single acceptance row, and one mapping to confirm. None blocks a story.
+<b>One question closed the same day:</b> the shipped detail page carries <b>no Cases tab</b>, so QG-172 is an addition and its
+acceptance stands as written.</p>
+
+<div class="anno">
+  <div class="ah"><span class="nm">Does a request record which request it duplicates?</span><span class="qg open">QG-175 &middot; open</span><span class="where">status table &middot; <span class="mono">duplicate</span> row</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">Why it matters</div><p>The <span class="mono">duplicate</span> row promises a link to the original.</p></div>
+    <div class="fld"><div class="lb">If the answer is no</div><p>The row keeps its message and loses the link. One line of the table changes.</p></div>
+  </div>
+  <div class="ask"><b class="h">Needs dev</b>
+    Ten minutes with whoever owns the request model. <b>Not a blocker</b> &mdash; QG-175 can be built with the link behind the field.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="nm">Does a request keep case references after a case is deleted?</span><span class="qg open">QG-176 &middot; open</span><span class="where">row &middot; <i>removed from catalog</i></span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">Why it matters</div><p>The removed-case row exists only if the reference survives the delete.</p></div>
+    <div class="fld"><div class="lb">If the answer is no</div><p>The state cannot occur, and that scenario comes out of QG-176.</p></div>
+  </div>
+  <div class="ask"><b class="h">Needs dev</b>
+    Same conversation. <b>Not a blocker</b> &mdash; the other two scenarios in QG-176 stand on their own.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="nm">Which bucket do the four unobserved statuses map to?</span><span class="qg open">QG-175 &middot; open</span><span class="where">zone C &middot; status table</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">Why it matters</div><p><span class="mono">pending</span>, <span class="mono">running</span>, <span class="mono">rejected</span> and <span class="mono">duplicate</span> had no live example in the first sixty rows, so their <span class="mono">work_outcome_bucket</span> values in the table are specified, not measured.</p></div>
+    <div class="fld"><div class="lb">If a mapping differs</div><p>One cell of the table changes. The <i>Cases view shows</i> column is unaffected either way, because the page branches on <span class="mono">status</span>.</p></div>
+  </div>
+  <div class="ask"><b class="h">Needs dev</b>
+    One question to whoever wrote the derivation in QG-141. <b>Confirm before QG-175 is closed.</b></div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="nm">Closed &mdash; does the shipped page already carry a Cases tab?</span><span class="qg">QG-172 &middot; answered</span><span class="where">tab bar</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">Answer</div><p><b>No.</b> The page live at <span class="mono">/requests/REQ-114</span> carries <span class="mono">Info</span>, <span class="mono">Execution</span> and <span class="mono">History</span> and nothing else.</p></div>
+    <div class="fld"><div class="lb">Consequence</div><p>QG-172 is an <b>addition</b>, not a change to an existing tab. Its acceptance stands as written and needs no rewording.</p></div>
+  </div>
+  <div class="done"><b class="h">Closed 3 September</b>
+    Answered by reading the shipped page rather than by asking &mdash; QG-165 merged in PR&nbsp;#82 the same day, and the tab elements
+    on the live page are <span class="mono">request-workbench__tab</span> &times; 3.</div>
+</div>
+
+<p class="lead" style="margin-top:22px; font-size:12.5px">Prepared by the Business Analyst, 3 September 2026.
+Per-issue mockups: <b>QG-172_CASEFIRST</b> &middot; <b>QG-173_STRIP</b> &middot; <b>QG-174_MANIFEST</b> &middot;
+<b>QG-175_GAPS</b> &middot; <b>QG-176_OPENCASE</b> &middot; <b>QG-177_ROUNDTRIP</b> &middot; <b>QG-179_CRITERIA</b>, one per issue.
+The Requests list it pairs with: <b>Harness_Request_List_As_Built.html</b>.
+Superseded by this document: <b>Harness_Request_CaseFirst_Three_Designs.html</b> &mdash; keep it for the D1/D2/D3 comparison and the
+reasoning, not for the fields.
+Tickets: <b>QG-172</b> &middot; <b>QG-173</b> &middot; <b>QG-174</b> &middot; <b>QG-175</b> &middot; <b>QG-176</b> &middot; <b>QG-177</b>,
+all under <b>QG-171</b>. Depends on <b>QG-141</b> &middot; <b>QG-165</b> &middot; <b>QG-166</b> &middot; <b>QG-168</b>, under QG-169.
+<b>Revised 3 September 2026, evening</b>, against PRs #81, #82 and #83 and a live check of
+<span class="mono">qops-harness.lab.gend.vn</span>. Raised from that check: <b>QG-178</b>, the
+<span class="mono">work_outcome</span> pluralisation defect. <b>Element 13 was filed as QG-179 on 4 September</b>, and all seven
+descriptions now match this document &mdash; example keys included, which are <span class="mono">REQ-201</span> and
+<span class="mono">REQ-202</span>, deliberately above the live range so a parsed spec step cannot hit a real request.
+<b>All seven per-issue mockups were revised on 4 September to match</b> &mdash; keys, the nine Info sections,
+<span class="mono">work_outcome</span>, the bucket column, and QG-166's held status. <b>QG-179_CRITERIA</b> was drawn new.</p>
+
+</div>
+</body>
+</html>

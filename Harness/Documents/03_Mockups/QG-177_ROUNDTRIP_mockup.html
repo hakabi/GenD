@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-177 &mdash; One count, one route, one way back</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--brand);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  .cap.bad{color:var(--danger-fg);background:var(--danger-bg)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td b{color:var(--text)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .note.warn{border-left-color:var(--warn-bd);background:var(--warn-bg)}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .urlbar{display:flex;align-items:center;gap:8px;padding:6px 11px;background:var(--sunken);
+          border-bottom:1px solid var(--border);font-family:"Fira Code",ui-monospace,Consolas,monospace;
+          font-size:10.5px;color:var(--text2)}
+  .urlbar em{font-style:normal;color:var(--brand-text);font-weight:600}
+  .bar{padding:6px 13px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .chip{border:1px solid var(--border);background:var(--input);border-radius:var(--r);padding:3px 8px;
+        font-size:10px;color:var(--text2)}
+  .chip.on{background:var(--brand-subtle);border-color:var(--brand);color:var(--brand-text);font-weight:600}
+  .lh,.lr{display:grid;grid-template-columns:78px 1fr 118px 46px 84px;gap:10px;padding:7px 13px;align-items:center}
+  .lh{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+      border-bottom:1px solid var(--border)}
+  .lr{border-bottom:1px solid var(--border);font-size:10.5px}
+  .lr.hot{background:var(--brand-subtle);outline:2px solid var(--brand);outline-offset:-2px}
+  .k{font-size:11px;font-weight:650;color:var(--brand-text)}
+  .clamp1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}
+  .mark{background:var(--warn-bg);color:var(--warn);font-weight:700;padding:0 4px;border-radius:var(--r)}
+  .arrow{text-align:center;font-size:18px;color:var(--brand-text);margin:8px 0 0}
+  .strip{padding:9px 13px;border-bottom:1px solid var(--border)}
+  .cnts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .ct{border:1px solid var(--border);border-radius:var(--r);padding:4px 9px;background:var(--sunken);min-width:70px}
+  .ct b{display:block;font-size:14px;font-weight:700;line-height:1.15}
+  .ct span{font-size:8.5px;color:var(--muted)}
+  .gh{display:flex;align-items:center;gap:8px;padding:5px 13px;background:var(--sunken);
+      border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)}
+  .gh b{font-size:10.5px;color:var(--text)}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-177</span><span class="id">ROUNDTRIP</span></div>
+  <h1>One count, one route, one way back</h1>
+  <p>The Requests list and the request detail page describe the same thing and <b>must not disagree</b>. This story is the contract between them.</p>
+
+  <div class="card">
+    <div class="cap">The list &mdash; filtered, searched, scrolled</div>
+    <div class="ui">
+      <div class="urlbar"><span>qops-harness.lab.gend.vn/requests</span></div>
+      <div class="bar"><span class="chip on">Needs me &middot; 2</span><span class="chip">Outcome &#8964;</span>
+        <span class="chip">Author &#8964;</span><span class="chip">Search: <b>risk</b></span></div>
+      <div class="lh"><span>Request</span><span>Prompt</span><span>Outcome</span><span>Cases</span><span>Needs you</span></div>
+      <div class="lr hot"><span class="k">REQ-201</span><span class="clamp1">Project: aloha Go to workbench-app.lab.gend.vn Click on Risk tab Verify the Total Risk table&hellip;</span>
+        <span style="color:var(--success);font-weight:650">15 cases created</span><span class="m mark">15</span><span style="color:var(--muted)">3 to review</span></div>
+      <div class="lr"><span class="k">REQ-198</span><span class="clamp1">Project: aloha Go to workbench-app.lab.gend.vn Click on Cash Forecast tab&hellip;</span>
+        <span style="color:var(--success);font-weight:650">6 cases created</span><span class="m">6</span><span style="color:var(--muted)">&mdash;</span></div>
+    </div>
+  </div>
+
+  <div class="arrow">&darr; one route &mdash; the row opens the <b>Cases</b> view, not Info</div>
+
+  <div class="card">
+    <div class="cap good">The detail &mdash; same number, same Outcome string</div>
+    <div class="ui">
+      <div class="urlbar"><span>qops-harness.lab.gend.vn/requests/REQ-201<em>?tab=cases</em></span></div>
+      <div class="strip">
+        <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><span class="k">REQ-201</span>
+          <span style="font-size:12.5px;font-weight:600">Risk dashboard &mdash; Total Risk table &amp; download report</span>
+          <span style="color:var(--success);font-weight:650;font-size:10.5px">15 cases created</span></div>
+        <div class="cnts"><div class="ct"><b class="mark">15</b><span>cases produced</span></div>
+          <div class="ct"><b style="color:var(--success)">9</b><span>passed</span></div>
+          <div class="ct"><b style="color:var(--danger)">3</b><span>failed</span></div>
+          <div class="ct"><b style="color:var(--muted)">3</b><span>never run</span></div></div>
+      </div>
+      <div class="gh"><b>Positive</b><span>5 cases</span></div>
+      <div style="padding:7px 13px;font-size:10px;color:var(--muted)">&hellip; <b class="mark">15</b> rows in total, across five groups</div>
+    </div>
+  </div>
+
+  <h2>The five contracts</h2>
+  <table>
+  <thead><tr><th style="width:5%">#</th><th style="width:42%">Contract</th><th>How it breaks if ignored</th></tr></thead>
+  <tr><td><b>1</b></td><td><b>One number.</b> The list's <span class="mono">Cases</span> column and the strip's <i>cases produced</i> are the same <span class="mono">cases_count</span> &mdash; QG-141</td><td>Two counters drift and QA stops trusting both</td></tr>
+  <tr><td><b>2</b></td><td><b>One Outcome.</b> Both pages print <span class="mono">work_outcome</span> verbatim &mdash; neither composes it. <b>Unmet today:</b> the shipped detail page prints it nowhere</td><td>The list says <i>15 cases created</i> while the detail says <i>Running</i></td></tr>
+  <tr><td><b>3</b></td><td><b>One route.</b> A row opens <span class="mono">/requests/{key}?tab=cases</span></td><td>The reader lands on Info and has to find the cases again</td></tr>
+  <tr><td><b>4</b></td><td><b>One way back.</b> Browser Back restores filters, search and scroll</td><td>Every case opened costs a re-filter. QA stop opening them</td></tr>
+  <tr><td><b>5</b></td><td><b>One list of cases.</b> The old <i>Linked test cases</i> block dies with the right-hand pane</td><td>Two differently-shaped lists of the same cases, disagreeing</td></tr>
+  </table>
+
+  <div class="card">
+    <div class="cap bad">Retired by this story &mdash; the Linked test cases block</div>
+    <div class="ui">
+      <div style="padding:9px 13px">
+        <div style="font-size:10.5px;font-weight:600">Linked test cases <span style="color:var(--muted);font-weight:400">1</span></div>
+        <div style="font-size:9.5px;color:var(--muted);margin-top:2px">This request runs one test case.</div>
+        <div style="border:1px solid var(--border);border-radius:var(--r);padding:6px 9px;margin-top:6px">
+          <div style="font-size:10px;font-weight:600">Direct test</div>
+          <div class="m" style="font-size:9px;color:var(--muted)">b0ead3be-61f0-4066-b920-e47b0d12ede8</div>
+        </div>
+        <div style="font-size:10px;color:var(--danger-fg);margin-top:7px">
+          <b>Gone the day QG-166 lands.</b> A case name with no purpose, a raw UUID, and no grouping &mdash;
+          this block is the thing the Cases view replaces.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Rules</h2>
+  <ul>
+    <li><b>What contract 5 retires is a block on the Info tab, not a tab.</b> The Cases tab added by QG-172 is permanent and is untouched by this story.</li>
+    <li><b>Neither page computes the count itself.</b> Both read <span class="mono">cases_count</span>; the row total below must equal it, collapsed groups included.</li>
+    <li>Back after opening a request restores the <b>filters, the search text and the scroll position</b> &mdash; the QG-166 rule, extended to the Cases view.</li>
+    <li>A deep link to <span class="mono">/requests/REQ-201</span> pasted into Teams opens the Cases view for a reader who has never used the list.</li>
+    <li><b>No second case list survives.</b> After QG-166, <i>Linked test cases</i> exists nowhere in Harness.</li>
+  </ul>
+
+  <div class="note" style="border-left-color:var(--danger)"><b class="h">Contracts 1 and 3 are undefined until QG-180 is fixed</b>
+  <span class="mono">key</span> is <b>not unique</b> on lab today: 60 rows carry only <b>45 distinct keys</b>, and <b>15 keys name two
+  different requests</b> with different <span class="mono">cases_count</span>. <i>One number</i> and <i>one route</i> both assume one key
+  means one request. <b>This story cannot be verified, let alone closed, while that holds.</b>
+  <br><br>The keys are stable &mdash; the same request always gets the same key &mdash; so this is a collision, not drift.
+  Raised as <b>QG-180</b> under QG-169.</div>
+
+  <div class="note warn"><b class="h">Sequencing &mdash; and QG-166 is held</b>
+  Contract 5 cannot be verified until <b>QG-166</b> has deleted the right-hand pane. The other four can be tested
+  as soon as QG-172 and QG-173 are in. Do not close this story on four of five.
+  <br><br><b>As of 4 September QG-166 has not started</b>, by design: the QG-165 guard requires QA to use
+  <span class="mono">/requests/REQ-###</span> for real work first. QG-152, QG-167 and QG-170 queue behind it too.</div>
+
+  <div class="ft">Mockup for <b>QG-177</b>, under epic QG-171 &middot; Business Analyst, 3 September 2026 &middot; <b>revised 4 September</b> against the shipped QG-141, QG-164 and QG-165 &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

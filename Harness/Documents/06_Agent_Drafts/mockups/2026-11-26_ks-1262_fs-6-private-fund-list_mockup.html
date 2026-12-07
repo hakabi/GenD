@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS-1262 mockup</title><script>(function(){var t=new URLSearchParams(location.search).get('theme');
+if(t)document.documentElement.setAttribute('data-theme',t);})();</script><style>
+:root{--bg:#0d1117;--bg2:#161b27;--bg3:#1e2536;--bg4:#252e42;--t1:#f6f9ff;--t2:#e4ecf7;--t3:#c0cede;--t4:#90a4bc;
+--border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.07);
+--up:#10b981;--up-lt:rgba(16,185,129,.12);--dn:#f43f5e;--dn-lt:rgba(244,63,94,.12);
+--blue:#3b82f6;--blue-lt:rgba(59,130,246,.12);--amber:#f59e0b;--amber-lt:rgba(245,158,11,.12);
+--purple:#8b5cf6;--purple-lt:rgba(139,92,246,.12);--inp:#252e42;--ro:#1e2536}
+[data-theme="light"]{--bg:#eef2f7;--bg2:#ffffff;--bg3:#e2e8f0;--bg4:#d4dce8;--t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#3a536b;
+--border:rgba(0,0,0,.13);--border2:rgba(0,0,0,.08);
+--up:#047857;--up-lt:rgba(4,120,87,.10);--dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+--blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);--amber:#b45309;--amber-lt:rgba(180,83,9,.10);
+--purple:#6d28d9;--purple-lt:rgba(109,40,217,.10);--inp:#e8edf4;--ro:#f1f4f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t2);font:400 13px/1.5 "Inter",system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.pg{width:1240px;margin:0 auto;padding:28px 28px 34px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.key{font:500 12px "IBM Plex Mono",monospace;padding:3px 9px;border-radius:4px;color:#fff;background:var(--dn)}
+.key.story{background:var(--up)}.key.epic{background:var(--purple)}
+.tag{font:500 11px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:4px;background:var(--bg3);color:var(--t3)}
+.tag.hi{background:var(--dn-lt);color:var(--dn)}.tag.lo{background:var(--amber-lt);color:var(--amber)}
+h1{font-size:21px;font-weight:500;color:var(--t1);margin:10px 0 4px;letter-spacing:-.01em}
+.lede{color:var(--t3);margin:0 0 16px;max-width:1000px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.one{display:grid;grid-template-columns:1fr;gap:18px}
+.pane{background:var(--bg2);border:1px solid var(--border);border-radius:7px;overflow:visible}
+.pane>.cap{border-radius:7px 7px 0 0}.pane>.stage{border-radius:0 0 7px 7px}
+.cap{padding:8px 14px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.cap.now{background:var(--dn-lt);color:var(--dn)}.cap.new{background:var(--up-lt);color:var(--up)}.cap.ref{background:var(--blue-lt);color:var(--blue)}
+.stage{padding:18px;background:var(--bg)}
+/* dialog */
+.dlg{background:var(--bg2);border:1px solid var(--border);border-radius:7px;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.dlg-h b{font-weight:500;color:var(--t1);font-size:14px}
+.btn{font:500 12px Inter,system-ui,sans-serif;padding:6px 13px;border-radius:5px;border:1px solid var(--border);background:var(--bg3);color:var(--t2);display:inline-block}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tabs{display:flex;gap:22px;padding:0 14px;border-bottom:1px solid var(--border)}
+.tabs span{padding:10px 0 9px;font-weight:500;color:var(--t3)}
+.tabs span.on{color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:14px}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.f{position:relative}.f.span2{grid-column:span 2}.f.span4{grid-column:1/-1}
+.lbl{font-weight:500;color:var(--t1);font-size:12px;margin-bottom:5px;display:block}
+.req{margin-left:3px}
+.lbl.up{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+.req{color:var(--dn)}
+.in{height:32px;border:1px solid var(--border);border-radius:5px;background:var(--inp);padding:6px 10px;color:var(--t2);display:flex;align-items:center;justify-content:space-between;font-size:12.5px}
+.in.ro{background:var(--ro);color:var(--t4);border-style:dashed}
+.in.ph{color:var(--t4)}
+.in.err{border-color:var(--dn);box-shadow:0 0 0 2px var(--dn-lt)}
+.in.dis{opacity:.55}
+.chev::after{content:"\25BE";color:var(--t4);font-size:11px}
+.lock::before{content:"\1F512";font-size:10px;margin-right:6px;filter:grayscale(1);opacity:.7}
+.emsg{color:var(--dn);font-size:11px;margin-top:3px}
+.hint{color:var(--t4);font-size:11px;margin-top:3px}
+.ftr{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:11px 14px;border-top:1px solid var(--border)}
+.ftr .m{margin-right:auto;font-size:12px}
+.m.bad{color:var(--dn)}.m.ok{color:var(--up)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 11px "IBM Plex Mono",monospace;padding:4px 9px;border-radius:4px;background:var(--blue-lt);color:var(--blue);border:1px solid var(--border2)}
+/* callouts */
+.n{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:var(--amber);color:#fff;font:500 11px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--bg2);z-index:3}
+.n.i{position:static;box-shadow:none;flex:none}
+.notes{margin-top:18px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:14px 16px}
+.notes h3{margin:0 0 8px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--t4)}
+.nl{display:flex;gap:10px;align-items:flex-start;margin:7px 0;color:var(--t3)}
+.nl b{color:var(--t1);font-weight:500}
+.ft{margin-top:16px;font-size:11px;color:var(--t4);display:flex;justify-content:space-between;gap:20px}
+/* fund page */
+.sec{border:1px solid var(--border);border-radius:7px;overflow:visible;background:var(--bg2);margin-bottom:12px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--bg3);border-bottom:1px solid var(--border);border-radius:7px 7px 0 0}
+.sec-h b{font-weight:500;color:var(--t1)}
+.badge{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.05em;color:var(--t3);position:relative;padding:2px 6px;border-radius:4px}
+.badge.bad{color:var(--dn);background:var(--dn-lt)}.badge.good{color:var(--up);background:var(--up-lt)}
+.menu{position:absolute;left:0;right:0;top:56px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.22);z-index:5;padding:4px 0}
+.menu div{padding:6px 11px;display:flex;justify-content:space-between;color:var(--t2)}
+.menu .off{color:var(--t4);opacity:.55}
+.menu .cur{background:var(--blue-lt);color:var(--blue)}
+.menu .why{font-size:10.5px;color:var(--t4)}
+table.k{width:100%;border-collapse:collapse;font-size:12px}
+table.k th{font:500 10.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--t4);text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}
+table.k td{padding:7px 10px;border-bottom:1px solid var(--border2);color:var(--t3);vertical-align:top}
+table.k td b{color:var(--t1);font-weight:500}
+.st{font:500 10.5px "IBM Plex Mono",monospace;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.st.ok{background:var(--up-lt);color:var(--up)}.st.no{background:var(--dn-lt);color:var(--dn)}.st.wait{background:var(--amber-lt);color:var(--amber)}.st.q{background:var(--blue-lt);color:var(--blue)}
+.mini{font-size:12px}
+.mini .row{display:grid;grid-template-columns:2fr 1.3fr 1.2fr 1fr;gap:8px;padding:6px 10px;border-bottom:1px solid var(--border2);color:var(--t3)}
+.mini .row.h{font:500 10px "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--t4)}
+.mini .grp{padding:7px 10px;font-weight:500;color:var(--t1);background:var(--bg3)}
+.mini .new{background:var(--up-lt)}
+</style></head><body><div class="pg">
+<div class="hd"><span class="key">KS-1262</span><span class="tag">Bug</span><span class="tag hi">High</span><span class="tag">Aloha v2 · Fund Setup parity</span></div>
+<h1>Fund Setup dialog, Modeling tab: Private fund type opens the Fund List</h1><p class="lede">In v1, choosing <b>Private Fund</b> switches the form to a private-manager layout where the user adds one or more funds under one manager. In v2, choosing <b>Private</b> changes nothing.</p>
+<div class="two"><div class="pane"><div class="cap now">Today · v2 · Modeling, Fund Type Private</div><div class="stage"><div class="dlg"><div class="dlg-h"><b>Fund Setup</b><span class="btn">Close</span></div><div class="tabs"><span class="">Pipeline</span><span class="on">Modeling</span></div><div class="grid "><div class="f "><div class="lbl">Fund Type</div><div class="in chev "><span>Private</span></div></div><div class="f "><div class="lbl">Fund Manager Name</div><div class="in "><span></span></div></div><div class="f "><div class="lbl">Fund Name</div><div class="in "><span></span></div></div><div class="f "><div class="lbl">Sub-Asset-Class</div><div class="in chev "><span></span></div></div></div><div class="ftr"><span class="m "></span><span class="btn">Cancel</span><span class="btn pri">Save</span></div></div></div></div><div class="pane"><div class="cap new">Proposed · Modeling, Fund Type Private</div><div class="stage"><div class="dlg"><div class="dlg-h"><b>Fund Setup</b><span class="btn">Close</span></div><div class="tabs"><span class="">Pipeline</span><span class="on">Modeling</span></div><div class="grid "><div class="f "><span class="n">1</span><div class="lbl">Fund Type</div><div class="in chev "><span>Private</span></div></div><div class="f "><div class="lbl"></div><div class="in ph" style="visibility:hidden"><span></span></div></div><div class="f span2" style="font-weight:500;color:var(--t1);border-bottom:1px solid var(--border);padding:6px 0 5px;margin-top:2px">Private Equity Information</div><div class="f "><div class="lbl">Fund Manager<span class="req">*</span></div><div class="in chev "><span>Ardent Capital Partners</span></div></div><div class="f "><div class="lbl">Lowest Level Sub-Asset Class<span class="req">*</span></div><div class="in chev "><span>US Buyout</span></div></div><div class="f span2" style="font-weight:500;color:var(--t1);border-bottom:1px solid var(--border);padding:6px 0 5px;margin-top:2px"><span class="n" style="top:-6px;right:-9px">2</span>Fund List · fund names must be different</div><div class="f span2"><div class="lbl">Fund Name 1<span class="req">*</span></div><div class="in "><span>Ardent Capital Fund IV</span></div></div><div class="f span2"><span class="n">3</span><div class="lbl">Fund Name 2<span class="req">*</span></div><div class="in err "><span>Ardent Capital Fund IV</span></div><div class="emsg">This name is already in the list</div></div><div class="f span2"><div class="lbl">Fund Name 3<span class="req">*</span></div><div class="in "><span>Ardent Co-Invest II</span></div></div><div class="f span2"><span class="n" style="top:-6px;left:118px;right:auto">4</span><span class="btn" style="border-style:dashed;color:var(--blue)">+ Add Fund</span></div></div><div class="ftr"><span class="m bad"><span style="position:relative;padding-right:22px">Fix 1 field to enable Save.<span class="n" style="top:-4px;right:-4px">5</span></span></span><span class="btn">Cancel</span><span class="btn pri" style='opacity:.45'>Save</span></div></div></div></div></div>
+<div class="notes"><h3>Callouts</h3><div class="nl"><span class="n i">1</span><div><b>Fund Type Private switches the layout</b>: a Private Equity Information section (Fund Manager, Lowest Level Sub-Asset Class), then a Fund List. Public keeps today's fields.</div></div><div class="nl"><span class="n i">2</span><div><b>Fund List</b> holds one or more funds under the same manager. Its heading carries the rule from v1: fund names can't repeat.</div></div><div class="nl"><span class="n i">3</span><div><b>Duplicate name</b> is flagged on the row, the same way as a missing required field (KS-1246).</div></div><div class="nl"><span class="n i">4</span><div><b>Add Fund</b> adds the next Fund Name row. Rows after the first can be removed. In v1, Add Fund adds nothing until Fund Name 1 is filled.</div></div><div class="nl"><span class="n i">5</span><div><b>Save stays disabled</b> until every required field is valid, as in v1. Saving creates the manager with every fund in the list. That isn't tested in either app yet, because a save may reach Finpilot staging.</div></div></div>
+<div class="ft"><span>BA mockup, 2026-11-26. Proposal, not a pixel spec. It keeps v2's current layout and uses v2 tokens. v1 = workbench-app sandbox.</span><span class="mono">KS-1262 · KS-758 · KS-745 · KS-754 · KS-1239</span></div>
+</div></body></html>

@@ -17,14 +17,48 @@ four "known gaps" on [KS-1102](https://gendvn.atlassian.net/browse/KS-1102) can 
 
 | # | Gap (as KS-1102 states it) | Design side | Verdict |
 |---|---|---|---|
-| **G1** | Risk Model Scenario Testing tab — *prod has 4 tabs, design has 3* | ✅ Confirmed: 3 tabs | ⚠️ **Misstated.** Not missing — **relocated** |
+| **G1** | Risk Model Scenario Testing tab — *prod has 4 tabs, design has 3* | ✅ Confirmed: 3 tabs | ✅ **The epic is correct.** Genuinely missing — see the correction below |
 | **G2** | Pipeline module | Absent from navigation | Likely a genuine omission |
 | **G3** | Liquidity sidebar home | Absent from navigation | Likely a genuine omission |
 | **G4** | Owned by KS filter | Absent from navigation | Likely a genuine omission |
 
 ---
 
-## G1 — Scenario Testing: relocated, not removed
+## G1 — Scenario Testing: genuinely missing
+
+> 🔴 **RETRACTED 24 August 2026.** Everything below this banner was written on a mistake, and it reversed
+> the epic's correct claim into a wrong one. **Read the correction first; the original text is kept only so
+> the error is traceable.**
+>
+> ### The correction
+>
+> Production has **two different scenario tools**, and this section merged them into one.
+>
+> | | **`Scenario Test`** | **`Scenario Testing`** |
+> |---|---|---|
+> | Where | A top-level **content tab**, beside Liquidity | The Risk Model's **fourth sub-tab** |
+> | Level | Asset class, endowment-wide | **Fund level** — every fund, with its Manager |
+> | Columns | Beta · Expected Beta · Current NAV/MV · Scenario Flows · Scenario NAV · % of Endowment ×2 | Manager · Current NAV · Scenario Flows · Scenario NAV · **Tracking Error · Benchmark · Short Account · Alpha Correlation** |
+> | Actions | Test Scenario Input · Print · Search · + Add/Edit Funds | **Reset to default · Save · Run**, plus flags No Benchmark / Short Account / Change Funds / Manual Funds |
+> | In the design? | **Yes** — reproduced almost exactly inside Equity Beta Model, Prior Day Comparison included | **No. Absent entirely** |
+>
+> **So both statements are true at once.** `Scenario Test` was relocated *and* `Scenario Testing` is
+> missing. **KS-1102's wording — "prod has 4 tabs; design has 3" — was right all along**, and the
+> "misstated" verdict below was wrong.
+>
+> **Evidence:** `../../Harness/Aloha Page/Scenario Test Tab.jpg` and
+> `../../Harness/Aloha Page/Risk Tab with Scenario Testing.jpg`. Both were sitting in the repo, unopened,
+> flagged as **E1** — *"Open both."* Nobody did, and this section is what that cost.
+>
+> **Also visible in those two screenshots, and missed everywhere until now:** production's navigation has
+> **two levels** — scope tabs (Total Endowment · Public Fund · Private Fund · Pipeline) above **seven
+> content tabs** (Overview · Cash Forecast · Return (Public) · Return (Private) · Risk · **Liquidity** ·
+> **Scenario Test**). This is why **G3 is right**: the `Liquidity` tab does exist. It never appeared in the
+> route table because content tabs are not routes.
+
+---
+
+### Original text, retracted
 
 **The epic's framing is wrong, and the correction changes the question.**
 

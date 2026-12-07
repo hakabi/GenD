@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1283 RM-2 History</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css"><link rel="stylesheet" href="../2026-11-30_ks-1267-portfolio/portfolio.css"><link rel="stylesheet" href="rm.css"></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1283 · RM-2 — Risk Model, History: no filters, three columns, last 5 runs only · BA, 2026-12-01</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Risk Model → History</h1>
+  <div class="sub">Left: v2 today. Right: expected, with v1's filters and columns. v2's Total Risk and Exp. Real Ret. columns can stay.</div>
+
+  <div class="ba">
+    <div class="now"><div class="lbl">V2 TODAY · RUN HISTORY · LAST 5 RUNS</div><div class="box">
+      <div class="pb dim" style="font-size:12px">No date range, no Run mode, no Only Owner, no Clear. No way to open a run's report.</div>
+      <table><thead><tr><th>RUN DATE</th><th class="n">TOTAL RISK</th><th class="n">EXP. REAL RET.</th></tr></thead><tbody>
+        <tr><td>2026-11-27</td><td class="n">13.72%</td><td class="n">6.91%</td></tr>
+        <tr><td>2026-11-26</td><td class="n">13.71%</td><td class="n">6.91%</td></tr>
+        <tr><td>2026-11-25</td><td class="n">13.66%</td><td class="n">6.89%</td></tr>
+        <tr><td>2026-11-24</td><td class="n">13.70%</td><td class="n">6.91%</td></tr>
+        <tr><td>2026-11-23</td><td class="n">13.63%</td><td class="n">6.88%</td></tr>
+      </tbody></table>
+      <div class="pb dim" style="font-size:12px">Stops at 5 rows.</div>
+    </div></div>
+
+    <div class="fix"><div class="lbl">EXPECTED · HISTORY RISK REPORT (AS V1)</div><div class="box">
+      <div class="pb hl" style="margin:8px;border-radius:8px">
+        <span class="field">FROM <span class="pin">1</span><span class="in">11/23/2026 📅</span></span><span class="field">TO<span class="in">12/01/2026 📅</span></span>
+        <span class="field">RUN MODE <span class="pin">2</span><span class="in">All ▾</span><span class="dd2"><div class="sel">All</div><div>Regular</div><div>Scenario Testing</div></span></span>
+        <div style="margin-top:8px"><span class="chk" style="margin-right:10px"><i></i>Only Owner <span class="pin">3</span></span><span class="btn primary sm">Clear</span></div>
+      </div>
+      <table><thead><tr><th>AS OF DATE</th><th>USER <span class="pin">4</span></th><th>RUN MODE</th><th>RUN TIME</th><th class="n">TOTAL RISK</th><th class="n">EXP. REAL RET.</th><th>LINK <span class="pin">5</span></th></tr></thead><tbody>
+        <tr><td style="white-space:nowrap">2026-11-30</td><td>system</td><td>Regular</td><td style="white-space:nowrap">2026-11-30 07:20 HST</td><td class="n">13.76%</td><td class="n">6.93%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+        <tr><td style="white-space:nowrap">2026-11-27</td><td>system</td><td>Regular</td><td style="white-space:nowrap">2026-11-27 07:20 HST</td><td class="n">13.72%</td><td class="n">6.91%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+        <tr><td style="white-space:nowrap">2026-11-26</td><td>system</td><td>Regular</td><td style="white-space:nowrap">2026-11-26 07:20 HST</td><td class="n">13.71%</td><td class="n">6.91%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+        <tr><td style="white-space:nowrap">2026-11-25</td><td>system</td><td>Regular</td><td style="white-space:nowrap">2026-11-25 07:20 HST</td><td class="n">13.66%</td><td class="n">6.89%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+        <tr><td style="white-space:nowrap">2026-11-24</td><td>system</td><td>Regular</td><td style="white-space:nowrap">2026-11-24 07:20 HST</td><td class="n">13.70%</td><td class="n">6.91%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+        <tr><td style="white-space:nowrap">2026-11-23</td><td>system</td><td>Regular</td><td style="white-space:nowrap">2026-11-23 07:20 HST</td><td class="n">13.63%</td><td class="n">6.88%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+        <tr><td class="dim" colspan="7">… every run in the date range <span class="pin">6</span></td></tr>
+      </tbody></table>
+    </div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected (as v1)</h3>
+    <ol>
+      <li><span class="pin">1</span> <b>From</b> / <b>To</b> date range. <span class="pin">2</span> <b>Run mode</b>: All, Regular, Scenario Testing. <span class="pin">3</span> <b>Only Owner</b> (my runs only) and <b>Clear</b>.</li>
+      <li><span class="pin">4</span> v1's columns: As of Date · <b>User</b> · <b>Run Mode</b> · <b>Run Time</b> · Link. v2's Total Risk and Exp. Real Ret. may stay (PO note).</li>
+      <li><span class="pin">5</span> <b>Open</b> opens that run's report, as v1. <span class="pin">6</span> Every run in the range is listed, not only the last 5.</li>
+    </ol>
+    <p style="margin-top:6px">Rows: v1 History Risk Report, read 2026-12-01 (run of 11-30 added). Total Risk / Exp. Real Ret. for 11-23 … 11-27 from v2, 11-30 from v1's Output.</p>
+  </div>
+</div>
+</body></html>

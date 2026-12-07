@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1269 Risk Model target</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css"><link rel="stylesheet" href="../2026-11-30_ks-1267-portfolio/portfolio.css">
+<style>
+.mtabs{display:flex;gap:20px;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:600;color:var(--t3);margin-top:10px}
+.mtabs span{padding-bottom:8px}.mtabs .on{color:var(--blue);border-bottom:2px solid var(--blue)}
+.sec{margin-top:16px}
+.sec h2{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sec h2 small{font-weight:500;color:var(--t4);font-size:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.pc .ph{background:rgba(0,0,0,.15);padding:9px 12px;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center}
+.pc .ph .meta{margin-left:auto}
+.pc .pb{padding:10px 12px}
+.pc table td,.pc table th{padding:6px 9px;font-size:12.5px}
+.pc table th{font-size:10.5px}
+.hbar{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.hbar i{display:block;height:10px;border-radius:3px;background:var(--blue)}
+.vbars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:6px 8px 0;border-bottom:1px solid var(--border)}
+.vbars div{flex:1;text-align:center;font-size:11px;color:var(--t3)}
+.vbars div i{display:block;background:var(--blue);border-radius:3px 3px 0 0;margin:0 auto 4px;width:60%}
+.vlab{display:flex;gap:14px;padding:4px 8px 0}.vlab span{flex:1;text-align:center;font-size:10.5px;color:var(--t3)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.kp4 div{padding:10px 12px;border-right:1px solid var(--border2)}.kp4 div:last-child{border-right:0}
+.kp4 small{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--t3)}.kp4 b{display:block;font-size:20px;margin-top:2px}
+.field{display:inline-flex;flex-direction:column;gap:4px;margin-right:14px;font-size:11px;font-weight:600;color:var(--t3);letter-spacing:.04em}
+.field .in{border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:13px;font-weight:500;color:var(--t1);background:var(--bg2);min-width:140px;letter-spacing:0}
+.ok{color:var(--up);font-weight:600}
+.dd2{border:1px solid var(--border);border-radius:7px;margin-top:3px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.1);font-size:12.5px}
+.dd2 div{padding:6px 10px}.dd2 div.sel{background:var(--blue-lt);color:var(--blue)}
+</style></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1269 · RM — Risk Model parity, v2 vs v1 · target state of Output, Parameters and History after RM-1 … RM-4 · BA, 2026-12-01</span></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="logo">α</span><div><b>KSBE IMG</b><small>Investment Management Group</small></div></div>
+    <div class="grp">OVERVIEW</div><div class="item">At a Glance</div><div class="item">Risk</div><div class="item">Allocation</div><div class="item">Cash Forecast</div>
+    <div class="grp">PERFORMANCE</div><div class="item">Summary</div><div class="item">Top Funds</div><div class="item">Bottom Funds</div>
+    <div class="grp">MODELS</div><div class="item on">Risk Model</div><div class="item">Cash Forecast Model</div><div class="item">Equity Beta Model</div><div class="item">Scenarios</div>
+    <div class="grp">PORTFOLIO</div><div class="item">Public Funds</div><div class="item">Private Funds</div>
+    <div class="grp">PIPELINE</div><div class="item">Pipeline</div>
+  </aside>
+  <div>
+    <div class="top"><div class="search">Search</div><span class="user">Binh Ha</span><span class="btn primary">⬆ Upload</span><span class="btn primary">+ Fund Setup</span></div>
+    <div class="main">
+      <div style="display:flex;align-items:baseline;gap:10px"><h1 style="font-size:20px">Risk Model</h1><span class="meta" style="margin-left:auto">v4.2 · LAST RUN NOV 30, 2026 · SOURCE: ALOHA CRBM</span></div>
+      <div class="mtabs"><span class="on">Output</span><span>Parameters</span><span>History</span><span>Scenario Testing</span></div>
+
+      <!-- OUTPUT -->
+      <div class="sec">
+        <h2>Output tab <small>Total Risk is built and matches v1 ✓ · the five blocks below are missing today</small></h2>
+        <div class="pc"><div class="ph">Total Risk as of 2026-11-30 <span class="meta">ALOHA CRBM · AS BUILT</span></div>
+          <div class="kp4"><div><small>TOTAL RISK</small><b style="color:var(--purple)">13.76%</b></div><div><small>EXPECTED REAL RETURN</small><b style="color:var(--up)">6.93%</b></div><div><small>BETA RISK</small><b style="color:var(--blue)">14.93%</b></div><div><small>ALPHA RISK</small><b style="color:var(--amber)">4.35%</b></div></div>
+          <div class="pb dim" style="font-size:12px;border-top:1px solid var(--border2)">Category table (Equity - Beta … Total FAD) as built · <span class="ok">✓ values match v1</span></div>
+        </div>
+
+        <div class="g2 hl" style="margin-top:12px;padding:6px;border-radius:12px">
+          <div class="pc"><div class="ph">Risk Allocation by Asset Class <span class="pin">1</span></div><div class="pb">
+            <div class="hbar"><span>Equity Beta</span><i style="width:83.3%"></i><b>83.3%</b></div>
+            <div class="hbar"><span>PE/RA</span><i style="width:8.8%;background:var(--dn)"></i><b>8.8%</b></div>
+            <div class="hbar"><span>Real Assets</span><i style="width:3.1%;background:#78350f"></i><b>3.1%</b></div>
+            <div class="hbar"><span>Equity Alpha</span><i style="width:1.6%;background:#ef4444"></i><b>1.6%</b></div>
+            <div class="hbar"><span>Credit</span><i style="width:1.5%;background:var(--purple)"></i><b>1.5%</b></div>
+            <div class="hbar"><span>AR</span><i style="width:1.4%;background:var(--amber)"></i><b>1.4%</b></div>
+            <div class="hbar"><span>Nominal Bond</span><i style="width:0.3%;background:var(--up)"></i><b>0.3%</b></div>
+            <div class="hbar"><span>TIPS</span><i style="width:0%"></i><b>0.0%</b></div>
+            <div class="dim" style="font-size:11px;margin-top:4px">v1 draws this as a pie; any chart type is fine.</div>
+          </div></div>
+          <div class="pc"><div class="ph">Top Risk Contributors <span class="pin">1</span> <span class="meta">% OF TOTAL ENDOWMENT RISK</span></div><div class="pb">
+            <div class="vbars"><div><b>30.21%</b><i style="height:120px"></i></div><div><b>5.85%</b><i style="height:23px"></i></div><div><b>4.49%</b><i style="height:18px"></i></div><div><b>4.25%</b><i style="height:17px"></i></div><div><b>3.12%</b><i style="height:12px"></i></div></div>
+            <div class="vlab"><span>Nasdaq</span><span>Russell 2000 Biotech</span><span>Russell 3000</span><span>MSCI World</span><span>NASDAQ OMX China Tech</span></div>
+            <div class="dim" style="font-size:11px;margin-top:6px">Top 5 indices from the "by Index" table. v1 uses vertical bars.</div>
+          </div></div>
+        </div>
+
+        <div class="g3 hl" style="margin-top:12px;padding:6px;border-radius:12px">
+          <div class="pc"><div class="ph">Top Ten Contributors to Equity Beta Risk (by Index) <span class="pin">1</span></div>
+            <table><thead><tr><th>INDEX</th><th class="n">% WT EQ BETA</th><th class="n">RISK</th><th class="n">% EQ BETA RISK</th><th class="n">% TOTAL RISK</th></tr></thead><tbody>
+              <tr><td>Nasdaq</td><td class="n">34.73%</td><td class="n">18.29%</td><td class="n">36.27%</td><td class="n">30.21%</td></tr>
+              <tr><td>Russell 2000 Biotech</td><td class="n">5.52%</td><td class="n">29.64%</td><td class="n">7.02%</td><td class="n">5.85%</td></tr>
+              <tr><td>Russell 3000</td><td class="n">6.01%</td><td class="n">15.78%</td><td class="n">5.39%</td><td class="n">4.49%</td></tr>
+              <tr><td>MSCI World</td><td class="n">5.72%</td><td class="n">15.72%</td><td class="n">5.11%</td><td class="n">4.25%</td></tr>
+              <tr><td>NASDAQ OMX China Tech</td><td class="n">3.91%</td><td class="n">29.64%</td><td class="n">3.75%</td><td class="n">3.12%</td></tr>
+              <tr><td class="dim" colspan="5">… 5 more rows (10 in total)</td></tr>
+            </tbody></table></div>
+          <div class="pc"><div class="ph">Top Ten … (by Region) <span class="pin">1</span></div>
+            <table><thead><tr><th>REGION</th><th class="n">% WT EQ BETA</th><th class="n">% EQ BETA RISK</th><th class="n">% TOTAL RISK</th></tr></thead><tbody>
+              <tr><td>US</td><td class="n">64.39%</td><td class="n">67.18%</td><td class="n">55.95%</td></tr>
+              <tr><td>China</td><td class="n">8.63%</td><td class="n">8.42%</td><td class="n">7.01%</td></tr>
+              <tr><td>Global</td><td class="n">8.85%</td><td class="n">7.99%</td><td class="n">6.66%</td></tr>
+              <tr><td>India</td><td class="n">5.28%</td><td class="n">5.81%</td><td class="n">4.84%</td></tr>
+              <tr><td>Japan</td><td class="n">5.63%</td><td class="n">4.04%</td><td class="n">3.36%</td></tr>
+              <tr><td class="dim" colspan="4">… 5 more rows (10 in total)</td></tr>
+            </tbody></table></div>
+          <div class="pc"><div class="ph">Top Ten Manager Contributors to Risk <span class="pin">1</span></div>
+            <table><thead><tr><th>MANAGER</th><th class="n">% WT OF FAD</th><th class="n">% TOTAL RISK</th></tr></thead><tbody>
+              <tr><td>Founders Fund</td><td class="n">6.13%</td><td class="n">10.61%</td></tr>
+              <tr><td>Y Combinator (YC)</td><td class="n">4.44%</td><td class="n">8.92%</td></tr>
+              <tr><td>Sequoia Capital</td><td class="n">3.24%</td><td class="n">5.26%</td></tr>
+              <tr><td>The Children's Investment Fund</td><td class="n">3.60%</td><td class="n">4.02%</td></tr>
+              <tr><td>Sessa Capital LP</td><td class="n">3.96%</td><td class="n">3.56%</td></tr>
+              <tr><td class="dim" colspan="3">… 5 more rows (10 in total)</td></tr>
+            </tbody></table></div>
+        </div>
+      </div>
+
+      <!-- PARAMETERS + HISTORY -->
+      <div class="g2 sec">
+        <div>
+          <h2>Parameters tab</h2>
+          <div class="pc"><div class="ph">Basic Settings</div><div class="pb">
+            <span class="field hl" style="padding:4px;border-radius:8px">AS OF DATE * <span class="pin">2</span><span class="in">12/01/2026 📅</span></span>
+            <span class="field">BENCHMARK AS OF DATE<span class="in">12/01/2026 📅</span></span>
+            <span class="field">CASH INDEX *<span class="in">FTSE 3 Month T-Bill Index ▾</span></span>
+            <div class="dim" style="font-size:11.5px;margin-top:8px">Both dates filled on load, as v1. Today v2 has no As of Date and Benchmark As of Date is blank.</div>
+          </div></div>
+          <div class="pc" style="margin-top:10px"><div class="ph">PE NAV Settings</div><div class="pb">
+            <span class="field hl" style="padding:4px;border-radius:8px">PE NAV ESTIMATION METHODOLOGY <span class="pin">3</span><span class="in" style="min-width:220px">Original ▾</span>
+              <span class="dd2"><div class="sel">Original</div><div>Adjusted</div></span></span>
+            <div class="dim" style="font-size:11.5px;margin-top:8px">Today the section opens empty. Saved by Save Params, used by Run.</div>
+          </div></div>
+        </div>
+        <div>
+          <h2>History tab</h2>
+          <div class="pc hl"><div class="ph">History Risk Report <span class="pin">4</span></div><div class="pb">
+            <span class="field">FROM<span class="in">11/23/2026 📅</span></span><span class="field">TO<span class="in">12/01/2026 📅</span></span>
+            <span class="field">RUN MODE<span class="in">All ▾</span></span>
+            <span class="chk" style="margin-right:10px"><i></i>Only Owner</span><span class="btn primary sm">Clear</span>
+            <div class="dim" style="font-size:11px;margin-top:4px">Run mode: All · Regular · Scenario Testing</div>
+          </div>
+          <table><thead><tr><th>AS OF DATE</th><th>USER</th><th>RUN MODE</th><th>RUN TIME</th><th class="n">TOTAL RISK</th><th class="n">EXP. REAL RET.</th><th>LINK</th></tr></thead><tbody>
+            <tr><td style="white-space:nowrap">2026-11-30</td><td>system</td><td>Regular</td><td>2026-11-30 07:20 HST</td><td class="n">13.76%</td><td class="n">6.93%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+            <tr><td style="white-space:nowrap">2026-11-27</td><td>system</td><td>Regular</td><td>2026-11-27 07:20 HST</td><td class="n">13.72%</td><td class="n">6.91%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+            <tr><td style="white-space:nowrap">2026-11-26</td><td>system</td><td>Regular</td><td>2026-11-26 07:20 HST</td><td class="n">13.71%</td><td class="n">6.91%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+            <tr><td style="white-space:nowrap">2026-11-25</td><td>system</td><td>Regular</td><td>2026-11-25 07:20 HST</td><td class="n">13.66%</td><td class="n">6.89%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+            <tr><td style="white-space:nowrap">2026-11-24</td><td>system</td><td>Regular</td><td>2026-11-24 07:20 HST</td><td class="n">13.70%</td><td class="n">6.91%</td><td><a style="color:var(--blue)">Open</a></td></tr>
+            <tr><td class="dim" colspan="7">… every run in the date range, not only the last 5</td></tr>
+          </tbody></table></div>
+          <div class="pc" style="margin-top:10px"><div class="ph">Scenario Testing tab</div><div class="pb" style="font-size:12.5px">Not in this mockup. The missing <b>Delete</b> button is built in <b>KS-1207</b> (Internal Testing). Recheck under this story once it's deployed.</div></div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <h3>What changes on the Risk Model (numbers match the bugs)</h3>
+        <ol>
+          <li><span class="pin">1</span> <b>RM-1 · KS-1282</b>: Output adds Risk Allocation by Asset Class, Top Risk Contributors, and the three Top Ten tables (by Index, by Region, Managers), with v1's columns. Top Risk Contributors = the top 5 rows of "by Index", by % of total risk.</li>
+          <li><span class="pin">2</span> <b>RM-4 · KS-1285</b>: Basic Settings shows <b>As of Date *</b>, and both dates fill on load.</li>
+          <li><span class="pin">3</span> <b>RM-3 · KS-1284</b>: PE NAV Estimation Methodology dropdown, options <b>Original</b> / <b>Adjusted</b> (v1 default: Original).</li>
+          <li><span class="pin">4</span> <b>RM-2 · KS-1283</b>: History filters (From, To, Run mode, Only Owner, Clear) and v1's columns (As of Date, User, Run Mode, Run Time, Open link), with every run listed. v2's Total Risk and Exp. Real Ret. columns can stay (PO note).</li>
+        </ol>
+        <p style="margin-top:6px">Checked and not a bug: the Equity row in Parameters → Expected Return and Risk has no Risk input in v1 either. Values: v1 Risk Model, run of 2026-11-30 07:20 HST; History Total Risk for 11-24 … 11-27 from v2.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -155,7 +155,7 @@ Items acknowledged but deliberately not ticketed yet — waiting on an owner/dec
 - **QG-149** — cross-links to Cases, Runs & Knowledge.
 - **QG-150** — explain the waiting states (Pending vs Awaiting review). *Mockup: `Harness_WaitingStates_Mockup.html`.*
 - **QG-151** — keep status consistent on Retry. *Mockup: `Harness_RetryStatus_Mockup.html`.*
-- **QG-152** — queue & running notification area. *Mockup: `Harness_NotificationArea_Mockup.html`.*
+- **QG-152** — queue & running notification area. *Rewritten 23 Aug as `COUNTS` under epic QG-169; current mockup is `QG-152_COUNTS_mockup.html`. The original is in `03_Mockups/_superseded/`.*
 - **QG-146 / QG-147 / QG-148** — request-mode clarity · object-model breadcrumbs · Knowledge purpose.
 
 ---

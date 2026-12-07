@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1277 PF-4 Public modes</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css"><link rel="stylesheet" href="portfolio.css"></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1277 · PF-4 — Public Funds: no Group by Asset Class / Show Funds Only · BA, 2026-11-30</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Public Funds · two list modes</h1>
+  <div class="sub">A mode switch next to Returns / Ratings. Left: Group by Asset Class (today's tree). Right: Show Funds Only (missing today).</div>
+
+  <div class="panel" style="margin-top:14px">
+    <div class="toolbar">
+      <span class="seg"><span>Returns</span><span class="on">Ratings</span></span>
+      <span class="pin">1</span><span class="seg hl"><span>» Group by Asset Class</span><span class="on">☰ Show Funds Only</span></span>
+      <span class="chk"><i></i>My Ratings</span><span class="sp"></span>
+      <span class="btn ghost sm" style="opacity:.45">Expand All</span><span class="btn ghost sm" style="opacity:.45">Collapse All</span><span class="pin">3</span>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px">
+    <div class="mini"><h4>» Group by Asset Class</h4><div class="box panel" style="margin:0; border-radius:0 0 10px 10px">
+      <table><thead><tr><th>FUND</th><th class="n">EST DAILY NAV</th><th class="n">TOTAL RATING</th></tr></thead><tbody>
+        <tr><td class="g">▼ Absolute Return</td><td class="n">3,771,725,953</td><td class="n dim">—</td></tr>
+        <tr><td class="ind">▼ Equity Hedge</td><td class="n">1,299,047,736</td><td class="n dim">—</td></tr>
+        <tr><td class="ind2">59 North Partners, LP</td><td class="n">114,682,515</td><td class="n dim">—</td></tr>
+        <tr><td class="ind2">ACK Asset Partners II, LP</td><td class="n">151,583,472</td><td class="n">10.0</td></tr>
+        <tr><td class="ind2">Altimeter Offshore Ltd</td><td class="n">17,337,970</td><td class="n">10.0</td></tr>
+        <tr><td class="ind">▶ Relative Value</td><td class="n">1,377,995,203</td><td class="n dim">—</td></tr>
+        <tr><td class="ind">▶ Event Driven</td><td class="n">569,694,124</td><td class="n dim">—</td></tr>
+      </tbody></table></div></div>
+    <div class="mini"><h4>☰ Show Funds Only <span class="pin">2</span></h4><div class="box panel hl" style="margin:0; border-radius:0 0 10px 10px">
+      <table><thead><tr><th>FUND ↑↓</th><th class="n">EST DAILY NAV ↑↓</th><th class="n">TOTAL RATING ↑↓</th></tr></thead><tbody>
+        <tr><td>59 North Partners, LP</td><td class="n">114,682,515</td><td class="n dim">—</td></tr>
+        <tr><td>ACK Asset Partners II, LP</td><td class="n">151,583,472</td><td class="n">10.0</td></tr>
+        <tr><td>Altimeter Offshore Ltd</td><td class="n">17,337,970</td><td class="n">10.0</td></tr>
+        <tr><td>Alua Offshore Fund Ltd.</td><td class="n">427,434</td><td class="n">10.0</td></tr>
+        <tr><td>Deep Track Biotechnology Offshore, LTD.</td><td class="n">203,106,594</td><td class="n dim">—</td></tr>
+        <tr><td>Encompass Capital Fund L.P.</td><td class="n">64,424,014</td><td class="n dim">—</td></tr>
+        <tr><td>Fourth Sail Long Short Offshore Fund LP</td><td class="n">96,314,255</td><td class="n">7.0</td></tr>
+      </tbody></table></div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected (as v1)</h3>
+    <ol>
+      <li><span class="pin">1</span> Two-way switch: <b>Group by Asset Class</b> (default, today's tree) and <b>Show Funds Only</b>.</li>
+      <li><span class="pin">2</span> Show Funds Only lists every public fund flat, with no group rows. Sorting by any column sorts across all funds.</li>
+      <li><span class="pin">3</span> Expand All / Collapse All are disabled (or hidden) in Show Funds Only. Returns / Ratings and My Ratings work in both modes.</li>
+    </ol>
+    <p style="margin-top:6px">Rows are v1's Show Funds Only list, 2026-11-27.</p>
+  </div>
+</div>
+</body></html>

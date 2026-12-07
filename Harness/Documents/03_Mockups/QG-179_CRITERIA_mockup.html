@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-179 &mdash; The request's acceptance criteria, above the manifest</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--brand);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  .cap.bad{color:var(--danger-fg);background:var(--danger-bg)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td b{color:var(--text)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .note.warn{border-left-color:var(--warn-bd);background:var(--warn-bg)}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .tabs{display:flex;gap:18px;padding:0 13px;border-bottom:1px solid var(--border)}
+  .tab{padding:7px 0;font-size:11px;color:var(--muted)}
+  .tab.on{color:var(--brand-text);font-weight:650;box-shadow:inset 0 -2px 0 var(--brand)}
+  .acbar{display:flex;align-items:center;gap:8px;padding:7px 13px;background:var(--brand-subtle);
+         border-bottom:1px solid var(--border);font-size:10px;color:var(--brand-text)}
+  .acbar b{font-size:10.5px;color:var(--brand-text)}
+  .chev{width:11px;font-size:9px;display:inline-flex;align-items:center}
+  .acbody{padding:8px 13px 10px 32px;border-bottom:1px solid var(--border);background:var(--sunken)}
+  .ac{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:3px 0;font-size:10px;color:var(--text2)}
+  .ac .n{color:var(--disabled);font-size:9px}
+  .gh{display:flex;align-items:center;gap:8px;padding:6px 13px;background:var(--sunken);
+      border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)}
+  .gh b{font-size:10.5px;color:var(--text)}
+  .row{display:grid;grid-template-columns:22px 12px 1fr 78px;gap:10px;padding:7px 13px;align-items:start;
+       border-bottom:1px solid var(--border)}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:3px;display:inline-block}
+  .nm{display:block;font-size:10.5px;font-weight:600;line-height:1.32}
+  .pp{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+  .tg{display:inline-block;font-size:9px;padding:1px 6px;border-radius:var(--r);background:var(--brand-subtle);color:var(--brand-text)}
+  .ix{font-size:9px;color:var(--disabled)}
+  .sect{border:1px solid var(--border);border-radius:var(--r);margin:7px 13px;padding:7px 10px}
+  .lb{font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-179</span><span class="id">CRITERIA</span></div>
+  <h1>The request&rsquo;s acceptance criteria, above the manifest</h1>
+  <p>The cases below are supposed to satisfy these. Judging a batch means comparing the two &mdash; and today that costs a tab switch
+  and a scroll past four other sections. <b>Element 13 of the as-built document.</b></p>
+
+  <div class="card">
+    <div class="cap bad">Today &mdash; the criteria are on Info, four sections below the cases</div>
+    <div class="ui">
+      <div class="tabs"><span class="tab on">Info</span><span class="tab">Execution</span><span class="tab">History</span></div>
+      <div class="sect"><div class="lb">Linked test cases</div><div style="font-size:10px;color:var(--text2);margin-top:3px">1 &mdash; the cases</div></div>
+      <div class="sect"><div class="lb">Acceptance criteria</div><div style="font-size:10px;color:var(--text2);margin-top:3px">what those cases are supposed to satisfy &mdash; <b>one section further down, never on screen together</b></div></div>
+      <div class="sect" style="opacity:.5"><div class="lb">Next step &middot; Direct test &middot; Lifecycle &middot; Request setup</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cap">After, collapsed &mdash; the default</div>
+    <div class="ui">
+      <div class="tabs"><span class="tab on">Cases</span><span class="tab">Info</span><span class="tab">Execution</span><span class="tab">History</span></div>
+      <div class="acbar"><span class="chev">&#9656;</span><b>Acceptance criteria</b><span>4</span>
+        <span style="margin-left:auto">no criterion text until it is expanded</span></div>
+      <div class="gh"><span class="chev">&#9662;</span><b>Positive</b><span>5 cases</span></div>
+      <div class="row"><span class="m ix">01</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Total Risk table is displayed</span><span class="pp">Checks the dashboard renders its totals table on first load</span></span><span class="tg">positive</span></div>
+      <div class="row"><span class="m ix">02</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Download Report button is displayed</span><span class="pp">Checks the export control is present and enabled</span></span><span class="tg">positive</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cap good">After, expanded &mdash; the groups move down, they are not covered</div>
+    <div class="ui">
+      <div class="tabs"><span class="tab on">Cases</span><span class="tab">Info</span><span class="tab">Execution</span><span class="tab">History</span></div>
+      <div class="acbar"><span class="chev">&#9662;</span><b>Acceptance criteria</b><span>4</span></div>
+      <div class="acbody">
+        <div class="ac"><span class="n">1</span><span>The Total Risk table is displayed on the Risk dashboard for a public fund</span></div>
+        <div class="ac"><span class="n">2</span><span>The Download Report button is present and enabled when data exists</span></div>
+        <div class="ac"><span class="n">3</span><span>Risk values format to two decimal places throughout the table</span></div>
+        <div class="ac"><span class="n">4</span><span>An unauthorised user cannot open the Risk tab</span></div>
+      </div>
+      <div class="gh"><span class="chev">&#9662;</span><b>Positive</b><span>5 cases</span></div>
+      <div class="row"><span class="m ix">01</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Total Risk table is displayed</span><span class="pp">Checks the dashboard renders its totals table on first load</span></span><span class="tg">positive</span></div>
+    </div>
+  </div>
+
+  <h2>Where the content comes from</h2>
+  <table>
+  <thead><tr><th style="width:26%">Question</th><th>Answer</th></tr></thead>
+  <tr><td><b>Is this a new field?</b></td><td><b>No.</b> QG-165 shipped an <span class="mono">Acceptance criteria</span> section on the Info tab in PR&nbsp;#82. This surfaces the same content beside the cases it governs</td></tr>
+  <tr><td><b>Does Info lose it?</b></td><td><b>No.</b> Info keeps its copy. The two render the same field, and neither is the master</td></tr>
+  <tr><td><b>Why collapsed?</b></td><td>The criteria are context for the list, not the subject of the page &mdash; the same reasoning that put the prompt on one line in QG-173. Every expanded line is a case off the screen</td></tr>
+  <tr><td><b>Editable?</b></td><td><b>No.</b> Read-only, like every other element in QG-171. No editing, no re-generating, and no link out to the Knowledge acceptance-criteria explorer in v1</td></tr>
+  <tr><td><b>No criteria?</b></td><td>No bar at all. The first group header sits directly under the tabs &mdash; not an empty bar reading zero</td></tr>
+  </table>
+
+  <h2>Rules</h2>
+  <ul>
+    <li><b>The bar sits below the tab bar, never above it.</b> It cannot cover, displace or scroll over the four tabs, expanded or collapsed.</li>
+    <li><b>Collapsed by default</b>, always. The count is visible; the text is not, until asked for.</li>
+    <li><b>Expanding pushes the groups down</b> &mdash; it does not overlay them, and it does not scroll the list under a fixed bar.</li>
+    <li>It sits <b>between the tabs and the first group header</b>. Not inside the strip: the strip is the request&rsquo;s identity, and this is the request&rsquo;s intent.</li>
+    <li><b>A request with no acceptance criteria shows no bar.</b></li>
+  </ul>
+
+  <div class="note"><b class="h">Why this is a seventh story and not a line in QG-173</b>
+  The strip is about <i>which request is this</i>. The manifest is about <i>what came out of it</i>. The criteria are a third thing &mdash;
+  <i>what it was supposed to produce</i> &mdash; and folding them into either story would have pushed that story past its budget and blurred
+  what it was for. Raised on 3 September after the shipped page turned out to carry a section this epic never accounted for, and filed the
+  following day.</div>
+
+  <div class="ft">Mockup for <b>QG-179</b>, under epic QG-171 &middot; Business Analyst, 4 September 2026 &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

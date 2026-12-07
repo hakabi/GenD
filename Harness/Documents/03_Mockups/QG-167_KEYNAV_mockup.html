@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-167 &mdash; Keyboard and browser navigation</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--brand);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.bad{color:var(--danger-fg);background:var(--danger-bg)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td b{color:var(--text)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .note.warn{border-left-color:var(--warn-bd);background:var(--warn-bg)}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .top{padding:9px 13px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .ttl{font-size:14px;font-weight:600}
+  .bar{padding:6px 13px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .chip{border:1px solid var(--border);background:var(--input);border-radius:var(--r);padding:3px 8px;
+        font-size:10px;color:var(--text2);display:inline-flex;align-items:center;gap:4px}
+  .chip.on{background:var(--brand-subtle);border-color:var(--brand);color:var(--brand-text);font-weight:600}
+  .srch{border:1px solid var(--border);background:var(--input);border-radius:var(--r);padding:3px 8px;
+        font-size:10px;color:var(--disabled);display:inline-flex;min-width:190px}
+  .btn{border-radius:var(--r);padding:4px 10px;font-size:10.5px;display:inline-flex;align-items:center}
+  .bp{background:var(--brand);color:#fff;font-weight:500}
+  .bs{background:var(--raised);border:1px solid var(--border);color:var(--text2)}
+  .k{font-size:11px;font-weight:650;color:var(--brand-text)}
+  .lz{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+      padding:1px 6px;border-radius:var(--r)}
+  .amber{background:var(--warn-bg);color:var(--warn)}
+  .red{background:var(--danger-bg);color:var(--danger-fg)}
+  .clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.34}
+  .lh,.lr{display:grid;grid-template-columns:84px 1fr 130px 54px 92px 108px 56px;gap:10px;padding:7px 13px;align-items:center}
+  .lh{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+      border-bottom:1px solid var(--border)}
+  .lr{border-bottom:1px solid var(--border);font-size:10.5px}
+  .lr.focus{background:var(--brand-subtle);outline:2px solid var(--brand);outline-offset:-2px}
+  .cnt{font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+  .cnt b{color:var(--warn)}
+  .urlbar{display:flex;align-items:center;gap:8px;padding:6px 11px;background:var(--sunken);
+          border-bottom:1px solid var(--border);font-family:"Fira Code",ui-monospace,Consolas,monospace;
+          font-size:10.5px;color:var(--text2)}
+  .urlbar em{font-style:normal;color:var(--brand-text);font-weight:600}
+  .tabs{display:flex;gap:18px;padding:0 13px;border-bottom:1px solid var(--border)}
+  .tab{padding:7px 0;font-size:11px;color:var(--muted)}
+  .tab.on{color:var(--brand-text);font-weight:650;box-shadow:inset 0 -2px 0 var(--brand)}
+  .tab.off{color:var(--disabled)}
+  .lb{font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-167</span><span class="id">KEYNAV</span></div>
+  <h1>Keyboard and browser navigation</h1>
+  <p>QA work the list as a backlog, one request after another. Nothing breaks without this &mdash; it is the last story in the sequence and can be dropped if time runs out.</p>
+
+  <div class="card">
+    <div class="cap">Second row focused after pressing &darr; twice</div>
+    <div class="ui">
+      <div class="lh"><span>Request</span><span>Prompt</span><span>Outcome</span><span>Cases</span><span>Needs you</span><span>Author</span><span>Age</span></div>
+      <div class="lr"><span class="k">REQ-1042</span><span class="clamp2">Project: aloha Go to workbench-app.lab.gend.vn Click on Risk tab&hellip;</span>
+        <span style="color:var(--success);font-weight:650">15 cases created</span><span class="m">15</span>
+        <span class="lz amber">3 to review</span><span style="color:var(--muted)">nguyenhoangly103</span>
+        <span class="m" style="color:var(--muted)">2h</span></div>
+      <div class="lr focus"><span class="k">REQ-1041</span><span class="clamp2">Project: harness Go to qops-harness.lab.gend.vn/requests&hellip;</span>
+        <span style="color:#0747A6;font-weight:650">Running &middot; 2 of 5</span><span class="m">5</span>
+        <span style="color:var(--muted)">&mdash;</span><span style="color:var(--muted)">hakhoabinh</span>
+        <span class="m" style="color:var(--muted)">4m</span></div>
+      <div class="lr"><span class="k">REQ-1040</span><span class="clamp2">Project: aloha Go to workbench-app.lab.gend.vn Click on Risk tab&hellip;</span>
+        <span style="color:var(--danger-fg);font-weight:650">No cases produced</span><span class="m" style="color:var(--danger-fg)">0</span>
+        <span class="lz red">Fix &amp; retry</span><span style="color:var(--muted)">hakhoabinh</span>
+        <span class="m" style="color:var(--danger)">5h 12m</span></div>
+    </div>
+  </div>
+  <p style="margin-top:9px">The focus ring is a real outline, not just a background tint &mdash; the focused row must be
+  identifiable without relying on colour alone.</p>
+
+  <h2>The whole interaction set</h2>
+  <table>
+  <thead><tr><th style="width:26%">Input</th><th>Behaviour</th></tr></thead>
+  <tr><td><b>&uarr; &darr;</b></td><td>Move focus between rows. The focused row shows the same highlight as a hovered row, plus an outline.</td></tr>
+  <tr><td><b>Enter</b></td><td>Open the focused request&rsquo;s detail page.</td></tr>
+  <tr><td><b>Escape</b></td><td>From the detail page, return to the list with filters and scroll position preserved.</td></tr>
+  <tr><td><b>Middle-click</b></td><td>Open the detail page in a new browser tab. The list is unchanged in the original tab.</td></tr>
+  <tr><td><b>Ctrl / Cmd-click</b></td><td>Same as middle-click. Free once the detail page is a real URL.</td></tr>
+  </table>
+
+  <div class="ft">Mockup for <b>QG-167</b>, under epic QG-169 &middot; Business Analyst, 23 August 2026 &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

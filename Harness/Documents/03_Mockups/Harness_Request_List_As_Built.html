@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness &mdash; Requests list, as ticketed</title>
+<style>
+  :root { --pg:#FFFFFF; --tx:#172B4D; --tx2:#42526E; --ln:#DFE1E6; --cd:#F4F5F7; --ac:#0052CC;
+          --brand:#0052CC; --btext:#0052CC; --sub:#DEEBFF;
+          --raised:#FFFFFF; --nav:#FFFFFF; --input:#FAFBFC; --sunken:#F4F5F7;
+          --muted:#6B778C; --disabled:#A5ADBA;
+          --amb:#974F0C; --ambg:#FFF7E6; --amln:#F5CD47;
+          --grn:#006644; --grbg:#E3FCEF; --grln:#ABF5D1;
+          --red:#BF2600; --dangbg:#FFEBE6; --blue:#0747A6;
+          --shadow:0 8px 26px rgba(9,30,66,.13); }
+  @media (prefers-color-scheme: dark) {
+    :root { --pg:#161A1D; --tx:#B6C2CF; --tx2:#9FADBC; --ln:#38414A; --cd:#22272B; --ac:#579DFF;
+            --brand:#0C66E4; --btext:#579DFF; --sub:#1C2B41;
+            --raised:#22272B; --nav:#1D2125; --input:#22272B; --sunken:#161A1D;
+            --muted:#8C9BAB; --disabled:#738496;
+            --amb:#F5CD47; --ambg:#332E1B; --amln:#533F04;
+            --grn:#7EE2B8; --grbg:#1C3329; --grln:#27503B;
+            --red:#FD9891; --dangbg:#42221F; --blue:#579DFF;
+            --shadow:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--pg); color:var(--tx);
+         font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+         font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .page { max-width:1240px; margin:0 auto; padding:32px 20px 70px; }
+  h1 { font-size:28px; font-weight:650; letter-spacing:-.024em; margin:0 0 6px; }
+  h2 { font-size:20px; font-weight:640; letter-spacing:-.018em; margin:38px 0 5px; padding-bottom:7px; border-bottom:2px solid var(--ln); }
+  p, li { font-size:13.5px; color:var(--tx2); }
+  p.lead { font-size:14px; margin:0 0 14px; }
+  b, strong { color:var(--tx); }
+  .mono { font-family:"Fira Code",ui-monospace,Consolas,monospace; font-size:.88em; }
+  .banner { border:1px solid var(--ln); border-left:3px solid var(--grn); border-radius:10px;
+            padding:11px 15px; margin:0 0 20px; font-size:13px; color:var(--tx2); }
+  .banner b { color:var(--tx); }
+  .flag { border:1px solid var(--ln); border-left:3px solid var(--ac); border-radius:10px; padding:12px 15px;
+          margin-top:16px; font-size:12.5px; color:var(--tx2); }
+  .flag b.h { display:block; color:var(--tx); margin-bottom:3px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:12px; }
+  th,td { text-align:left; padding:9px 12px 9px 0; vertical-align:top; border-bottom:1px solid var(--ln); color:var(--tx2); }
+  th { font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; border-bottom:2px solid var(--ln); }
+  td b { color:var(--tx); }
+  .shotwrap { overflow-x:auto; margin-top:12px; padding-bottom:4px; }
+  .shot { border:1px solid var(--ln); border-radius:11px; overflow:hidden; box-shadow:var(--shadow);
+          width:1180px; }
+
+  .pin { display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%;
+         background:#de350b; color:#FFFFFF; font-size:9px; font-weight:800; line-height:1;
+         margin-right:5px; vertical-align:middle; flex:none; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .pinL { display:inline-grid; place-items:center; width:23px; height:23px; border-radius:50%;
+          background:#de350b; color:#FFFFFF; font-size:12px; font-weight:800; line-height:1; flex:none; }
+
+  .zh { display:flex; align-items:baseline; gap:9px; font-size:11px; font-weight:700; letter-spacing:.07em;
+        text-transform:uppercase; color:var(--ac); margin-bottom:2px; }
+  .zh span { letter-spacing:0; text-transform:none; font-weight:400; font-size:12.5px; color:var(--tx2); }
+  .anno { border:1px solid var(--ln); border-radius:12px; background:var(--cd); padding:14px 16px 0; margin-top:11px; }
+  .ah { display:flex; align-items:center; gap:9px; padding-bottom:10px; border-bottom:1px solid var(--ln); flex-wrap:wrap; }
+  .ah .nm { font-size:15px; font-weight:650; color:var(--tx); letter-spacing:-.01em; }
+  .ah .where { margin-left:auto; font-size:10.5px; color:var(--tx2); text-align:right;
+               font-family:"Fira Code",ui-monospace,Consolas,monospace; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:2px 26px; padding:12px 0 4px; }
+  .fld { padding-bottom:9px; }
+  .fld .lb { font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--tx2);
+             margin-bottom:2px; }
+  .fld p { margin:0; font-size:13px; }
+  .full { grid-column:1 / -1; }
+  .opts { margin:2px 0 0; padding-left:17px; }
+  .opts li { font-size:13px; margin-bottom:3px; }
+
+  /* green = decided and ticketed */
+  .done { margin:6px -16px 0; padding:11px 16px; border-top:1px solid var(--grln); background:var(--grbg);
+          border-radius:0 0 11px 11px; font-size:13px; color:var(--tx2); }
+  .done b.h { display:block; font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+              color:var(--grn); margin-bottom:2px; }
+  /* amber = still open */
+  .ask { margin:6px -16px 0; padding:11px 16px; border-top:1px solid var(--amln); background:var(--ambg);
+         border-radius:0 0 11px 11px; font-size:13px; color:var(--tx2); }
+  .ask b.h { display:block; font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+             color:var(--amb); margin-bottom:2px; }
+
+  .qg { display:inline-block; font-size:10px; font-weight:800; letter-spacing:.04em;
+        padding:2px 8px; border-radius:3px; background:var(--grbg); color:var(--grn);
+        font-family:"Fira Code",ui-monospace,Consolas,monospace; }
+  .qg.open { background:var(--ambg); color:var(--amb); }
+  .qg.newc { background:var(--sub); color:var(--btext); }
+  .chk { list-style:none; padding:0; margin:12px 0 0; }
+  .chk li { border:1px solid var(--ln); border-radius:9px; padding:10px 13px; margin-bottom:8px; font-size:13px; }
+  .chk li b { display:block; margin-bottom:1px; }
+  @media (max-width:700px) { .fields { grid-template-columns:1fr; } }
+
+  /* ===== app chrome ===== */
+  .ui { display:flex; font-size:11px; line-height:1.45;
+        background:var(--sunken); color:var(--tx); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .ui *, .ui *::before, .ui *::after { box-sizing:border-box; }
+  .ui .m { font-family:"Fira Code",ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .nav { width:190px; flex:none; background:var(--raised); border-right:1px solid var(--ln); display:flex; flex-direction:column;
+         opacity:.5; }
+  .brand { padding:12px 13px 10px; border-bottom:1px solid var(--ln); }
+  .brand b { font-size:13.5px; font-weight:700; color:var(--tx); letter-spacing:-.01em; }
+  .brand b i { font-style:normal; color:var(--btext); }
+  .brand span { display:block; font-size:9px; color:var(--muted); margin-top:1px; }
+  .ni { padding:8px 13px; display:flex; align-items:center; gap:9px; font-size:11.5px; color:var(--tx); }
+  .ni.on { background:var(--sub); color:var(--btext); font-weight:650; }
+  .ni.sub { padding-left:33px; }
+  .ni .ico { color:var(--muted); font-size:11px; }
+  .ni.on .ico { color:var(--btext); }
+  .ns { padding:9px 13px; display:flex; align-items:center; gap:9px; font-size:10px; font-weight:700;
+        letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+  .ns .ico { color:var(--muted); font-size:11px; }
+  .ns em { margin-left:auto; font-style:normal; color:var(--muted); font-size:10px; }
+  .navtag { margin-top:auto; padding:9px 13px; font-size:9px; color:var(--muted); border-top:1px solid var(--ln); line-height:1.4; }
+  .main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .top { background:var(--raised); border-bottom:1px solid var(--ln); padding:10px 15px; display:flex; align-items:center; gap:9px; }
+  .bar { background:var(--raised); border-bottom:1px solid var(--ln); padding:6px 15px; display:flex; gap:6px; align-items:center; }
+  .chip { border:1px solid var(--ln); background:var(--input); border-radius:3px; padding:3px 8px; font-size:10px; color:var(--tx2);
+          display:inline-flex; align-items:center; }
+  .srch { border:1px solid var(--ln); background:var(--raised); border-radius:3px; padding:3px 8px; font-size:10px; color:var(--disabled);
+          display:inline-flex; align-items:center; min-width:196px; }
+  .btn { border-radius:3px; padding:5px 11px; font-size:10.5px; font-weight:500; display:inline-flex; align-items:center;
+         white-space:nowrap; }
+  .bp { background:var(--brand); color:#FFFFFF; }
+  .k { font-size:11px; font-weight:650; color:var(--btext); }
+  .lz { display:inline-block; font-size:8.5px; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+        padding:1px 6px; border-radius:3px; }
+  .clamp2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.35; }
+  .lh { display:grid; grid-template-columns:88px 1fr 138px 66px 100px 118px 58px; gap:11px; padding:6px 15px;
+        font-size:9px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted);
+        background:var(--raised); border-bottom:1px solid var(--ln); align-items:center; }
+  .lh > span { display:flex; align-items:center; }
+  .lr { display:grid; grid-template-columns:88px 1fr 138px 66px 100px 118px 58px; gap:11px; padding:9px 15px;
+        align-items:center; background:var(--raised); border-bottom:1px solid var(--ln); cursor:pointer; }
+  .lr.hov { background:var(--sub); box-shadow:inset 3px 0 0 var(--btext); }
+  .cnt { font-size:10px; color:var(--muted); display:inline-flex; align-items:center; }
+  .cnt b { color:var(--amb); font-weight:700; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="banner"><b>The Requests list as it is now ticketed.</b> Every element points at the QG issue that specifies it, and
+the screen is drawn to match those issues. Every element is <b>decided and ticketed</b> &mdash; the green strip under each
+one names the issue that owns it. <b>This is the specification of record for the page</b> &mdash; read it with the eight issues
+under QG-169 and nothing else. Prepared by the Business Analyst, 23 August 2026, decisions closed 26 August.</div>
+
+<h1>Requests list &mdash; as ticketed</h1>
+<p class="lead">Eight issues under <b>QG-169</b> &mdash; <i>Harness Request List as Built</i> &mdash; specify this page.
+The screen below is what those issues describe: a full-width list of seven columns, a filter bar with a search box and a date
+range, a header carrying the counts, and <b>no right-hand detail pane</b>. Each element points at the issue that owns it.</p>
+
+<h2>The eight issues</h2>
+<table>
+<thead><tr><th style="width:15%">Issue</th><th style="width:26%">ID</th><th>What it delivers on this page</th></tr></thead>
+<tbody>
+<tr><td><b>QG-141</b></td><td><span class="qg">OUTCOME</span></td><td>The API fields: <span class="mono">key</span>, <span class="mono">outcome</span>, <span class="mono">action_needed</span>, <span class="mono">cases_count</span>. Nothing visible on its own.</td></tr>
+<tr><td><b>QG-165</b></td><td><span class="qg">DETAIL</span></td><td>The page a row opens. Ships <i>before</i> the list changes.</td></tr>
+<tr><td><b>QG-166</b></td><td><span class="qg">SWAP</span></td><td>This screen. Seven columns, right-hand detail pane deleted, Age behaviour.</td></tr>
+<tr><td><b>QG-164</b></td><td><span class="qg">SEARCH</span></td><td>The search box and the Created-between filter.</td></tr>
+<tr><td><b>QG-152</b></td><td><span class="qg">COUNTS</span></td><td>The header counts, their live update, and how new rows arrive.</td></tr>
+<tr><td><b>QG-170</b></td><td><span class="qg">PREFILL</span></td><td>Makes <i>Fix &amp; retry</i> actionable. Follow-on, not v1.</td></tr>
+<tr><td><b>QG-167</b></td><td><span class="qg">KEYNAV</span></td><td>Keyboard and browser navigation. Droppable.</td></tr>
+<tr><td><b>QG-168</b></td><td><span class="qg">PURPOSE</span></td><td>Case purpose sentence &mdash; not on this page, but blocks the Cases tab.</td></tr>
+</tbody>
+</table>
+
+<div class="shotwrap">
+<div class="shot">
+<div class="ui" style="height:360px">
+
+  <div class="nav">
+    <div class="brand"><b>QOps <i>Harness</i></b><span>Web UI for test ops</span></div>
+    <div class="ni on"><span class="ico">&#9636;</span>Requests</div>
+    <div class="ns"><span class="ico">&#9636;</span>Test cases <em>&#8964;</em></div>
+    <div class="ni sub"><span class="ico">&#8801;</span>Failed</div>
+    <div class="ni sub"><span class="ico">&#8801;</span>All cases</div>
+    <div class="ni sub"><span class="ico">&#9701;</span>Executed history</div>
+    <div class="ns"><span class="ico">&#9880;</span>Test groups <em>&#8250;</em></div>
+    <div class="ns"><span class="ico">&#9707;</span>Knowledge <em>&#8250;</em></div>
+    <div class="ns"><span class="ico">&#9638;</span>Dashboards <em>&#8250;</em></div>
+    <div class="navtag">Left panel &mdash; unchanged<br>and out of scope</div>
+  </div>
+
+  <div class="main">
+    <div class="top">
+      <div style="font-size:15px; font-weight:600; display:flex; align-items:center">Requests</div>
+      <span class="cnt"><span class="pin">1</span>24 &middot; <b>2 need you</b> &nbsp;&middot;&nbsp; 1 running &middot; 0 queued</span>
+      <span style="margin-left:auto" class="btn bp"><span class="pin">2</span>New request</span>
+    </div>
+
+    <div class="bar">
+      <span class="chip" style="background:var(--sub); border-color:#c9c0fb; color:var(--btext)"><span class="pin">3</span>Needs me &middot; 2</span>
+      <span class="chip"><span class="pin">4</span>Outcome &#8964;</span>
+      <span class="chip"><span class="pin">5</span>Author &#8964;</span>
+      <span class="chip"><span class="pin">6</span>Created between &#8964;</span>
+      <span class="srch"><span class="pin">7</span>Search request text or REQ ID&hellip;</span>
+      <span style="margin-left:auto; font-size:10px; color:var(--muted); display:inline-flex; align-items:center"><span class="pin">8</span>Updated 30s ago</span>
+    </div>
+
+    <div style="flex:1; background:var(--raised)">
+      <div class="lh">
+        <span><span class="pin">9</span>Request</span>
+        <span><span class="pin">10</span>Prompt</span>
+        <span><span class="pin">11</span>Outcome</span>
+        <span><span class="pin">12</span>Cases</span>
+        <span><span class="pin">13</span>Needs you</span>
+        <span><span class="pin">14</span>Author</span>
+        <span><span class="pin">15</span>Age</span>
+      </div>
+
+      <div class="lr hov">
+        <span class="k">REQ-1042</span>
+        <span class="clamp2">Project: aloha Go to workbench-app.lab.gend.vn Click on Risk tab Verify the Total Risk table is displayed Verify the Download Report button&hellip;</span>
+        <span style="color:var(--grn); font-weight:650">15 cases created</span>
+        <span class="m">15</span>
+        <span class="lz" style="background:var(--ambg); color:var(--amb)">3 to review</span>
+        <span style="color:var(--muted)">nguyenhoangly103</span>
+        <span class="m" style="color:var(--muted)">2h</span>
+      </div>
+      <div class="lr">
+        <span class="k">REQ-1041</span>
+        <span class="clamp2">Project: harness Go to qops-harness.lab.gend.vn/requests Click button &lsquo;New request&rsquo; Validate the pop up is displayed and the first row shows&hellip;</span>
+        <span style="color:var(--blue); font-weight:650">Running &middot; 2 of 5</span>
+        <span class="m">5</span><span style="color:var(--muted)">&mdash;</span>
+        <span style="color:var(--muted)">hakhoabinh</span><span class="m" style="color:var(--muted)">4m</span>
+      </div>
+      <div class="lr">
+        <span class="k">REQ-1040</span>
+        <span class="clamp2">Project: aloha Go to workbench-app.lab.gend.vn Click on Risk tab Click on Output subtab Validate that after reload, Tot&hellip;</span>
+        <span style="color:var(--red); font-weight:650">No cases produced</span>
+        <span class="m" style="color:var(--red)">0</span>
+        <span class="lz" style="background:var(--dangbg); color:var(--red)">Fix &amp; retry</span>
+        <span style="color:var(--muted)">hakhoabinh</span><span class="m" style="color:var(--red)">5h 12m</span>
+      </div>
+      <div class="lr">
+        <span class="k">REQ-1038</span>
+        <span class="clamp2">Project: aloha Go to workbench-app.lab.gend.vn Click on Cash Forecast tab Click on Historical Flows subtab Validate the totals row&hellip;</span>
+        <span style="color:var(--grn); font-weight:650">6 cases created</span>
+        <span class="m">6</span><span style="color:var(--muted)">&mdash;</span>
+        <span style="color:var(--muted)">glzmaxdinh</span><span class="m" style="color:var(--muted)">1d</span>
+      </div>
+      <div class="lr">
+        <span class="k">REQ-1035</span>
+        <span class="clamp2">Project: aloha Go to workbench-app.lab.gend.vn Click on Private Fund Validate that the fund detail page loads and the Overview tab&hellip;</span>
+        <span style="color:var(--grn); font-weight:650">4 cases created</span>
+        <span class="m">4</span>
+        <span class="lz" style="background:var(--dangbg); color:var(--red)">1 failing</span>
+        <span style="color:var(--muted)">nguyenhoangly103</span><span class="m" style="color:var(--red)">2d</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<p style="margin-top:8px; font-size:12px"><b>Read the Age column across the five rows</b> &mdash; it is the clearest demonstration of a rule
+that is easy to get wrong. <span class="mono">2h</span> is neutral even though the row needs someone, because it is under four hours.
+<span class="mono">1d</span> is neutral because nothing is waiting. <span class="mono" style="color:var(--red)">5h 12m</span> and
+<span class="mono" style="color:var(--red)">2d</span> are red because both conditions hold.</p>
+
+<!-- ================= ZONE A ================= -->
+<h2>A &middot; The page header</h2>
+<div class="zh">Elements 1&ndash;2 <span>The count strip, and the one button that sits above everything else</span></div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">1</span><span class="nm">The header counts</span><span class="qg">QG-152 &middot; COUNTS</span><span class="where">header, beside the title</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The total in the current filter, how many need you, then the in-flight breakdown &mdash; running, queued, awaiting review.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Tells you whether there is anything to do before you read a single row.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; QG-152</b>
+    <b>There is deliberately no &ldquo;N awaiting review&rdquo; count.</b> <i>Awaiting review</i> and <i>need you</i> are the same fact in two
+    vocabularies &mdash; showing both is the confusion QG-141 exists to remove. So the strip is total, need-you, then the two unambiguous
+    machine states. Each count is <b>clickable and applies the matching Outcome filter</b>. Counts respect the Author filter and update live.
+    Idle reads <b>&ldquo;No active jobs.&rdquo;</b> Decided 26 Aug.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">2</span><span class="nm">New request</span><span class="qg">QG-170</span><span class="where">header, right &middot; primary</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The primary action, unchanged from today. The only filled button on the screen.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The one thing most people come to this page to do.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; QG-170</b>
+    <b>Yes.</b> <i>Fix &amp; retry</i> opens New request prefilled with the failed prompt, with a link back to the original &mdash; one creation
+    path, and the prompt is editable, which is the point. <b>It must not wire to <span class="mono">POST /api/quests/{id}/retry</span></b>:
+    that re-runs the <i>same</i> prompt, and QG-161 proved a bad prompt fails all six retries unchanged. In QG-166 the label is text only;
+    QG-170 makes it clickable and is a follow-on, not v1.</div>
+</div>
+
+<!-- ================= ZONE B ================= -->
+<h2>B &middot; The filter bar</h2>
+<div class="zh">Elements 3&ndash;8 <span>Four filters, a search box, and a freshness stamp</span></div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">3</span><span class="nm">Needs me</span><span class="qg">QG-141 &middot; QG-166</span><span class="where">filter bar &middot; toggle</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>A toggle. On means: show only requests waiting on a decision from me.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Collapses 24 rows to 2 and answers the morning question in one click.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; &ldquo;you&rdquo; is personal</b>
+    <span class="mono">action_needed</span> is scoped to the signed-in user's own requests. The values are
+    <span class="mono">to_review &middot; n</span>, <span class="mono">fix_retry</span>, <span class="mono">failing &middot; n</span> and
+    <span class="mono">none</span>, defined as a decision table in QG-141. Turning the chip on <b>overrides the Author filter and locks it</b>;
+    turning it off restores the previous selection (QG-166).</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">4</span><span class="nm">Outcome</span><span class="qg">QG-141</span><span class="where">filter bar &middot; dropdown</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Filters by what the request produced, not by its internal job status.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Separates &ldquo;did the machine finish&rdquo; from &ldquo;did it produce anything useful&rdquo;.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; derived on read, never stored</b>
+    QG-141 carries a decision table total over all seven status values:
+    <span class="mono">Queued</span> &middot; <span class="mono">Running &middot; n of m</span> &middot;
+    <span class="mono">n cases created</span> &middot; <span class="mono">No cases produced</span> &middot; <span class="mono">Closed</span>.
+    The column, this filter and the header count all call the same function. A criterion states that
+    <span class="mono">outcome</span> is absent from every write path &mdash; no column, no migration, no setter.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">5</span><span class="nm">Author</span><span class="qg">already ships</span><span class="where">filter bar &middot; dropdown</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Filters by who submitted the request &mdash; <span class="mono">My requests</span> / <span class="mono">All requests</span> / <span class="mono">By email&hellip;</span>. <b>This chip is the owner filter</b> — the control that reads <span class="mono">My requests</span> in the live queue panel.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>&ldquo;Show me my own&rdquo;, and for a lead, &ldquo;show me what this person is producing&rdquo;.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; defaults to My requests</b>
+    This control <b>already exists</b>, today inside the QUEUE panel. QG-166 deletes that panel, so the control <b>moves up into the filter bar</b> — same three options, same default, new location. No behavioural work.
+    <b>The submitter picker was not taken</b> &mdash; <span class="mono">By email&hellip;</span> still requires knowing the address in advance.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">6</span><span class="nm">Created between</span><span class="qg newc">QG-164 &middot; new</span><span class="where">filter bar &middot; collapsible</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>A collapsible date-range filter, owned by QG-164.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Narrowing to a sprint or a day when the list has grown past what a search can usefully cut.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; QG-164</b>
+    Combines with the other filters using <b>AND</b>. Clicking <b>Clear</b> removes every active filter simultaneously, the date range included,
+    and restores the full list. This scope was lifted out of the old QG-141 before that issue was rewritten, so it was not lost.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">7</span><span class="nm">Search box</span><span class="qg newc">QG-164 &middot; new</span><span class="where">filter bar &middot; input</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Search over request body text <i>and</i> the reference. Placeholder: <span class="mono">Search request text or REQ ID&hellip;</span></p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The answer to &ldquo;have I already submitted something like this?&rdquo; &mdash; the duplicate-avoidance job.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; QG-164</b>
+    Debounced, and <b>no full-page refresh</b>. Typing <span class="mono">REQ-1042</span> returns that one request; typing words from the prompt
+    returns every request whose body matches. Also lifted out of the old QG-141.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">8</span><span class="nm">Updated 30s ago</span><span class="qg">QG-152</span><span class="where">filter bar, right</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Freshness stamp for the list.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Generation is asynchronous. Without this you cannot tell a quiet system from a stale page.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; QG-152</b>
+    <b>Counts update live. Rows do not.</b> New requests are held behind a <span class="mono">3 new requests &mdash; show</span> bar until
+    the user clicks it. Rows moving under the cursor mid-triage cause mis-clicks and lose the reader's place, and the count already says
+    something arrived. Two scenarios were added to QG-152 on 26 Aug.</div>
+</div>
+
+<div class="flag" style="border-left-color:var(--red)">
+<b class="h">Not in this bar: a Feature filter</b>
+There is deliberately <b>no Feature chip</b>, and no ticket asks for one. Live feature values are cut mid-word at roughly 47 characters
+&mdash; <span class="mono">application-loads-without-redirect-loop-and-disp</span> &mdash; so two different features can collapse to the
+same string. A filter built on keys that collide is worse than no filter. It becomes possible only when the truncation is fixed.
+</div>
+
+<!-- ================= ZONE C ================= -->
+<h2>C &middot; The list</h2>
+<div class="zh">Elements 9&ndash;15, and the row itself <span>Seven columns. No checkbox &mdash; the API cannot support bulk actions</span></div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">9</span><span class="nm">Request</span><span class="qg">QG-141</span><span class="where">column 1</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>A short readable key. The whole row is the click target; the coloured key is what tells you so.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Something you can say out loud in standup and paste into Teams or Jira.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; sequential <span class="mono">REQ-1042</span></b>
+    A criterion now states the form explicitly: <i>a sequential per-project reference in the form <span class="mono">REQ-1042</span>, unique,
+    stable for the life of a request, and sortable by creation order.</i> Copying it copies the <b>full deep link</b>
+    <span class="mono">https://qops-harness.lab.gend.vn/requests/REQ-1042</span>, not just the text.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">10</span><span class="nm">Prompt</span><span class="qg">QG-166</span><span class="where">column 2 &middot; flexible</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The raw text of the request, clamped to two lines so every row is the same height.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>It is the only description that exists. There is no title field on a request.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; raw text, no derived title</b>
+    The slug-derived title was considered and <b>not taken</b>. The accepted cost: rows still look alike at a glance, because every prompt opens
+    with the same <span class="mono">Project: aloha / Go to workbench-app&hellip;</span> boilerplate. Differentiation comes from Outcome, Cases,
+    Needs you and Age &mdash; which is why those four columns exist.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">11</span><span class="nm">Outcome</span><span class="qg">QG-141</span><span class="where">column 3</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The plain-language result &mdash; <b style="color:var(--grn)">15 cases created</b>, <b style="color:var(--blue)">Running &middot; 2 of 5</b>, <b style="color:var(--red)">No cases produced</b>.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Answers &ldquo;what came out of this?&rdquo; in one glance.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; the whole point of the release</b>
+    Computed from the output, never read from a status flag. This is the defect the programme exists to fix: today a request that produced
+    <b>zero cases</b> sits reading <span class="mono">awaiting_review</span>, telling a human they are the bottleneck when nothing was produced.
+    QG-166 has a scenario that fails if that behaviour survives.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">12</span><span class="nm">Cases</span><span class="qg">QG-141</span><span class="where">column 4 &middot; numeric</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>How many cases the request produced, in tabular figures so digits line up.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The sortable version of Outcome. &ldquo;Show me everything that generated nothing&rdquo; is one click on this header.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; both columns kept</b>
+    Cases and Outcome say the same thing twice on purpose: one reads, one sorts. <span class="mono">cases_count</span> comes from QG-141.
+    <b>No breakdown</b> &mdash; the split into ready and to-review lives in the Needs you column, not here.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">13</span><span class="nm">Needs you</span><span class="qg">QG-141 &middot; resolved 26 Aug</span><span class="where">column 5</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The action this row is waiting on you for &mdash; <b>3 to review</b>, <b>Fix &amp; retry</b>, <b>1 failing</b>, or a dash.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>This is what a QA lead scans first. A column rather than a badge, so it sorts and filters.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; the table is now ordered, first match wins</b>
+    The collision was narrower than it looked. <span class="mono">fix_retry</span> requires <b>zero</b> cases and
+    <span class="mono">failing</span> requires <b>at least one</b> accepted case, so those two <b>can never co-occur</b>. The only real
+    clash is <span class="mono">failing</span> against <span class="mono">to_review</span>, and <b><span class="mono">failing</span> wins</b>:
+    a failing accepted case is already costing the team on every run, while cases awaiting review are queued work that costs nothing until
+    someone reaches them. Order: <span class="mono">fix_retry &rarr; failing &rarr; to_review &rarr; none</span>.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">14</span><span class="nm">Author</span><span class="qg">QG-166 &middot; decided 26 Aug</span><span class="where">column 6</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The username of whoever submitted the request &mdash; <span class="mono">nguyenhoangly103</span>.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Accountability, and it tells you who to ask when a prompt is unclear.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; keep what Harness already holds</b>
+    The column shows the <b>username Harness already has</b>. No display-name lookup, no SSO profile work. The live user menu shows an email
+    rather than a name, so the profile is probably not there to read &mdash; and chasing it would be a story built on an unverified fact.
+    Written into QG-141 and QG-166 on 26 Aug.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">15</span><span class="nm">Age</span><span class="qg">QG-166 &middot; added 23 Aug</span><span class="where">column 7 &middot; numeric</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Time since the request's <b>last state change</b> &mdash; not since it was created.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Finds things that have been sitting. Measures staleness, not existence.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; two scenarios added to QG-166 on 23 August</b>
+    This column carried <b>no acceptance criteria at all</b> until 23 August. It now has two: age counts from the last state change, so a request created five days ago but touched an hour ago shows
+    <span class="mono">1h</span>; and it turns <b>red only when Needs you is non-empty and has been for more than four hours</b>, so an old,
+    finished, fully-accepted request never shouts. Exact timestamp on hover.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">&bull;</span><span class="nm">The row itself</span><span class="qg">QG-166 &middot; QG-167</span><span class="where">behaviour</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The whole row is the click target. Hovering tints it and draws a purple accent down the left edge.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>A row clickable in only one small spot is one of the most common complaints about list UIs.</p></div>
+  </div>
+  <div class="done"><b class="h">Decided &mdash; and there is no checkbox</b>
+    Click anywhere opens the detail page; back restores filters and scroll (QG-166). Arrow keys, Enter, Escape and middle-click are QG-167,
+    which is droppable. <b>No multi-select</b>: every request endpoint takes one id, no delete endpoint exists at all, and the only
+    <span class="mono">batch</span> route in the API belongs to the case catalog. The row therefore has <b>no dead zone</b>.
+    The <b>right-hand detail pane is deleted</b> here &mdash; QG-165 must ship and be trusted first.</div>
+</div>
+
+<!-- ================= CLOSE ================= -->
+<h2>Closed on 26 August</h2>
+<p class="lead">Four questions were left unresolved when the issues were first written. All four are now decided and in Jira.</p>
+<table>
+<thead><tr><th style="width:26%">Question</th><th style="width:36%">Decision</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td><b>Two things at once?</b></td><td>Ordered table, first match wins. <span class="mono">failing</span> beats <span class="mono">to_review</span>; <span class="mono">fix_retry</span> can never collide with either</td><td><b>QG-141</b></td></tr>
+<tr><td><b>Display names?</b></td><td><b>No.</b> Keep the username Harness already holds</td><td><b>QG-141</b> &middot; <b>QG-166</b></td></tr>
+<tr><td><b>How new rows arrive</b></td><td>Counts live, rows held behind a <i>show new</i> bar</td><td><b>QG-152</b>, two new scenarios</td></tr>
+<tr><td><b>Fix &amp; retry</b></td><td>Opens New request prefilled. <b>Never the retry endpoint</b></td><td><b>QG-170</b>, new story</td></tr>
+</tbody>
+</table>
+
+
+<div class="flag" style="border-left-color:var(--grn)">
+<b class="h">Resolved 26 August &mdash; the two tickets no longer disagree</b>
+<b>Outcome is what the page shows; <span class="mono">status</span> stays the raw stored field and is never displayed.</b> The column and
+the filter both read the derived value. That matters: if the filter still filtered by status, selecting <i>Awaiting review</i> would return
+the zero-case request &mdash; reproducing, in a different control, the exact defect QG-141 exists to remove.
+<br><br>
+The header simplified as a result. <span class="mono">N awaiting review</span> was the same fact as <span class="mono">N need you</span>
+in the other vocabulary, so it is <b>gone</b>: the strip now reads
+<span class="mono">24 &middot; 2 need you &middot; 1 running &middot; 0 queued</span>. QG-152's wording was corrected to match.
+</div>
+
+<p class="lead" style="margin-top:22px; font-size:12.5px">Prepared by the Business Analyst, 23 August 2026.
+Per-issue mockups: <b>QG-141_OUTCOME</b> &middot; <b>QG-152_COUNTS</b> &middot; <b>QG-164_SEARCH</b> &middot;
+<b>QG-165_DETAIL</b> &middot; <b>QG-166_SWAP</b> &middot; <b>QG-167_KEYNAV</b> &middot; <b>QG-168_PURPOSE</b>, one per issue.
+Case-review layouts, still to be chosen: <b>Harness_Request_CaseFirst_Three_Designs.html</b>.
+Tickets: <b>QG-141</b> &middot; <b>QG-152</b> &middot; <b>QG-164</b> &middot; <b>QG-165</b> &middot; <b>QG-166</b> &middot; <b>QG-167</b> &middot; <b>QG-168</b> &middot; <b>QG-170</b>, all under <b>QG-169</b>.</p>
+</div>
+</body>
+</html>

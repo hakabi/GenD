@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-141 &mdash; Derive what a request produced</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--brand);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.bad{color:var(--danger-fg);background:var(--danger-bg)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td b{color:var(--text)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .note.warn{border-left-color:var(--warn-bd);background:var(--warn-bg)}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .top{padding:9px 13px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .ttl{font-size:14px;font-weight:600}
+  .bar{padding:6px 13px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .chip{border:1px solid var(--border);background:var(--input);border-radius:var(--r);padding:3px 8px;
+        font-size:10px;color:var(--text2);display:inline-flex;align-items:center;gap:4px}
+  .chip.on{background:var(--brand-subtle);border-color:var(--brand);color:var(--brand-text);font-weight:600}
+  .srch{border:1px solid var(--border);background:var(--input);border-radius:var(--r);padding:3px 8px;
+        font-size:10px;color:var(--disabled);display:inline-flex;min-width:190px}
+  .btn{border-radius:var(--r);padding:4px 10px;font-size:10.5px;display:inline-flex;align-items:center}
+  .bp{background:var(--brand);color:#fff;font-weight:500}
+  .bs{background:var(--raised);border:1px solid var(--border);color:var(--text2)}
+  .k{font-size:11px;font-weight:650;color:var(--brand-text)}
+  .lz{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+      padding:1px 6px;border-radius:var(--r)}
+  .amber{background:var(--warn-bg);color:var(--warn)}
+  .red{background:var(--danger-bg);color:var(--danger-fg)}
+  .clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.34}
+  .lh,.lr{display:grid;grid-template-columns:84px 1fr 130px 54px 92px 108px 56px;gap:10px;padding:7px 13px;align-items:center}
+  .lh{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+      border-bottom:1px solid var(--border)}
+  .lr{border-bottom:1px solid var(--border);font-size:10.5px}
+  .lr.focus{background:var(--brand-subtle);outline:2px solid var(--brand);outline-offset:-2px}
+  .cnt{font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+  .cnt b{color:var(--warn)}
+  .urlbar{display:flex;align-items:center;gap:8px;padding:6px 11px;background:var(--sunken);
+          border-bottom:1px solid var(--border);font-family:"Fira Code",ui-monospace,Consolas,monospace;
+          font-size:10.5px;color:var(--text2)}
+  .urlbar em{font-style:normal;color:var(--brand-text);font-weight:600}
+  .tabs{display:flex;gap:18px;padding:0 13px;border-bottom:1px solid var(--border)}
+  .tab{padding:7px 0;font-size:11px;color:var(--muted)}
+  .tab.on{color:var(--brand-text);font-weight:650;box-shadow:inset 0 -2px 0 var(--brand)}
+  .tab.off{color:var(--disabled)}
+  .lb{font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-141</span><span class="id">OUTCOME</span></div>
+  <h1>Derive what a request produced</h1>
+  <p>Backend only &mdash; nothing here is a new screen. What changes is <b>what the existing row is able to say</b>. The row below is the same request in both panels.</p>
+
+  <div class="two">
+    <div class="card">
+      <div class="cap bad">Today &mdash; reports the machine</div>
+      <div class="ui" style="padding:11px 13px">
+        <div class="m" style="font-size:10px;color:var(--muted)">#1ad3fee0-31d</div>
+        <div style="margin-top:4px"><span class="lz amber">awaiting_review</span></div>
+        <div style="margin-top:7px;font-size:10.5px;color:var(--text2)">Project: aloha Go to workbench-app.lab.gend.vn
+        Click on Risk tab Click on Output subtab&hellip;</div>
+      </div>
+      <div style="padding:9px 13px;border-top:1px solid var(--border);font-size:11.5px;color:var(--danger-fg)">
+        <b style="color:var(--danger-fg)">This request produced zero cases.</b> The row says a human is the bottleneck.
+        Nobody is &mdash; nothing was generated.</div>
+    </div>
+    <div class="card">
+      <div class="cap good">With QG-141 &mdash; reports the result</div>
+      <div class="ui" style="padding:11px 13px">
+        <div class="k">REQ-1040</div>
+        <div style="margin-top:4px"><span style="color:var(--danger-fg);font-weight:650;font-size:11px">No cases produced</span>
+        &nbsp;<span class="lz red">Fix &amp; retry</span></div>
+        <div style="margin-top:7px;font-size:10.5px;color:var(--text2)">Project: aloha Go to workbench-app.lab.gend.vn
+        Click on Risk tab Click on Output subtab&hellip;</div>
+      </div>
+      <div style="padding:9px 13px;border-top:1px solid var(--border);font-size:11.5px;color:var(--success)">
+        <b style="color:var(--success)">Computed from the output.</b> A failed generation can never display as awaiting review.</div>
+    </div>
+  </div>
+
+  <h2>Four fields added to the list payload</h2>
+  <table>
+  <tr><td style="width:150px"><b class="mono">key</b></td><td>Unique, stable reference, <span class="mono">REQ-1042</span>. Keys renumbered by the QG-180 repair do not follow creation order. Copying it copies the full deep link.</td></tr>
+  <tr><td><b class="mono">outcome</b></td><td>Derived on read. Never stored.</td></tr>
+  <tr><td><b class="mono">action_needed</b></td><td>Derived per signed-in user. Never stored.</td></tr>
+  <tr><td><b class="mono">cases_count</b></td><td>How many cases the request produced.</td></tr>
+  </table>
+
+  <h2>Outcome &mdash; total over all seven statuses</h2>
+  <table>
+  <thead><tr><th style="width:38%">outcome</th><th>condition</th></tr></thead>
+  <tr><td><b class="mono">Queued</b></td><td><span class="mono">status = pending</span></td></tr>
+  <tr><td><b class="mono">Running &middot; n of m</b></td><td><span class="mono">status = running</span></td></tr>
+  <tr><td><b class="mono">n cases created</b></td><td><span class="mono">cases_count &ge; 1</span> and <span class="mono">status &isin; {awaiting_review, successful, failed}</span></td></tr>
+  <tr><td><b class="mono">No cases produced</b></td><td><span class="mono">cases_count = 0</span> and <span class="mono">status &isin; {awaiting_review, successful, failed}</span></td></tr>
+  <tr><td><b class="mono">Closed</b></td><td><span class="mono">status &isin; {rejected, duplicate}</span>, or archived, or voided</td></tr>
+  </table>
+
+  <h2>action_needed &mdash; ordered, first match wins</h2>
+  <p style="margin:0">Scoped to the signed-in user. <b>Exactly one value is returned</b>, and the order below decides which.</p>
+  <table>
+  <thead><tr><th style="width:6%">#</th><th style="width:32%">action_needed</th><th>condition</th></tr></thead>
+  <tr><td><b>1</b></td><td><b class="mono">fix_retry</b></td><td>mine, <span class="mono">cases_count = 0</span>, <span class="mono">status &isin; {awaiting_review, failed}</span></td></tr>
+  <tr><td><b>2</b></td><td><b class="mono">failing &middot; n</b></td><td>mine, <span class="mono">n &ge; 1</span> accepted cases last ran red</td></tr>
+  <tr><td><b>3</b></td><td><b class="mono">to_review &middot; n</b></td><td>mine, <span class="mono">status = awaiting_review</span>, <span class="mono">cases_count &ge; 1</span></td></tr>
+  <tr><td><b>4</b></td><td><b class="mono">none</b></td><td>anything else, including every request I did not submit</td></tr>
+  </table>
+
+  <div class="note"><b class="h">Why that order &mdash; decided 26 Aug</b>
+  Rows <b>1 and 2 can never both apply</b>: <span class="mono">fix_retry</span> requires zero cases,
+  <span class="mono">failing</span> requires at least one accepted case. The only real collision is <b>2 against 3</b>, and
+  <b><span class="mono">failing</span> wins</b> &mdash; a failing accepted case is already costing the team on every run, while
+  cases awaiting review are queued work that costs nothing until someone reaches them.</div>
+  <div class="ft">Mockup for <b>QG-141</b>, under epic QG-169 &middot; Business Analyst, 23 August 2026 &middot; revised 28 October 2026 to match the story amendments (key line; <span class="mono">failed</span> added to <span class="mono">n cases created</span>) &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

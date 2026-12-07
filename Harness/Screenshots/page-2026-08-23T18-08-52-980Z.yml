@@ -1,0 +1,198 @@
+- generic [active] [ref=f11e1]:
+  - navigation [ref=f11e2]:
+    - generic [ref=f11e3]:
+      - generic [ref=f11e10]:
+        - generic [ref=f11e11]: KSBE IMG
+        - generic [ref=f11e12]: Investment Management Group
+      - generic [ref=f11e13]: Aloha · Port 3000 · Live
+    - generic [ref=f11e15]:
+      - generic [ref=f11e16]: Overview
+      - link "At a Glance" [ref=f11e17] [cursor=pointer]:
+        - /url: "#glance"
+      - link "Risk" [ref=f11e23] [cursor=pointer]:
+        - /url: "#risk"
+      - link "Allocation" [ref=f11e26] [cursor=pointer]:
+        - /url: "#allocation"
+      - link "Cash Forecast" [ref=f11e30] [cursor=pointer]:
+        - /url: "#cashfc"
+      - generic [ref=f11e34]: Performance
+      - link "Summary" [ref=f11e35] [cursor=pointer]:
+        - /url: "#perf"
+      - link "Top Funds 10" [ref=f11e38] [cursor=pointer]:
+        - /url: "#topfunds"
+        - text: Top Funds
+        - generic [ref=f11e41]: "10"
+      - link "Bottom Funds" [ref=f11e42] [cursor=pointer]:
+        - /url: "#bottomfunds"
+      - generic [ref=f11e45]: Models
+      - link "Risk Model" [ref=f11e46] [cursor=pointer]:
+        - /url: "#models"
+      - link "Cash Forecast Model" [ref=f11e49] [cursor=pointer]:
+        - /url: "#models"
+      - link "Equity Beta Model" [ref=f11e53] [cursor=pointer]:
+        - /url: "#models"
+      - generic [ref=f11e57]: Portfolio
+      - link "Public Funds" [ref=f11e58] [cursor=pointer]:
+        - /url: "#publicfunds"
+      - link "Private Funds" [ref=f11e61] [cursor=pointer]:
+        - /url: "#privatefunds"
+    - generic [ref=f11e65]:
+      - generic [ref=f11e66]:
+        - generic [ref=f11e67]: IM
+        - generic [ref=f11e68]:
+          - generic [ref=f11e69]: IMG Team
+          - generic [ref=f11e70]: Endowment Portal
+      - button "Toggle light/dark mode" [ref=f11e71] [cursor=pointer]:
+        - generic [ref=f11e74]: Dark Mode
+        - generic [ref=f11e75]: "ON"
+  - main [ref=f11e76]:
+    - generic [ref=f11e78]:
+      - textbox "Search" [ref=f11e80]
+      - generic [ref=f11e81]:
+        - generic [ref=f11e82]:
+          - generic [ref=f11e83]: Thuyen Nguyen
+          - generic [ref=f11e84]: TN
+        - button "Upload" [ref=f11e86] [cursor=pointer]
+        - button "Fund Setup" [ref=f11e91] [cursor=pointer]
+        - button "Settings" [ref=f11e95] [cursor=pointer]
+    - generic [ref=f11e99]:
+      - generic [ref=f11e100]:
+        - generic [ref=f11e101]:
+          - generic [ref=f11e102]:
+            - generic [ref=f11e103]: Overview
+            - generic [ref=f11e104]: Total Endowment · Aug 07, 2026 15:01 HST
+          - generic [ref=f11e105]: Aloha Workbench · Aug 07, 2026
+        - generic [ref=f11e106]:
+          - generic [ref=f11e107]:
+            - generic [ref=f11e108]: NAV
+            - generic [ref=f11e109]: $14.69B
+            - generic [ref=f11e110]: Net Asset Value · Solovis
+            - generic [ref=f11e111]:
+              - generic [ref=f11e112]:
+                - generic [ref=f11e113]: Private NAV
+                - generic [ref=f11e114]: $8.51B
+              - generic [ref=f11e115]:
+                - generic [ref=f11e116]: Public NAV
+                - generic [ref=f11e117]: $6.18B
+            - generic [ref=f11e118]: ALOHA · SOLOVIS · AUG 07 2026
+          - generic [ref=f11e119]:
+            - generic [ref=f11e120]: Cash Balance
+            - generic [ref=f11e121]: $918.4M
+            - generic [ref=f11e122]:
+              - generic [ref=f11e123]:
+                - generic [ref=f11e124]: Endowment Cash
+                - generic [ref=f11e125]: $472.0M
+              - generic [ref=f11e126]:
+                - generic [ref=f11e127]: Collateral Cash
+                - generic [ref=f11e128]: $446.4M
+            - generic [ref=f11e129]: ALOHA · CASH FORECAST · AUG 13 2026
+          - generic [ref=f11e130]:
+            - generic [ref=f11e131]: Risk %
+            - generic [ref=f11e132]: 14.4%
+            - generic [ref=f11e133]: Annualized portfolio volatility
+            - generic [ref=f11e134]: ALOHA · RISK MODEL · AUG 07 2026
+          - generic [ref=f11e135]:
+            - generic [ref=f11e136]: Equity Beta
+            - generic [ref=f11e137]: 76.4%
+            - generic [ref=f11e138]: Total Endowment · 0.764
+            - generic [ref=f11e139]:
+              - generic [ref=f11e140]:
+                - generic [ref=f11e141]: Private Equity Beta
+                - generic [ref=f11e142]: "1.19"
+              - generic [ref=f11e143]:
+                - generic [ref=f11e144]: Public Equity Beta
+                - generic [ref=f11e145]: "0.84"
+            - generic [ref=f11e146]: ALOHA · AUG 07 2026 ✓ LIVE
+          - generic [ref=f11e147]:
+            - generic [ref=f11e148]: Illiquid Assets
+            - generic [ref=f11e149]: 40.9%
+            - generic [ref=f11e150]: "% of portfolio NAV"
+            - generic [ref=f11e151]: ALOHA · SOLOVIS · AUG 07 2026
+          - generic [ref=f11e152]:
+            - generic [ref=f11e153]: Unfunded Commitment
+            - generic [ref=f11e154]: $1.2B
+            - generic [ref=f11e155]: Total unfunded commitments
+            - generic [ref=f11e156]: ALOHA · SOLOVIS · AUG 07 2026
+      - separator [ref=f11e978]
+      - generic [ref=f11e979]:
+        - generic [ref=f11e980]:
+          - generic [ref=f11e981]: Public Funds
+          - generic [ref=f11e982]: "BY ASSET CLASS · RATINGS OVER PERFORMANCE, BY NAME · SOURCE: ALOHA"
+        - generic [ref=f11e983]:
+          - generic [ref=f11e984]:
+            - generic [ref=f11e985]: Fund Returns & Ratings
+            - generic [ref=f11e986]:
+              - button "Returns" [ref=f11e987] [cursor=pointer]
+              - button "Ratings" [ref=f11e988] [cursor=pointer]
+            - generic [ref=f11e989] [cursor=pointer]: My Ratings
+            - button "Expand All" [ref=f11e994]
+            - button "Collapse All" [ref=f11e995]
+          - generic [ref=f11e996]:
+            - generic [ref=f11e998]:
+              - generic [ref=f11e999]: Fund
+              - generic [ref=f11e1000]: NAV
+              - generic [ref=f11e1001]: "% FAD"
+              - generic [ref=f11e1002]: Beta
+              - generic [ref=f11e1003]: MTD
+              - generic [ref=f11e1004]: QTD
+              - generic [ref=f11e1005]: FYTD
+              - generic [ref=f11e1006]: BM FYTD
+              - generic [ref=f11e1007]: 3 YR
+              - generic [ref=f11e1008]: 5 YR
+              - generic [ref=f11e1009]: 10 YR
+            - generic [ref=f11e1011] [cursor=pointer]:
+              - generic [ref=f11e1013]:
+                - generic [ref=f11e1014]: ▼
+                - text: Absolute Return
+              - generic [ref=f11e1016]: $3.59B
+              - generic [ref=f11e1017]: +24.50%
+              - generic [ref=f11e1018]: "0.31"
+              - generic [ref=f11e1019]: +0.80%
+              - generic [ref=f11e1020]: −0.20%
+              - generic [ref=f11e1021]: −0.20%
+              - generic [ref=f11e1022]: +0.17%
+              - generic [ref=f11e1023]: +12.80%
+              - generic [ref=f11e1024]: +8.00%
+              - generic [ref=f11e1025]: +6.50%
+            - generic [ref=f11e1027] [cursor=pointer]:
+              - generic [ref=f11e1029]:
+                - generic [ref=f11e1030]: ▼
+                - text: Public Equities
+              - generic [ref=f11e1032]: $3.72B
+              - generic [ref=f11e1033]: +25.30%
+              - generic [ref=f11e1034]: "0.84"
+              - generic [ref=f11e1035]: +2.00%
+              - generic [ref=f11e1036]: +1.90%
+              - generic [ref=f11e1037]: +1.90%
+              - generic [ref=f11e1038]: +0.36%
+              - generic [ref=f11e1039]: +20.10%
+              - generic [ref=f11e1040]: +10.20%
+              - generic [ref=f11e1041]: +12.40%
+            - generic [ref=f11e1043] [cursor=pointer]:
+              - generic [ref=f11e1045]:
+                - generic [ref=f11e1046]: ▼
+                - text: Fixed Income
+              - generic [ref=f11e1048]: $558.6M
+              - generic [ref=f11e1049]: +3.8%
+              - generic [ref=f11e1050]: −0.07
+              - generic [ref=f11e1051]: +0.30%
+              - generic [ref=f11e1052]: −0.80%
+              - generic [ref=f11e1053]: −0.80%
+              - generic [ref=f11e1054]: —
+              - generic [ref=f11e1055]: +3.80%
+              - generic [ref=f11e1056]: +0.80%
+              - generic [ref=f11e1057]: +1.50%
+            - generic [ref=f11e1059] [cursor=pointer]:
+              - generic [ref=f11e1061]:
+                - generic [ref=f11e1062]: ▼
+                - text: Total Cash
+              - generic [ref=f11e1064]: $790.4M
+              - generic [ref=f11e1065]: +5.4%
+              - generic [ref=f11e1066]: "0.00"
+              - generic [ref=f11e1067]: +0.00%
+              - generic [ref=f11e1068]: +0.20%
+              - generic [ref=f11e1069]: +0.20%
+              - generic [ref=f11e1070]: —
+              - generic [ref=f11e1071]: +3.20%
+              - generic [ref=f11e1072]: +2.30%
+              - generic [ref=f11e1073]: +1.40%

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1268 fund page target</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css"><link rel="stylesheet" href="../2026-11-30_ks-1267-portfolio/portfolio.css"><link rel="stylesheet" href="fundpage.css"></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1268 · FD — Fund page parity (all tabs except Fund Setup), v2 vs v1 · target state and tab-by-tab status · BA, 2026-12-01</span></div>
+<div class="fapp">
+  <aside class="fside">
+    <div class="brand"><span class="logo">α</span><div><b>KSBE IMG</b><small>Single Manager Public Funds</small></div></div>
+    <span class="live">● Aloha · Solovis · Live</span>
+    <div class="grp">FUND</div>
+    <div class="fund">ACK Asset Partners II, LP<small>Equity Hedge · 10.0</small></div>
+    <div class="grp">MANAGER</div>
+    <div class="item on">Overview <span class="tag po">NEW · PO</span></div>
+    <div class="item">SM Public Model <span class="tag ok">✓</span></div>
+    <div class="item">Peer Analysis <span class="tag ok">✓</span></div>
+    <div class="grp">FUND INFO</div>
+    <div class="item">Fund Setup <span class="tag warn">KS-1242</span></div>
+    <div class="item">Rating <span class="tag warn">⚠ <span class="pin" style="width:16px;height:16px;font-size:10px">3</span></span></div>
+    <div class="item">Checklist <span class="badge">0/61</span> <span class="tag ok">✓</span></div>
+    <div class="item">Finpilot <span class="tag ok">✓</span></div>
+  </aside>
+  <div>
+    <div class="ftop"><span>Public Funds / ACK Asset Partners II, LP / <b>Overview</b></span><span class="chip">As of 10/31/26</span><span class="chip">Overall 10.0</span><span class="chip">Data ● Solovis</span></div>
+    <div class="main">
+      <div style="display:flex; align-items:center; gap:10px"><h1>ACK Asset Partners II, LP</h1><span class="pin">1</span><span style="font-size:12px; color:var(--t3)">reached by clicking the row on Public / Private Funds (PF-1 · KS-1274)</span></div>
+      <div class="sub">Equity Hedge · Inception 11/05 · KS since 09/21 · 1.5% / 18% · Quarterly</div>
+      <div style="display:flex; align-items:center; gap:8px">
+        <div class="facts hl">
+          <div><small>STRATEGY</small><b>Equity Hedge</b></div>
+          <div class="new"><small>LOCATION</small><b>—</b></div>
+          <div class="new"><small>HARD LOCKUP</small><b>—</b></div>
+          <div class="new"><small>HIGH WATERMARK</small><b>Y</b></div>
+          <div><small>MGMT FEE</small><b>1.5%</b></div>
+          <div><small>PERF FEE</small><b>18%</b></div>
+          <div><small>INCEPTION</small><b>11/01/2005</b></div>
+          <div><small>KS INCEPTION</small><b>09/30/2021</b></div>
+        </div>
+        <span class="pin" style="margin-top:12px">2</span>
+      </div>
+
+      <div class="kpi5">
+        <div class="kpi" style="box-shadow:inset 0 3px 0 var(--blue)"><small>OVERALL RATING</small><b style="color:var(--blue)">10.0</b><span>Edge 10.0 · Org 10.0 · Track 10.0</span><div class="src">RATING · TEAM</div></div>
+        <div class="kpi" style="box-shadow:inset 0 3px 0 var(--up)"><small>PROJECTED NET IR</small><b style="color:var(--up)">0.82</b><span>Net alpha 10.6% ÷ TE 13.0%</span><div class="src">SMP MODEL</div></div>
+        <div class="kpi" style="box-shadow:inset 0 3px 0 var(--teal)"><small>NET RETURN ITD</small><b style="color:var(--teal)">11.8%</b><span>Ann. since 11/05 · Sharpe 0.72</span><div class="src">SOLOVIS · 252 MONTHS</div></div>
+        <div class="kpi" style="box-shadow:inset 0 3px 0 var(--amber)"><small>CHECKLIST</small><b style="color:var(--amber)">0%</b><span>0 / 61 items answered</span><div class="src">DUE DILIGENCE</div></div>
+        <div class="kpi" style="box-shadow:inset 0 3px 0 var(--purple)"><small>PEER RANK</small><b style="color:var(--purple)">#1 of 4</b><span>By rating among 4 equity hedge funds</span><div class="src">ALOHA · PUBLIC PAGE</div></div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <div class="phead"><span class="t">Tab-by-tab status · v2 vs v1</span><span class="meta">CHECKED 2026-11-30 / 12-01</span></div>
+        <table>
+          <thead><tr><th>V2 TAB</th><th>V1 TAB</th><th>STATUS</th><th>WHAT TO CHECK</th></tr></thead>
+          <tbody>
+            <tr><td>Header</td><td>Header</td><td><span class="tag bug">FD-1 · KS-1281</span> <span class="pin">2</span></td><td>Location, Hard Lockup, High Watermark missing; dates shortened; fees unlabelled</td></tr>
+            <tr><td>Overview</td><td>—</td><td><span class="tag po">PO note</span></td><td>New in v2. Not a parity item</td></tr>
+            <tr><td>SM Public Model</td><td>Model</td><td><span class="tag ok">Controls match</span></td><td>Model Output + Model Parameters, Export to Excel. Compare one run's values</td></tr>
+            <tr><td>Peer Analysis</td><td>Peer Analysis</td><td><span class="tag ok">Controls match</span></td><td>Same inputs: report end date, time periods, benchmark, peers (0/20), Save, Compare</td></tr>
+            <tr><td>Fund Setup</td><td>Fund Setup</td><td><span class="tag warn">Covered by FS</span></td><td>KS-1242 and its bugs (FS-4, FS-5 on this tab)</td></tr>
+            <tr class="hl"><td>Rating</td><td>Rating</td><td><span class="tag warn">⚠ Not filed</span> <span class="pin">3</span></td><td><b>Conviction</b>: v1 is a High / Medium / Low dropdown (empty allowed); v2 is a 0–10 slider ("Counts as High"). Rating History tabs: v2 history table is Demo</td></tr>
+            <tr><td>Checklist</td><td>Checklist</td><td><span class="tag ok">Controls match</span></td><td>Edge 15 · Organization 24 · Track Record 13 · Other Issues 9 questions; Save, Export to Excel</td></tr>
+            <tr><td>Finpilot</td><td>Finpilot</td><td><span class="tag ok">Controls match</span></td><td>"Finpilot link is not available." on both for this fund</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notes">
+        <h3>What changes on the fund page</h3>
+        <ol>
+          <li><span class="pin">1</span> The page is reachable from the fund lists by clicking a row (PF-1 · KS-1274, KS A7). Today only Pipeline rows and the URL reach it.</li>
+          <li><span class="pin">2</span> <b>FD-1 · KS-1281</b>: header facts. Location, Hard Lockup and High Watermark added; full dates; labelled fees.</li>
+          <li><span class="pin">3</span> ⚠️ <b>Open, not filed:</b> Conviction scale differs (v1 High / Medium / Low, v2 0–10). A parity bug unless PO accepts the new scale.</li>
+        </ol>
+        <p style="margin-top:6px">Everything else on this page stays as built. Values: v2 fund page for ACK Asset Partners II, LP, read 2026-12-01; v1 header as of 10/31/2026.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

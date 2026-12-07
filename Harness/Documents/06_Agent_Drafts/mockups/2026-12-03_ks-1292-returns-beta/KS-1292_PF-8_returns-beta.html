@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite. Light theme measured on aloha-v2, same sheet as the KS-1241 series. -->
+<html lang="en"><head><meta charset="utf-8"><title>KS-1292 PF-8 Returns Beta</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css">
+<style>
+  body { width: 820px; }
+  table { font-variant-numeric: tabular-nums; }
+  th.n, td.n { text-align: right; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  td.bad { color: var(--dn); font-weight: 600; }
+  td.ok { color: #111; font-weight: 700; background: #fff !important; }
+  td.g { font-weight: 700; }
+  .cap { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--t3); margin: 14px 0 6px; }
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1292 · PF-8 — Returns view: Beta column wrong or blank · BA, 2026-12-03</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Portfolio · Returns · Beta</h1>
+  <div class="sub">The Returns view is new in v2, so this is a data check against v1's betas, not a missing column. Figures below are the 2026-11-30 read (Scenario Test as of 05:01 HST). Only the Beta column changes. Other columns stay as they are.</div>
+
+  <div class="cap">PUBLIC FUNDS</div>
+  <div class="panel">
+    <table>
+      <thead><tr><th>ROW</th><th class="n">BETA ON V2 TODAY</th><th class="n">BETA EXPECTED <span class="pin">1</span></th></tr></thead>
+      <tbody>
+        <tr><td class="g">Absolute Return</td><td class="n bad">blank</td><td class="n ok hl">0.304</td></tr>
+        <tr><td>59 North Partners, LP</td><td class="n bad">0.04</td><td class="n ok hl">0.317</td></tr>
+        <tr><td>ACK Asset Partners II, LP</td><td class="n bad">0.06</td><td class="n ok hl">0.702</td></tr>
+        <tr><td>Altimeter Offshore Ltd</td><td class="n bad">0.08</td><td class="n ok hl">1.190</td></tr>
+        <tr><td>Encompass Capital Fund L.P.</td><td class="n bad">0.03</td><td class="n ok hl">0.000</td></tr>
+        <tr><td>RA Capital Healthcare Fund</td><td class="n bad">0.08</td><td class="n ok hl">1.170</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cap">PRIVATE FUNDS · GROUP ROWS</div>
+  <div class="panel">
+    <table>
+      <thead><tr><th>ROW</th><th class="n">BETA ON V2 TODAY</th><th class="n">BETA EXPECTED <span class="pin">2</span></th></tr></thead>
+      <tbody>
+        <tr><td class="g">Private Equity</td><td class="n bad">blank</td><td class="n ok hl">1.227</td></tr>
+        <tr><td>Venture Capital</td><td class="n bad">blank</td><td class="n ok hl">1.288</td></tr>
+        <tr><td>Buyout</td><td class="n bad">blank</td><td class="n ok hl">1.055</td></tr>
+        <tr><td>Growth Equity</td><td class="n bad">blank</td><td class="n ok hl">1.014</td></tr>
+        <tr><td>Distressed and Credit</td><td class="n bad">blank</td><td class="n ok hl">0.921</td></tr>
+        <tr><td>Hawaii Targeted Investment</td><td class="n bad">blank</td><td class="n ok hl">1.520</td></tr>
+        <tr><td class="g">Real Assets</td><td class="n bad">blank</td><td class="n ok hl">0.919</td></tr>
+        <tr><td>private fund row <span class="pin">3</span></td><td class="n">blank</td><td class="n">blank</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="notes">
+    <h3>Expected</h3>
+    <ol>
+      <li><span class="pin">1</span> Public fund rows show the Equity Beta Model value, to 3 decimal places. v1's Scenario Test agrees (ACK 0.702, not 0.06).</li>
+      <li><span class="pin">2</span> Group and sub-group rows on both lists show the asset-class beta. The numbers here are v1's Scenario Test. Absolute Return on the public list is the same kind of row: 0.304, not blank.</li>
+      <li><span class="pin">3</span> Private <b>fund</b> rows stay blank. v1 has no fund-level beta for private funds, so a blank there is not a gap.</li>
+    </ol>
+    <p class="src">Open for PO, already asked on this ticket on 2 Dec: v1's Overview shows Private Equity beta 1.18 (source 1.176), and that note used the Overview source (Private Equity 1.176, Absolute Return 0.306). This drawing uses the Scenario Test figures in the ticket. The list should use one source for every group row. BM FYTD = FYTD on private rows was checked and is not a bug.</p>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-174 &mdash; The grouped case list</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--brand);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td b{color:var(--text)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .note.warn{border-left-color:var(--warn-bd);background:var(--warn-bg)}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .gh{display:flex;align-items:center;gap:8px;padding:6px 13px;background:var(--sunken);
+      border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)}
+  .gh b{font-size:10.5px;color:var(--text)}
+  .chev{width:12px;color:var(--muted);font-size:9px}
+  .row{display:grid;grid-template-columns:22px 12px 1fr 78px;gap:10px;padding:7px 13px;align-items:start;
+       border-bottom:1px solid var(--border)}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:3px;display:inline-block;flex:none}
+  .nm{display:block;font-size:10.5px;font-weight:600;line-height:1.32}
+  .pp{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.34}
+  .tg{display:inline-block;font-size:9px;padding:1px 6px;border-radius:var(--r);background:var(--brand-subtle);color:var(--brand-text)}
+  .ix{font-size:9px;color:var(--disabled)}
+  .anno{display:grid;grid-template-columns:22px 12px 1fr 78px;gap:10px;padding:4px 13px 8px;font-size:8.5px;
+        color:var(--brand-text);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;padding:8px 13px;font-size:10px;color:var(--muted);border-top:1px solid var(--border)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-174</span><span class="id">MANIFEST</span></div>
+  <h1>The grouped case list</h1>
+  <p>The cases become the page: one continuous list grouped by <span class="mono">category</span>, read top to bottom like a manifest
+  of what the request delivered. <b>Group headers collapse</b>, so a QA reader working one category can put it at the top of the screen.</p>
+
+  <div class="card">
+    <div class="cap">Row anatomy &mdash; five things, in this order</div>
+    <div class="ui">
+      <div class="anno"><span>index</span><span>run</span><span>name, then purpose</span><span>category</span></div>
+      <div class="row"><span class="m ix">10</span>
+        <span class="dot" style="background:var(--danger)"></span>
+        <span><span class="nm">Application loads without redirect loop and displays main fund navigation and Overview tab when navigating to workbench-app.lab.gend.vn</span>
+        <span class="pp">Catches the redirect loop that leaves a signed-in user stranded</span></span>
+        <span class="tg">boundary</span></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--success)"></i> passed</span>
+        <span><i class="dot" style="background:var(--danger)"></i> failed</span>
+        <span><i class="dot" style="background:var(--disabled)"></i> never run</span>
+        <span>135 characters, wrapped to two lines &mdash; <b>never truncated</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cap good">The list &mdash; five groups, one of them collapsed</div>
+    <div class="ui">
+      <div class="gh"><span class="chev">&#9662;</span><b>Positive</b><span>5 cases</span></div>
+      <div class="row"><span class="m ix">01</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Total Risk table is displayed</span><span class="pp">Checks the dashboard renders its totals table on first load</span></span><span class="tg">positive</span></div>
+      <div class="row"><span class="m ix">02</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Download Report button is displayed</span><span class="pp">Checks the export control is present and enabled</span></span><span class="tg">positive</span></div>
+      <div class="row"><span class="m ix">03</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Risk tab opens from the Public Fund menu</span><span class="pp">Checks navigation into the Risk area works from the fund menu</span></span><span class="tg">positive</span></div>
+      <div class="row"><span class="m ix">04</span><span class="dot" style="background:var(--danger)"></span>
+        <span><span class="nm">Verify Total Risk table renders 8 metric rows</span><span class="pp">Checks the expected metric set is complete and none are dropped</span></span><span class="tg">positive</span></div>
+      <div class="row"><span class="m ix">05</span><span class="dot" style="background:var(--disabled)"></span>
+        <span><span class="nm">Verify risk values format to two decimal places</span><span class="pp">Checks numeric display formatting is consistent across the table</span></span><span class="tg">positive</span></div>
+
+      <div class="gh" style="background:var(--brand-subtle)"><span class="chev">&#9656;</span><b>Negative</b><span>4 cases</span>
+        <span style="margin-left:auto;color:var(--brand-text);font-weight:600">collapsed &mdash; rows hidden, count still counts</span></div>
+
+      <div class="gh"><span class="chev">&#9662;</span><b>Boundary</b><span>3 cases</span></div>
+      <div class="row"><span class="m ix">10</span><span class="dot" style="background:var(--danger)"></span>
+        <span><span class="nm">Verify NAV and Beta are numeric on Risk dashboard</span><span class="pp">Checks both headline risk metrics parse as numbers, not blanks or text</span></span><span class="tg">boundary</span></div>
+      <div class="row"><span class="m ix">11</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Total Risk handles a single-holding fund</span><span class="pp">Checks the table still renders with the minimum possible data</span></span><span class="tg">boundary</span></div>
+
+      <div class="gh"><span class="chev">&#9662;</span><b>Security</b><span>2 cases</span></div>
+      <div class="row"><span class="m ix">13</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify the Risk report URL is not guessable</span><span class="pp">Checks report links are tokenised rather than sequential</span></span><span class="tg">security</span></div>
+
+      <div class="gh"><span class="chev">&#9662;</span><b>Edge</b><span>1 case</span></div>
+      <div class="row"><span class="m ix">15</span><span class="dot" style="background:var(--disabled)"></span>
+        <span><span class="nm">Verify the Risk tab recovers after a network drop</span><span class="pp">Checks the view reloads cleanly once connectivity returns</span></span><span class="tg">edge</span></div>
+    </div>
+  </div>
+
+  <h2>Ordering</h2>
+  <table>
+  <thead><tr><th style="width:26%">What</th><th style="width:30%">Order</th><th>Why</th></tr></thead>
+  <tr><td><b>Groups</b></td><td>By case count, largest first</td><td>The bulk of what the request produced is what a reader wants first</td></tr>
+  <tr><td><b><span class="mono">unclassified</span></b></td><td>Always last, whatever its size</td><td>It is a work queue, not a category &mdash; it never leads the page</td></tr>
+  <tr><td><b>Rows in a group</b></td><td>Catalog order</td><td>Stable between visits. The index column is the position in the request, not a rank</td></tr>
+  </table>
+
+  <h2>Rules</h2>
+  <ul>
+    <li><b>This list is the content of the Cases tab, not a replacement for it.</b> The tab bar renders above the manifest and stays there while the list scrolls &mdash; and collapsing every group does not collapse the tab.</li>
+    <li><b>The name is never truncated.</b> A 135-character name wraps to a second line &mdash; the end of a Harness case name is usually the part that identifies it.</li>
+    <li><b>The purpose sits under the name</b>, one line, lighter weight. It comes from QG-168; when it is absent the row simply has no second line &mdash; QG-175.</li>
+    <li><b>The dot is the last run</b>, not an approval state: passed, failed, or never run. Hovering shows the date of that run.</li>
+    <li><b>No <span class="mono">feature</span> and no <span class="mono">labels[]</span> on rows.</b> Every case in one request inherits the same set; QG-173 states it once in the strip.</li>
+    <li><b>Collapse is display-only and remembered per user</b>, keyed on the signed-in email &mdash; the same mechanism the request Info panel already uses for its field choices. All groups open expanded.</li>
+    <li>Collapsing changes nothing about the counts: the strip keeps describing every case the request produced.</li>
+  </ul>
+
+  <div class="note warn"><b class="h">Until classification runs, this is one group</b>
+  <span class="mono">category</span> is <span class="mono">default</span> on all 333 live cases, so on the day this ships the list
+  renders a single <b>Unclassified</b> group holding every case. That is specified in QG-175 and is not a defect.
+  Collapse still works &mdash; there is simply one header to collapse.</div>
+
+  <div class="note" style="border-left-color:var(--success)"><b class="h">The purpose line may arrive before this story does</b>
+  <b>QG-168 is the next unblocked child of QG-169</b> as of 4 September. It stores an <b>80-character</b> purpose on the case
+  <b>at build time, not recomputed on read</b>, and renders it on All cases and on Linked test cases &mdash; which is exactly what
+  the row above needs. Nothing in this story changes as a result: it renders the sentence when it exists and omits it when it
+  does not, per QG-175.</div>
+
+  <div class="ft">Mockup for <b>QG-174</b>, under epic QG-171 &middot; Business Analyst, 3 September 2026 &middot; <b>revised 4 September</b> against the shipped QG-141, QG-164 and QG-165 &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

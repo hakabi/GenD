@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-appearance="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-152 Held Rows</title>
+<style>
+/* Harness shipped tokens — Harness_UI_Tokens_Shipped_2026-08-20.md */
+:root, :root[data-theme="light"] {
+  --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC; --accent:#0052CC; --focus-ring:0 0 0 2px #4C9AFF;
+  --bg:#FFFFFF; --surface:#F4F5F7; --surface-raised:#FFFFFF; --surface-nav:#FFFFFF; --surface-sunken:#F4F5F7; --surface-hover:#F4F5F7; --surface-input:#FAFBFC;
+  --text:#172B4D; --text-bold:#172B4D; --text-subtle:#42526E; --text-muted:#6B778C;
+  --border:#DFE1E6; --border-input:#DFE1E6;
+  --warn:#974F0C; --warn-bg:#FFFAE6; --success:#006644; --success-bg:#E3FCEF; --danger-fg:#BF2600; --danger-bg:#FFEBE6;
+  --queued-bg:#DFE1E6; --queued-fg:#42526E;
+  --btn-primary-bg:#0052CC; --btn-primary-fg:#FFFFFF; --btn-secondary-bg:#F4F5F7; --btn-secondary-fg:#42526E;
+  --elev-raised:0 1px 1px rgba(9,30,66,.25); --elev-overlay:0 4px 8px rgba(9,30,66,.25);
+}
+:root[data-theme="dark"] {
+  --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF; --accent:#579DFF; --focus-ring:0 0 0 2px #579DFF;
+  --bg:#22272B; --surface:#161A1D; --surface-raised:#22272B; --surface-nav:#1D2125; --surface-sunken:#161A1D; --surface-hover:#2C333A; --surface-input:#22272B;
+  --text:#B6C2CF; --text-bold:#DEE4EA; --text-subtle:#9FADBC; --text-muted:#8C9BAB;
+  --border:#38414A; --border-input:#454F59;
+  --warn:#F5CD47; --warn-bg:#332E1B; --success:#7EE2B8; --success-bg:#1C3329; --danger-fg:#FD9891; --danger-bg:#42221F;
+  --queued-bg:#2C333A; --queued-fg:#9FADBC;
+  --btn-primary-bg:#0C66E4; --btn-primary-fg:#FFFFFF; --btn-secondary-bg:#1D2125; --btn-secondary-fg:#9FADBC;
+  --elev-raised:none; --elev-overlay:none; /* dark mode has no shadows */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF; --accent:#579DFF; --focus-ring:0 0 0 2px #579DFF;
+    --bg:#22272B; --surface:#161A1D; --surface-raised:#22272B; --surface-nav:#1D2125; --surface-sunken:#161A1D; --surface-hover:#2C333A; --surface-input:#22272B;
+    --text:#B6C2CF; --text-bold:#DEE4EA; --text-subtle:#9FADBC; --text-muted:#8C9BAB;
+    --border:#38414A; --border-input:#454F59;
+    --warn:#F5CD47; --warn-bg:#332E1B; --success:#7EE2B8; --success-bg:#1C3329; --danger-fg:#FD9891; --danger-bg:#42221F;
+    --queued-bg:#2C333A; --queued-fg:#9FADBC;
+    --btn-primary-bg:#0C66E4; --btn-primary-fg:#FFFFFF; --btn-secondary-bg:#1D2125; --btn-secondary-fg:#9FADBC;
+    --elev-raised:none; --elev-overlay:none;
+  }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--surface); color:var(--text); font:14px/1.45 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif; }
+code, .mono { font-family:"Fira Code",ui-monospace,Consolas,monospace; font-size:12px; }
+button, select, input { font:inherit; color:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:none; box-shadow:var(--focus-ring); }
+
+.topbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--surface-nav); border-bottom:1px solid var(--border); }
+.topbar h1 { margin:0; font-size:16px; color:var(--text-bold); }
+.topbar p { margin:2px 0 0; font-size:12px; color:var(--text-muted); }
+.seg { display:inline-flex; border:1px solid var(--border); border-radius:3px; overflow:hidden; }
+.seg button { border:0; background:var(--surface-raised); padding:4px 10px; font-size:12px; color:var(--text-subtle); }
+.seg button[aria-pressed="true"] { background:var(--brand-subtle); color:var(--brand-text); font-weight:600; }
+
+.layout { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:16px; padding:16px; max-width:1400px; margin:0 auto; }
+@media (max-width: 960px) { .layout { grid-template-columns:minmax(0,1fr); } }
+
+/* ---- Simulated Requests page ---- */
+.app { background:var(--bg); border:1px solid var(--border); border-radius:3px; box-shadow:var(--elev-raised); min-width:0; }
+.app-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:16px; border-bottom:1px solid var(--border); }
+.app-head h2 { margin:0; font-size:20px; color:var(--text-bold); }
+.app-head p { margin:2px 0 0; color:var(--text-muted); font-size:12px; }
+.btn { border:1px solid transparent; border-radius:3px; padding:6px 12px; font-size:13px; }
+.btn-primary { background:var(--btn-primary-bg); color:var(--btn-primary-fg); }
+.btn-secondary { background:var(--btn-secondary-bg); color:var(--btn-secondary-fg); border-color:var(--border); }
+.btn[disabled] { opacity:.45; cursor:not-allowed; }
+
+.queue-head { display:flex; justify-content:space-between; align-items:center; padding:10px 16px 6px; }
+.queue-head .lbl { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--text-muted); }
+.counts { display:flex; gap:10px; font-size:12px; color:var(--text-muted); }
+.counts b { font-weight:650; color:var(--text-bold); }
+.counts .need b { color:var(--warn); }
+.counts .bump { animation:bump .9s ease-out; }
+@keyframes bump { 0% { background:var(--brand-subtle); } 100% { background:transparent; } }
+
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:0 16px 10px; border-bottom:1px solid var(--border); }
+.toolbar select, .toolbar input { background:var(--surface-input); border:1px solid var(--border-input); border-radius:3px; padding:4px 8px; font-size:13px; }
+.toolbar input { flex:1 1 160px; min-width:0; }
+.chip { border:1px solid var(--border); background:var(--btn-secondary-bg); color:var(--btn-secondary-fg); border-radius:3px; padding:4px 10px; font-size:13px; }
+.updated { font-size:11px; color:var(--text-muted); margin-left:auto; }
+
+.listwrap { position:relative; }
+.list { height:380px; overflow-y:auto; }
+.row { display:flex; gap:12px; justify-content:space-between; align-items:center; padding:9px 16px; border-bottom:1px solid var(--border); background:var(--bg); }
+.row:hover { background:var(--surface-hover); }
+.row .t { font-weight:600; color:var(--text-bold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.row .m { font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.row .m .k { color:var(--brand-text); font-family:"Fira Code",ui-monospace,Consolas,monospace; }
+.row .main { min-width:0; }
+.row .nd { font-size:13px; color:var(--text-subtle); white-space:nowrap; }
+.row.anchor { box-shadow:inset 3px 0 0 var(--warn); }
+.row.anchor .m::before { content:"Reading ▸ "; font-weight:600; color:var(--warn); }
+.row.fresh { animation:fresh 2.4s ease-out; }
+@keyframes fresh { 0%,40% { background:var(--brand-subtle); } 100% { background:var(--bg); } }
+.pill { display:inline-block; border-radius:3px; padding:0 6px; font-size:11px; font-weight:600; background:var(--queued-bg); color:var(--queued-fg); }
+
+/* The held-rows bar overlays the list. It is not in the flow, so it cannot push rows down. */
+.newbar { position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:2; display:none;
+  border:1px solid var(--brand); background:var(--brand-subtle); color:var(--brand-text); border-radius:3px;
+  padding:5px 14px; font-weight:600; font-size:13px; box-shadow:var(--elev-overlay); }
+.newbar.show { display:block; }
+
+/* ---- Test script panel ---- */
+.panel { background:var(--surface-raised); border:1px solid var(--border); border-radius:3px; box-shadow:var(--elev-raised); padding:16px; align-self:start; }
+.panel h3 { margin:0 0 4px; font-size:16px; color:var(--text-bold); }
+.panel .sub { margin:0 0 12px; font-size:12px; color:var(--text-muted); }
+.step { border-top:1px solid var(--border); padding:10px 0; }
+.step h4 { margin:0 0 6px; font-size:13px; color:var(--text-bold); }
+.step .who { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); margin-right:6px; }
+.step .actions { display:flex; flex-wrap:wrap; gap:6px; }
+.warnbox { background:var(--warn-bg); color:var(--text); border:1px solid var(--border); border-left:3px solid var(--warn); border-radius:3px; padding:8px 10px; font-size:12px; margin:8px 0 4px; }
+.checks { list-style:none; margin:6px 0 0; padding:0; font-size:12.5px; }
+.checks li { display:flex; gap:8px; padding:3px 0; color:var(--text-subtle); }
+.checks li .s { flex:0 0 18px; text-align:center; font-weight:700; }
+.checks li.pass .s { color:var(--success); }
+.checks li.fail .s { color:var(--danger-fg); }
+.checks li.wait .s { color:var(--text-muted); }
+.log { margin-top:10px; background:var(--surface-sunken); border:1px solid var(--border); border-radius:3px; padding:8px; height:120px; overflow:auto; font-family:"Fira Code",ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--text-subtle); }
+.foot { font-size:11px; color:var(--text-muted); margin-top:10px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>QG-152 — held rows, as QA should see it</h1>
+    <p>Demo for the test plan in QG-152 comment 21236 · mock data · Harness shipped tokens</p>
+  </div>
+  <div class="seg" role="group" aria-label="Appearance">
+    <button data-theme-set="light">Day</button><button data-theme-set="dark">Night</button><button data-theme-set="system">System</button>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- Simulated /requests -->
+  <section class="app" aria-label="Simulated Requests page">
+    <div class="app-head">
+      <div><h2>Requests</h2><p>Test request queue — select a row to inspect activity and open case review.</p></div>
+      <button class="btn btn-primary" tabindex="-1" aria-disabled="true">+ New request</button>
+    </div>
+    <div class="queue-head">
+      <span class="lbl">Queue</span>
+      <div class="counts" id="counts" aria-live="polite"></div>
+    </div>
+    <div class="toolbar">
+      <button class="chip" tabindex="-1" id="needsChip">Needs me · 10</button>
+      <select id="author" aria-label="Author filter">
+        <option value="mine">My requests</option>
+        <option value="all">All requests</option>
+      </select>
+      <select aria-label="Outcome filter" tabindex="-1"><option>All outcomes</option></select>
+      <input type="search" placeholder="Search request text or REQ ID…" aria-label="Search" tabindex="-1">
+      <span class="updated" id="updated">Updated just now</span>
+    </div>
+    <div class="listwrap">
+      <button class="newbar" id="newbar" data-testid="requests-new-bar"></button>
+      <div class="list" id="list" role="listbox" aria-label="Requests list"></div>
+    </div>
+  </section>
+
+  <!-- Test script -->
+  <aside class="panel" aria-label="Test script">
+    <h3>Test script — two people, one request</h3>
+    <p class="sub">Covers QG-152 <em>New rows are held, not inserted</em> and <em>Releasing the held rows</em>, plus the control case <em>Counts follow the Author filter</em>.</p>
+
+    <div class="step">
+      <h4><span class="who">BA</span>1 · Set the Author filter</h4>
+      <div class="warnbox"><b>Precondition the posted plan missed.</b> QA's request is QA's, not yours. Under <b>My requests</b> it must <b>not</b> appear: that is the <em>Counts follow the Author filter</em> scenario. Set <b>All requests</b> to see the bar.</div>
+      <div class="actions">
+        <button class="btn btn-secondary" data-author="all">Set All requests</button>
+        <button class="btn btn-secondary" data-author="mine">Set My requests (control)</button>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4><span class="who">BA</span>2 · Scroll halfway, and note the row you are reading</h4>
+      <div class="actions"><button class="btn btn-secondary" id="scrollHalf">Scroll halfway</button></div>
+    </div>
+
+    <div class="step">
+      <h4><span class="who">QA</span>3 · Submit one request from another session</h4>
+      <div class="actions">
+        <button class="btn btn-primary" id="qaSubmit">QA submits a request</button>
+        <button class="btn btn-secondary" id="qaSubmit3">QA submits 3</button>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4><span class="who">BA</span>4 · Check, then click the bar</h4>
+      <ul class="checks" id="checks"></ul>
+    </div>
+
+    <div class="step">
+      <div class="actions"><button class="btn btn-secondary" id="reset">Reset demo</button></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <p class="foot">QA records: the REQ key submitted, the time, and a screenshot before and after the click. In the real test, ask QA to submit a short single-case prompt. It is queued first, so <b>queued</b> goes up by one.</p>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  // ---------- theme ----------
+  const root = document.documentElement;
+  const applyTheme = mode => {
+    root.dataset.appearance = mode;
+    if (mode === 'system') root.removeAttribute('data-theme'); else root.dataset.theme = mode;
+    document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === mode)));
+    try { localStorage.setItem('qg152-mock-theme', mode); } catch (e) {}
+  };
+  let saved = 'system'; try { saved = localStorage.getItem('qg152-mock-theme') || 'system'; } catch (e) {}
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeSet)));
+  applyTheme(saved);
+
+  // ---------- mock data (shapes copied from lab, 27 Oct) ----------
+  const prompts = [
+    'Project: aloha Go to workbench-app.lab.gend.vn Click on Risk tab Click on Output subtab Validate that after reload, Total…',
+    'go to url: https://workbench-app.lab.gend.vn/#/endowment Click to the tab Risk, then click subtab Parameters inside it…',
+    'Project: aloha Go to workbench-app.lab.gend.vn Click on Liquidity tab Validate that the Liquidity page loads without an…',
+    'Project: aloha Go to workbench-app.lab.gend.vn Click on Public Fund tab Click on Risk tab Copy or note the current brow…',
+    'Project: aloha Go to workbench-app.lab.gend.vn Click on Total Endowment tab Click on Risk tab Wait for the Risk Model D…',
+    'Project: aloha Assume the menu \'Public Fund\' is displayed. Click on the \'Scenario Test\'…'
+  ];
+  // 10 of 19 need me, as on lab 27 Oct
+  const needs = ['1 to review','1 to review','1 to review','—','—','1 to review','1 to review','—','1 failing','1 failing','1 failing','—','1 failing','—','1 failing','—','—','—','—'];
+  const mine = [], others = [];
+  const myKeys = [707,114,112,106,105,104,103,101,100,99,98,97,96,95,94,88,86,84,82];
+  myKeys.forEach((k, i) => mine.push({ key:'REQ-' + k, prompt: prompts[i % prompts.length], outcome:'1 case created', cases:'1 case', author:'hakhoabinh', age: i === 0 ? '14 minutes ago' : '2 months ago', need: needs[i], mineFlag:true }));
+  [93,92,91,90,89,87,85,83].forEach((k, i) => others.push({ key:'REQ-' + k, prompt: prompts[(i + 2) % prompts.length], outcome: k === 93 ? '13 cases created' : (k === 92 ? '10 cases created' : '1 case created'), cases: k === 93 ? '13 cases' : (k === 92 ? '10 cases' : '1 case'), author:'nguyenhoangly103', age:'3 months ago', need:'—', mineFlag:false }));
+
+  const S = {};
+  const reset = () => {
+    S.author = 'mine';
+    S.mineRows = mine.map(r => ({ ...r }));
+    S.otherRows = others.map(r => ({ ...r }));
+    S.held = [];                // QA rows waiting behind the bar
+    S.queued = 0;
+    S.nextKey = 708;
+    S.anchorKey = null; S.anchorTop = null;
+    S.flags = { barShown:null, rowsStill:null, countsLive:null, inserted:null, barHidden:null, controlOk:null };
+    document.getElementById('author').value = 'mine';
+    document.getElementById('log').textContent = '';
+    renderAll(); log('Demo reset. Author filter = My requests.');
+  };
+
+  // ---------- rendering ----------
+  const $list = document.getElementById('list');
+  const $bar = document.getElementById('newbar');
+  const visibleRows = () => S.author === 'mine' ? S.mineRows : interleave(S.mineRows, S.otherRows);
+  const interleave = (a, b) => { const out = []; const n = Math.max(a.length, b.length); for (let i = 0; i < n; i++) { if (a[i]) out.push(a[i]); if (i % 2 && b[(i - 1) / 2]) out.push(b[(i - 1) / 2]); } b.slice(Math.ceil(n / 2)).forEach(r => out.push(r)); return out; };
+  const total = () => visibleRows().length + (S.author === 'all' ? S.held.length : 0);
+
+  function renderCounts(bump) {
+    const needCount = S.mineRows.filter(r => r.need !== '—').length;
+    const c = document.getElementById('counts');
+    c.innerHTML = `<span><b>${total()}</b></span><span class="need"><b>${needCount}</b> need you</span><span><b>0</b> running</span><span class="q"><b>${S.author === 'all' ? S.queued : 0}</b> queued</span>`;
+    if (bump) c.querySelectorAll('span:first-child, span.q').forEach(s => { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); });
+    document.getElementById('needsChip').textContent = 'Needs me · ' + needCount;
+  }
+  function rowHTML(r) {
+    const out = r.queued ? '<span class="pill">Queued</span>' : r.outcome;
+    return `<div class="row${r.key === S.anchorKey ? ' anchor' : ''}${r.fresh ? ' fresh' : ''}" role="option" data-key="${r.key}">
+      <div class="main"><div class="t">${r.prompt}</div>
+      <div class="m"><span class="k">${r.key}</span> · ${out} · ${r.cases} · ${r.author} · ${r.age}</div></div>
+      <div class="nd">${r.need}</div></div>`;
+  }
+  function renderList() {
+    $list.innerHTML = visibleRows().map(rowHTML).join('');
+    visibleRows().forEach(r => { r.fresh = false; });
+  }
+  function renderBar() {
+    const n = S.author === 'all' ? S.held.length : 0;
+    $bar.textContent = `${n} new request${n === 1 ? '' : 's'} — show`;
+    $bar.classList.toggle('show', n > 0);
+  }
+  function renderChecks() {
+    const f = S.flags, st = v => v === true ? 'pass' : v === false ? 'fail' : 'wait';
+    const sym = v => v === true ? '✓' : v === false ? '✗' : '·';
+    const items = [
+      [f.countsLive, 'Header counts update live: total +1, queued +1, no reload'],
+      [f.barShown, 'A “1 new request — show” bar appears at the top of the list'],
+      [f.rowsStill, f.rowsStill === null ? 'The row I was reading has not moved (Δ 0 px)' : `The row I was reading has not moved (Δ ${S.lastDelta} px)`],
+      [f.inserted, 'Clicking the bar shows the new request at the top of the list'],
+      [f.barHidden, 'The bar is no longer visible'],
+      [f.controlOk, 'Control: under My requests, QA\'s request changes nothing']
+    ];
+    document.getElementById('checks').innerHTML = items.map(([v, t]) => `<li class="${st(v)}"><span class="s">${sym(v)}</span><span>${t}</span></li>`).join('');
+  }
+  function renderAll(bump) { renderCounts(bump); renderList(); renderBar(); renderChecks(); }
+  const log = m => { const el = document.getElementById('log'); const t = new Date().toLocaleTimeString(); el.textContent += `[${t}] ${m}\n`; el.scrollTop = el.scrollHeight; };
+
+  const rowTop = key => { const el = $list.querySelector(`[data-key="${key}"]`); return el ? el.getBoundingClientRect().top - $list.getBoundingClientRect().top : null; };
+
+  // ---------- actions ----------
+  function setAuthor(v) {
+    S.author = v; document.getElementById('author').value = v;
+    // Changing the filter is a fresh load: anything waiting is simply part of the new list.
+    if (S.held.length) { S.otherRows = [...S.held, ...S.otherRows]; S.held = []; }
+    S.anchorKey = null; renderAll(); $list.scrollTop = 0;
+    log(`Author filter = ${v === 'all' ? 'All requests' : 'My requests'}. Total ${total()}.`);
+  }
+  document.getElementById('author').addEventListener('change', e => setAuthor(e.target.value));
+  document.querySelectorAll('[data-author]').forEach(b => b.addEventListener('click', () => setAuthor(b.dataset.author)));
+
+  document.getElementById('scrollHalf').addEventListener('click', () => {
+    $list.scrollTop = ($list.scrollHeight - $list.clientHeight) / 2;
+    const rows = [...$list.querySelectorAll('.row')];
+    const mid = rows.find(r => r.getBoundingClientRect().top - $list.getBoundingClientRect().top > $list.clientHeight * 0.4) || rows[0];
+    S.anchorKey = mid.dataset.key; renderList(); $list.scrollTop = ($list.scrollHeight - $list.clientHeight) / 2;
+    S.anchorTop = rowTop(S.anchorKey);
+    log(`Scrolled halfway. Reading ${S.anchorKey} at ${Math.round(S.anchorTop)} px from the list top.`);
+  });
+
+  function qaSubmit(n) {
+    const before = S.anchorKey ? rowTop(S.anchorKey) : null;
+    for (let i = 0; i < n; i++) {
+      S.held.unshift({ key:'REQ-' + (S.nextKey++), prompt:'Project: aloha Go to workbench-app.lab.gend.vn Click on Liquidity tab Validate the Liquidity summary loads…', outcome:'', cases:'0 cases', author:'qa.tester', age:'just now', need:'—', queued:true, mineFlag:false });
+      S.queued++;
+    }
+    const keys = S.held.slice(0, n).map(r => r.key).join(', ');
+    if (S.author === 'mine') {
+      // Correct behaviour: another user's request is outside My requests, so nothing changes.
+      renderCounts(false); renderBar();
+      S.flags.controlOk = !$bar.classList.contains('show');
+      log(`QA submitted ${keys}. Under My requests: no bar, counts unchanged (correct).`);
+      renderChecks(); return;
+    }
+    renderCounts(true); renderBar();       // counts live, rows NOT re-rendered
+    const after = S.anchorKey ? rowTop(S.anchorKey) : null;
+    S.lastDelta = before === null ? 0 : Math.round(after - before);
+    S.flags.countsLive = true; S.flags.barShown = true; S.flags.rowsStill = S.anchorKey ? S.lastDelta === 0 : null;
+    document.getElementById('updated').textContent = 'Updated just now';
+    log(`QA submitted ${keys}. Bar shown, ${S.held.length} held. Anchor moved ${S.lastDelta} px.`);
+    renderChecks();
+  }
+  document.getElementById('qaSubmit').addEventListener('click', () => qaSubmit(1));
+  document.getElementById('qaSubmit3').addEventListener('click', () => qaSubmit(3));
+
+  $bar.addEventListener('click', () => {
+    const n = S.held.length;
+    S.held.forEach(r => { r.fresh = true; });
+    S.otherRows = [...S.held, ...S.otherRows];
+    // Held rows are the newest, so they go to the top of the list.
+    const merged = [...S.held];
+    S.held = [];
+    const base = interleave(S.mineRows, S.otherRows.slice(merged.length));
+    S.renderOverride = [...merged, ...base];
+    $list.innerHTML = S.renderOverride.map(rowHTML).join('');
+    merged.forEach(r => { r.fresh = false; });
+    renderBar(); $list.scrollTop = 0;
+    S.flags.inserted = true; S.flags.barHidden = !$bar.classList.contains('show');
+    log(`BA clicked the bar. ${n} row${n === 1 ? '' : 's'} shown at the top, bar hidden.`);
+    renderChecks();
+  });
+
+  document.getElementById('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -103,7 +103,7 @@ This is a complete and sufficient explanation for D2's signature: the server fin
 
 ## D3 — Tool catalog too large ❌ STILL OPEN, WORSE
 
-Full detail in [`baseline/aloha-tool-inventory-2026-08-05.md`](../baseline/aloha-tool-inventory-2026-08-05.md).
+Full detail in [`Test Guide/02_Aloha_MCP_Tool_Reference.md (§2)`](../Test Guide/02_Aloha_MCP_Tool_Reference.md (§2)).
 
 **34 tools** against quan's June baseline of ~28 — the catalog **grew by six**.
 

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1273 PL-2 Export Excel File</title>
+<link rel="stylesheet" href="mockup.css"></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1273 · PL-2 — Pipeline, Overview list: no Export Excel File · BA, 2026-11-30</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Pipeline → Overview · panel header</h1>
+  <div class="sub">Top: v2 today. Bottom: expected, with v1's Export Excel File control and its two options.</div>
+
+  <div class="ba" style="grid-template-columns:1fr">
+    <div class="now"><div class="lbl">V2 TODAY: NO EXPORT</div><div class="box">
+      <div class="phead" style="border-radius:0"><span class="t">Pipeline</span><span class="psearch">Search…</span></div>
+      <table><thead><tr><th>FUND NAME</th><th>MANAGER NAME</th><th>ASSET CLASS</th><th>SUB ASSETCLASS 1</th><th>GEOGRAPHY</th><th>RESPONSIBLE</th></tr></thead>
+      <tbody><tr><td class="g" colspan="6">RFA (5)</td></tr>
+      <tr><td>Carronade Capital Offshore, LP</td><td>Carronade Capital Management LP</td><td>Absolute Return</td><td>Event Driven</td><td>—</td><td class="bad">[object Object]</td></tr></tbody></table>
+    </div></div>
+
+    <div class="fix" style="position:relative"><div class="lbl">EXPECTED (AS V1)</div><div class="box" style="position:relative; padding-bottom:70px">
+      <div class="phead" style="border-radius:0"><span class="t">Pipeline</span>
+        <span class="pin">1</span>
+        <span class="split hl" style="border-radius:8px"><span class="btn primary">⬇ Export Excel File</span><span class="btn primary caret">▾</span></span>
+        <span class="pin">2</span>
+        <span class="psearch">Search…</span></div>
+      <div class="menu" style="right:226px; top:50px"><div>⛛ Current Data</div><div>☰ All Data On Table</div></div>
+      <table><thead><tr><th>FUND NAME</th><th>MANAGER NAME</th><th>ASSET CLASS</th><th>SUB ASSETCLASS 1</th><th>GEOGRAPHY</th><th>RESPONSIBLE</th></tr></thead>
+      <tbody><tr><td class="g" colspan="6">RFA (5)</td></tr>
+      <tr><td>Carronade Capital Offshore, LP</td><td>Carronade Capital Management LP</td><td>Absolute Return</td><td>Event Driven</td><td>—</td><td>Jeff Heidsieck</td></tr></tbody></table>
+    </div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected</h3>
+    <ol>
+      <li><span class="pin">1</span> <b>Export Excel File</b> (main button) downloads the list as <code>.xlsx</code>, as in v1.</li>
+      <li><span class="pin">2</span> The <b>▾</b> menu offers v1's two options, with v1's labels: <b>Current Data</b> and <b>All Data On Table</b>.</li>
+      <li>The file keeps the stage groups (RFA, Memo, One Pager, Pre-One Pager) and the six columns: Fund Name, Manager Name, Asset Class, Sub Assetclass 1, Geography, Responsible (names, not objects; see PL-1).</li>
+    </ol>
+    <p style="margin-top:6px">⚠️ Not observed: the exact file v1 produces for each option. Download one of each from v1 (workbench-app → Pipeline → Overview) and compare before closing this bug. Button placement is a suggestion.</p>
+  </div>
+</div>
+</body></html>

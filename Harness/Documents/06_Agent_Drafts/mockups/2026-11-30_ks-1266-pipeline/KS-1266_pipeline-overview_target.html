@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1266 Pipeline Overview, target</title>
+<link rel="stylesheet" href="mockup.css"></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1266 · PL — Pipeline parity, v2 vs v1 · target state of the Overview tab after PL-1 and PL-2 · BA, 2026-11-30</span></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="logo">α</span><div><b>KSBE IMG</b><small>Investment Management Group</small></div></div>
+    <div class="grp">OVERVIEW</div><div class="item">At a Glance</div><div class="item">Risk</div><div class="item">Allocation</div><div class="item">Cash Forecast</div>
+    <div class="grp">PERFORMANCE</div><div class="item">Summary</div><div class="item">Top Funds</div><div class="item">Bottom Funds</div>
+    <div class="grp">MODELS</div><div class="item">Risk Model</div><div class="item">Cash Forecast Model</div><div class="item">Equity Beta Model</div><div class="item">Scenarios</div>
+    <div class="grp">PORTFOLIO</div><div class="item">Public Funds</div><div class="item">Private Funds</div>
+    <div class="grp">PIPELINE</div><div class="item on">Pipeline</div>
+  </aside>
+  <div>
+    <div class="top"><div class="search">Search</div><span class="user">Binh Ha</span><span class="btn primary">⬆ Upload</span><span class="btn primary">+ Fund Setup</span></div>
+    <div class="main">
+      <h1>Pipeline</h1><div class="sub">Deal Flow · Nov 30, 2026</div>
+      <div class="cards">
+        <div class="card" style="border-top-color:#0f172a"><small>4 · RFA</small><div>5</div></div>
+        <div class="card" style="border-top-color:var(--blue)"><small>3 · MEMO</small><div style="color:var(--blue)">2</div></div>
+        <div class="card" style="border-top-color:var(--orange)"><small>2 · ONE PAGER</small><div style="color:var(--orange)">8</div></div>
+        <div class="card" style="border-top-color:var(--purple)"><small>1 · PRE-ONE PAGER</small><div style="color:var(--purple)">87</div></div>
+      </div>
+      <div class="tabs"><span class="on">Overview</span><span>Dashboard</span></div>
+
+      <div class="panel">
+        <div class="phead">
+          <span class="t">Pipeline</span>
+          <span class="pin">2</span>
+          <span class="split hl" style="border-radius:8px"><span class="btn primary">⬇ Export Excel File</span><span class="btn primary caret">▾</span></span>
+          <span class="psearch">Search…</span>
+        </div>
+        <div class="menu" style="right:200px; top:52px"><div>⛛ Current Data</div><div>☰ All Data On Table</div></div>
+        <table>
+          <thead><tr><th>FUND NAME</th><th>MANAGER NAME</th><th>ASSET CLASS</th><th>SUB ASSETCLASS 1</th><th>GEOGRAPHY</th><th class="hl">RESPONSIBLE <span class="pin">1</span></th></tr></thead>
+          <tbody>
+            <tr><td class="g" colspan="6">RFA (5)</td></tr>
+            <tr><td>Carronade Capital Offshore, LP</td><td>Carronade Capital Management LP</td><td>Absolute Return</td><td>Event Driven</td><td>—</td><td class="hl">Jeff Heidsieck</td></tr>
+            <tr><td>EnCap Energy Capital Fund XIII-B, L.P.</td><td>EnCap Investments LP</td><td>Real Assets</td><td>Natural Resources</td><td>United States</td><td class="hl">Daniel Jenkins</td></tr>
+            <tr><td>EnCap Energy Capital Minerals Fund X, L.P.</td><td>EnCap Investments LP</td><td>Real Assets</td><td>Natural Resources</td><td>United States</td><td class="hl">Daniel Jenkins</td></tr>
+            <tr><td>HKB1</td><td>1315 Capital</td><td>Public Equities</td><td>Domestic Equity</td><td>Developed Markets</td><td class="hl">Jeff Heidsieck</td></tr>
+            <tr><td>Spectrum Equity XI-A, L.P.</td><td>Spectrum Equity</td><td>Private Equity</td><td>Buyout and Growth Equity</td><td>Developed Markets</td><td class="hl">David Ames</td></tr>
+            <tr><td class="g" colspan="6">Memo (2)</td></tr>
+            <tr><td>KAB Equity Fund</td><td>Aloha Manager</td><td>Public Equities</td><td>Domestic Equity</td><td>Emerging Markets</td><td class="hl">Keeston Sutherland</td></tr>
+            <tr><td>Primus Capital Fund X, LP</td><td>Primus Capital</td><td>Private Equity</td><td>Buyout and Growth Equity</td><td>United States</td><td class="hl">Keeston Sutherland</td></tr>
+            <tr><td class="g" colspan="6">One Pager (8)</td></tr>
+          </tbody>
+        </table>
+        <div class="more">Show More Funds (77 more)</div>
+      </div>
+
+      <div class="notes">
+        <h3>What changes (everything else on this screen stays as built)</h3>
+        <ol>
+          <li><span class="pin">1</span> <b>PL-1 · KS-1272</b>: Responsible shows the person's name, as in v1. Today every cell reads <code>[object Object]</code>. Sort and search use the name.</li>
+          <li><span class="pin">2</span> <b>PL-2 · KS-1273</b>: <b>Export Excel File</b> in the panel header, with v1's two options: <b>Current Data</b> and <b>All Data On Table</b>. The file keeps the stage groups and these six columns.</li>
+        </ol>
+        <p style="margin-top:6px">Already at parity, no change: stage cards, Dashboard tab, stage groups, row click opens the fund page. <code>Show More Funds</code> stays (asked for in KS-1171). Placement of the button is a suggestion; dev may follow the design system.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

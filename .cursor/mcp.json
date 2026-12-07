@@ -12,8 +12,12 @@
         "--browser=chrome",
         "--caps=vision",
         "--output-dir",
-        "D:\\source\\GenD\\Harness\\Screenshots"
+        "D:\\Data E\\source\\GenD\\Harness\\Screenshots"
       ]
+    },
+    "conceptia-dynamo": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.conceptia.com/dynamo/sse", "--transport", "sse-only"]
     }
   }
 }

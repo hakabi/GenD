@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite. Light theme measured on aloha-v2, same sheet as the KS-1241 series. -->
+<html lang="en"><head><meta charset="utf-8"><title>KS-1286 SH-1 Overview asset table</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css">
+<style>
+  body { width: 1460px; }
+  .toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+  .toolbar .btn.primary { color: #111; }
+  .toolbar .sp { flex: 1; }
+  table { font-variant-numeric: tabular-nums; }
+  th.n, td.n { text-align: right; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; }
+  th { white-space: nowrap; }
+  td.asset { font-weight: 600; }
+  tr.total td { background: rgba(29,78,216,.04); }
+  tr.policy td { color: var(--t3); background: rgba(0,0,0,.03); }
+  tr.policy td.asset { font-weight: 500; }
+  .foot { padding: 8px 12px 12px; font-size: 12px; font-style: italic; color: var(--t3); }
+  .src { margin-top: 8px; font-size: 12px; color: #6b5420; }
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1286 · SH-1 — Total Endowment: Overview asset table missing · BA, 2026-12-02</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Total Endowment → Overview</h1>
+  <div class="sub">Top: v2 today. Below: the asset table v1 shows under the charts. Figures are the datalake Overview matrix, NAV as of 2026-12-01, pulled 2026-12-02 02:05. Display follows the production screen: beta 2 d.p., NAV in whole dollars, % of FAD and returns 1 d.p., negatives in parentheses.</div>
+
+  <div class="ba" style="grid-template-columns:1fr">
+    <div class="now"><div class="lbl">V2 TODAY · /dashboard — NO ASSET TABLE</div><div class="box">
+      <div class="pb" style="padding:10px 12px;font-size:13px">Panels on the page: Risk Overview, Top Performing Funds (Demo only), Bottom Performing Funds (Demo only). None has these columns.</div>
+    </div></div>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <div class="toolbar">
+      <span class="pin">1</span><span class="btn primary hl">▾ Add Filter</span>
+      <span class="sp"></span>
+      <span class="pin">2</span><span class="split hl" style="border-radius:8px"><span class="btn ghost">⬇ Export Excel File</span><span class="btn ghost caret">▾</span></span>
+    </div>
+    <table>
+      <thead><tr>
+        <th>Asset <span class="pin">3</span></th><th>Benchmark</th>
+        <th class="n">Beta</th><th class="n">Est Daily NAV</th><th class="n">% of FAD</th>
+        <th class="n">MTD</th><th class="n">QTD</th><th class="n">FYTD</th>
+        <th class="n">3 Years</th><th class="n">5 Years</th><th class="n">10 Years</th>
+      </tr></thead>
+      <tbody>
+        <tr class="total"><td class="asset">Financial Assets</td><td>Total FAD Policy Index</td><td class="n">0.74</td><td class="n">14,061,627,075</td><td class="n">100.0%</td><td class="n">0.0%</td><td class="n">(1.2%)</td><td class="n">(1.9%)</td><td class="n">14.4%</td><td class="n">7.7%</td><td class="n">10.1%</td></tr>
+        <tr><td class="asset">Private Equity</td><td>Private Equity Index</td><td class="n">1.18</td><td class="n">4,579,043,735</td><td class="n">32.6%</td><td class="n">0.0%</td><td class="n">(0.4%)</td><td class="n">(0.7%)</td><td class="n">22.3%</td><td class="n">8.7%</td><td class="n">19.7%</td></tr>
+        <tr><td class="asset">Public Equities</td><td>Public Equity Index</td><td class="n">0.86</td><td class="n">3,923,178,789</td><td class="n">27.9%</td><td class="n">0.0%</td><td class="n">(3.8%)</td><td class="n">(5.8%)</td><td class="n">14.3%</td><td class="n">8.8%</td><td class="n">11.1%</td></tr>
+        <tr><td class="asset">Absolute Return</td><td>HFRI Fund of Funds Composite Index</td><td class="n">0.31</td><td class="n">3,839,158,556</td><td class="n">27.3%</td><td class="n">0.0%</td><td class="n">(0.7%)</td><td class="n">(1.7%)</td><td class="n">11.0%</td><td class="n">7.4%</td><td class="n">6.0%</td></tr>
+        <tr><td class="asset">Fixed Income</td><td>Barclays U.S. Treasury USD</td><td class="n">(0.07)</td><td class="n">761,347,424</td><td class="n">5.4%</td><td class="n">0.0%</td><td class="n">2.1%</td><td class="n">(1.0%)</td><td class="n">2.0%</td><td class="n">1.0%</td><td class="n">1.7%</td></tr>
+        <tr><td class="asset">Real Assets</td><td>Real Assets Index</td><td class="n">0.92</td><td class="n">598,937,625</td><td class="n">4.3%</td><td class="n">0.0%</td><td class="n">(0.1%)</td><td class="n">6.7%</td><td class="n">7.5%</td><td class="n">8.9%</td><td class="n">5.7%</td></tr>
+        <tr><td class="asset">Total Cash</td><td>FTSE 3 Month US T-Bill Index</td><td class="n">0.00</td><td class="n">359,960,946</td><td class="n">2.6%</td><td class="n">0.0%</td><td class="n">0.2%</td><td class="n">0.8%</td><td class="n">3.0%</td><td class="n">2.4%</td><td class="n">1.5%</td></tr>
+        <tr class="policy"><td class="asset">Total FAD Policy Index <span class="pin">4</span></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">0.0%</td><td class="n">(1.8%)</td><td class="n">(2.1%)</td><td class="n">10.8%</td><td class="n">5.3%</td><td class="n">9.1%</td></tr>
+        <tr class="policy"><td class="asset">70% MSCI ACWI IMI, 30% Barclays Global Agg</td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">0.0%</td><td class="n">(2.9%)</td><td class="n">(2.9%)</td><td class="n">11.1%</td><td class="n">5.7%</td><td class="n">8.3%</td></tr>
+        <tr class="policy"><td class="asset">CPI-U + 5%</td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">0.0%</td><td class="n">0.6%</td><td class="n">2.7%</td><td class="n">7.9%</td><td class="n">8.7%</td><td class="n">8.3%</td></tr>
+      </tbody>
+    </table>
+    <div class="foot"><span class="pin">5</span> *Total Policy Benchmark is reported on a lag for PE and RA components.</div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected (as v1)</h3>
+    <ol>
+      <li><span class="pin">1</span> <b>Add Filter</b> sits above the table, as on v1. The filter panel itself was not opened.</li>
+      <li><span class="pin">2</span> <b>Export Excel File</b> sits at the right, with a ▾. The menu inside it was not opened, so its options are not specified here.</li>
+      <li><span class="pin">3</span> One row per asset class, with v1's columns. Est Daily NAV is the full dollar amount, not a rounded $B figure. Beta, % of FAD and the return columns use the production display above.</li>
+      <li><span class="pin">4</span> Three policy rows under the asset classes. They carry returns only: no beta, no NAV, no % of FAD.</li>
+      <li><span class="pin">5</span> The lag footnote stays under the table.</li>
+    </ol>
+    <p class="src">Asset-class rows expand on the production Overview to sub-classes and funds. This drawing is the collapsed view recorded on 2026-11-30. The 1-decimal % of FAD column sums to 100.1; Financial Assets stays 100.0%. Private Equity beta displays as 1.18 (source 1.176). That is this table's figure, not the Scenario Test figure 1.227, which is still an open question on KS-1292. Which dev ticket owns this table is still open on KS-1286.</p>
+  </div>
+</div>
+</body></html>

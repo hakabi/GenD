@@ -142,7 +142,6 @@ Key positions established, so they are not re-derived:
 | Key | Type | Summary | Mockup |
 |-----|------|---------|--------|
 | **QG-139** | Story | Harness UX Feedback (prompt search, tagging, assignee filter, refresh rate, log export, output tracking, case→request mapping, stopping condition, duplicate validation, Runs-row nav, line-level errors) | — |
-| **QG-141** | Story | Requests — filtering, identification & search | `Harness_Requests_Mockup.html` |
 | **QG-142** | Bug | AI steps = 0 on every run *(AI steps now visible in Execution — re-verify or rescope)* | — |
 | **QG-143** | Bug | All-cases detail panel duplicated/stacked on selection | — |
 | **QG-144** | Bug | Failure screenshot shows unrelated website | — |
@@ -152,10 +151,34 @@ Key positions established, so they are not re-derived:
 | **QG-149** | Story | Requests — cross-links to Cases, Runs & Knowledge | — |
 | **QG-150** | Story | Explain the waiting states + state-aware output empty-state | `Harness_WaitingStates_Mockup.html` |
 | **QG-151** | Story | Keep status consistent on Retry | `Harness_RetryStatus_Mockup.html` |
-| **QG-152** | Story | Queue & running notification area — *shipped, with the counter bug in §7* | `Harness_NotificationArea_Mockup.html` |
-| **QG-153** | — | Queue-limit select — *seen in release notes 4 Aug, not raised by us. First QG key the dev has cited in a deploy card* | — |
+| **QG-153** | — | Queue-limit select — *seen in release notes 4 Aug, not raised by us.* **Verified 23 Aug: not a child of QG-138.** | — |
 
 **Nothing from the classification workstream is filed yet** — every row in the plan's §6 has `—` in its Jira column.
+
+**⚠️ Index verified live 23 Aug 2026.** QG-145 and QG-153 are *not* children of QG-138, and QG-156 / QG-158 —
+cited by the superseded 21 Aug story plan — do not exist under this epic. Read a ticket's description before
+treating it as a duplicate: a summary-level guess on 23 Aug called five issues duplicates when only one was.
+
+### 8b. Epic QG-169 — Harness Request List as Built
+
+Created by the PO on 24 Aug for the Requests-list rebuild. **QG-141 and QG-152 moved here from QG-138**, and
+both were rewritten. Chain: [`plans/2026-08-23_harness-requests-list-build_plan.md`](./06_Agent_Drafts/plans/2026-08-23_harness-requests-list-build_plan.md)
+· [`tickets/…_tickets.md`](./06_Agent_Drafts/tickets/2026-08-23_harness-requests-list-build_tickets.md).
+
+| Key | ID | Summary | Mockup |
+|-----|----|---------|--------|
+| **QG-141** | `OUTCOME` | Derive what a request produced *(rewritten — was "filtering, identification & search")* | `QG-141_OUTCOME_mockup.html` |
+| **QG-164** | `SEARCH` | Date filter and body-text search *(lifted out of QG-141)* | `QG-164_SEARCH_mockup.html` |
+| **QG-165** | `DETAIL` | Request detail page at its own URL | `QG-165_DETAIL_mockup.html` |
+| **QG-166** | `SWAP` | Full-width list replaces the queue and preview pane | `QG-166_SWAP_mockup.html` |
+| **QG-167** | `KEYNAV` | Keyboard and browser navigation | `QG-167_KEYNAV_mockup.html` |
+| **QG-168** | `PURPOSE` | One-line purpose for every generated case | `QG-168_PURPOSE_mockup.html` |
+| **QG-152** | `COUNTS` | In-flight counts in the Requests list header *(rewritten — its old home, the queue header, is deleted by QG-166)* | `QG-152_COUNTS_mockup.html` |
+| — | `CASES` | Cases tab on the detail page — **deliberately not filed**, blocked on the layout choice and on QG-168 | — |
+
+Sequence: `OUTCOME → DETAIL → SWAP → KEYNAV`, with `PURPOSE` in parallel and `CASES` blocked off `DETAIL`.
+**Guard: do not start QG-166 until QA have used the QG-165 detail page for real work** — the day it ships, the
+preview pane is gone. Whole-page reference: [`03_Mockups/Harness_Request_List_As_Built.html`](./03_Mockups/Harness_Request_List_As_Built.html).
 
 ## 9. Automation running
 
@@ -181,7 +204,10 @@ Needs Chrome open, a live Teams session, and folder access approved. A disabled 
 - **`03_Mockups/`** *(dark theme, real tokens)*
   - `Harness_TestCaseFactory_Workflow_Mockup.html` — the classification workflow: 5 phases, gates, work-item index bar, real run as worked example, axis-fusion diagnosis, build order.
   - `Harness_Workflow_Overview_Mockup.html` — the same flow on one screen, for presenting.
-  - Per-ticket mockups: `Harness_Requests_Mockup.html` (QG-141) · `Harness_RequestMode_Mockup.html` (QG-146) · `Harness_ObjectModel_Mockup.html` (QG-147) · `Harness_WaitingStates_Mockup.html` (QG-150) · `Harness_RetryStatus_Mockup.html` (QG-151) · `Harness_NotificationArea_Mockup.html` (QG-152) · `Harness_Requests_Mockup_PillConcept.html` · `Harness — Requests redesign mockup.pdf`.
+  - Per-ticket mockups, QG-138: `Harness_RequestMode_Mockup.html` (QG-146) · `Harness_ObjectModel_Mockup.html` (QG-147) · `Harness_WaitingStates_Mockup.html` (QG-150) · `Harness_RetryStatus_Mockup.html` (QG-151).
+  - Per-issue mockups, **QG-169**: `QG-141_OUTCOME` · `QG-152_COUNTS` · `QG-164_SEARCH` · `QG-165_DETAIL` · `QG-166_SWAP` · `QG-167_KEYNAV` · `QG-168_PURPOSE` `_mockup.html`, plus `Harness_Request_List_As_Built.html` as the specification of record.
+  - `Harness_Request_CaseFirst_Three_Designs.html` — the three case-review layouts. **One must be chosen before the Cases tab can be ticketed.**
+  - **`_superseded/`** — ten earlier Requests-page designs, archived 26 Aug so QG-169 has one design and not eight. See its README.
 - **`04_QA_Reference/`** *(QA-owned)*
   - `QA_Test_Plan.md` · `Readme.txt` (Harness feature list, VN).
   - `test_case_inventory.md` — ⚠️ **superseded.** Last touched 2 Jul; 19 cases marked "Planned". The live catalog holds 287. Retire or reduce to a pointer, with the QA Lead.

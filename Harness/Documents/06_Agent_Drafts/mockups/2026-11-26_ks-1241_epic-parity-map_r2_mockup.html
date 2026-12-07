@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS-1241 mockup</title><script>(function(){var t=new URLSearchParams(location.search).get('theme');
+if(t)document.documentElement.setAttribute('data-theme',t);})();</script><style>
+:root{--bg:#0d1117;--bg2:#161b27;--bg3:#1e2536;--bg4:#252e42;--t1:#f6f9ff;--t2:#e4ecf7;--t3:#c0cede;--t4:#90a4bc;
+--border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.07);
+--up:#10b981;--up-lt:rgba(16,185,129,.12);--dn:#f43f5e;--dn-lt:rgba(244,63,94,.12);
+--blue:#3b82f6;--blue-lt:rgba(59,130,246,.12);--amber:#f59e0b;--amber-lt:rgba(245,158,11,.12);
+--purple:#8b5cf6;--purple-lt:rgba(139,92,246,.12);--inp:#252e42;--ro:#1e2536}
+[data-theme="light"]{--bg:#eef2f7;--bg2:#ffffff;--bg3:#e2e8f0;--bg4:#d4dce8;--t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#3a536b;
+--border:rgba(0,0,0,.13);--border2:rgba(0,0,0,.08);
+--up:#047857;--up-lt:rgba(4,120,87,.10);--dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+--blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);--amber:#b45309;--amber-lt:rgba(180,83,9,.10);
+--purple:#6d28d9;--purple-lt:rgba(109,40,217,.10);--inp:#e8edf4;--ro:#f1f4f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t2);font:400 13px/1.5 "Inter",system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.pg{width:1240px;margin:0 auto;padding:28px 28px 34px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.key{font:500 12px "IBM Plex Mono",monospace;padding:3px 9px;border-radius:4px;color:#fff;background:var(--dn)}
+.key.story{background:var(--up)}.key.epic{background:var(--purple)}
+.tag{font:500 11px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:4px;background:var(--bg3);color:var(--t3)}
+.tag.hi{background:var(--dn-lt);color:var(--dn)}.tag.lo{background:var(--amber-lt);color:var(--amber)}
+h1{font-size:21px;font-weight:500;color:var(--t1);margin:10px 0 4px;letter-spacing:-.01em}
+.lede{color:var(--t3);margin:0 0 16px;max-width:1000px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.one{display:grid;grid-template-columns:1fr;gap:18px}
+.pane{background:var(--bg2);border:1px solid var(--border);border-radius:7px;overflow:visible}
+.pane>.cap{border-radius:7px 7px 0 0}.pane>.stage{border-radius:0 0 7px 7px}
+.cap{padding:8px 14px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.cap.now{background:var(--dn-lt);color:var(--dn)}.cap.new{background:var(--up-lt);color:var(--up)}.cap.ref{background:var(--blue-lt);color:var(--blue)}
+.stage{padding:18px;background:var(--bg)}
+/* dialog */
+.dlg{background:var(--bg2);border:1px solid var(--border);border-radius:7px;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.dlg-h b{font-weight:500;color:var(--t1);font-size:14px}
+.btn{font:500 12px Inter,system-ui,sans-serif;padding:6px 13px;border-radius:5px;border:1px solid var(--border);background:var(--bg3);color:var(--t2);display:inline-block}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tabs{display:flex;gap:22px;padding:0 14px;border-bottom:1px solid var(--border)}
+.tabs span{padding:10px 0 9px;font-weight:500;color:var(--t3)}
+.tabs span.on{color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:14px}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.f{position:relative}.f.span2{grid-column:span 2}.f.span4{grid-column:1/-1}
+.lbl{font-weight:500;color:var(--t1);font-size:12px;margin-bottom:5px;display:block}
+.req{margin-left:3px}
+.lbl.up{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+.req{color:var(--dn)}
+.in{height:32px;border:1px solid var(--border);border-radius:5px;background:var(--inp);padding:6px 10px;color:var(--t2);display:flex;align-items:center;justify-content:space-between;font-size:12.5px}
+.in.ro{background:var(--ro);color:var(--t4);border-style:dashed}
+.in.ph{color:var(--t4)}
+.in.err{border-color:var(--dn);box-shadow:0 0 0 2px var(--dn-lt)}
+.in.dis{opacity:.55}
+.chev::after{content:"\25BE";color:var(--t4);font-size:11px}
+.lock::before{content:"\1F512";font-size:10px;margin-right:6px;filter:grayscale(1);opacity:.7}
+.emsg{color:var(--dn);font-size:11px;margin-top:3px}
+.hint{color:var(--t4);font-size:11px;margin-top:3px}
+.ftr{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:11px 14px;border-top:1px solid var(--border)}
+.ftr .m{margin-right:auto;font-size:12px}
+.m.bad{color:var(--dn)}.m.ok{color:var(--up)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 11px "IBM Plex Mono",monospace;padding:4px 9px;border-radius:4px;background:var(--blue-lt);color:var(--blue);border:1px solid var(--border2)}
+/* callouts */
+.n{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:var(--amber);color:#fff;font:500 11px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--bg2);z-index:3}
+.n.i{position:static;box-shadow:none;flex:none}
+.notes{margin-top:18px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:14px 16px}
+.notes h3{margin:0 0 8px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--t4)}
+.nl{display:flex;gap:10px;align-items:flex-start;margin:7px 0;color:var(--t3)}
+.nl b{color:var(--t1);font-weight:500}
+.ft{margin-top:16px;font-size:11px;color:var(--t4);display:flex;justify-content:space-between;gap:20px}
+/* fund page */
+.sec{border:1px solid var(--border);border-radius:7px;overflow:visible;background:var(--bg2);margin-bottom:12px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--bg3);border-bottom:1px solid var(--border);border-radius:7px 7px 0 0}
+.sec-h b{font-weight:500;color:var(--t1)}
+.badge{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.05em;color:var(--t3);position:relative;padding:2px 6px;border-radius:4px}
+.badge.bad{color:var(--dn);background:var(--dn-lt)}.badge.good{color:var(--up);background:var(--up-lt)}
+.menu{position:absolute;left:0;right:0;top:56px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.22);z-index:5;padding:4px 0}
+.menu div{padding:6px 11px;display:flex;justify-content:space-between;color:var(--t2)}
+.menu .off{color:var(--t4);opacity:.55}
+.menu .cur{background:var(--blue-lt);color:var(--blue)}
+.menu .why{font-size:10.5px;color:var(--t4)}
+table.k{width:100%;border-collapse:collapse;font-size:12px}
+table.k th{font:500 10.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--t4);text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}
+table.k td{padding:7px 10px;border-bottom:1px solid var(--border2);color:var(--t3);vertical-align:top}
+table.k td b{color:var(--t1);font-weight:500}
+.st{font:500 10.5px "IBM Plex Mono",monospace;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.st.ok{background:var(--up-lt);color:var(--up)}.st.no{background:var(--dn-lt);color:var(--dn)}.st.wait{background:var(--amber-lt);color:var(--amber)}.st.q{background:var(--blue-lt);color:var(--blue)}
+.mini{font-size:12px}
+.mini .row{display:grid;grid-template-columns:2fr 1.3fr 1.2fr 1fr;gap:8px;padding:6px 10px;border-bottom:1px solid var(--border2);color:var(--t3)}
+.mini .row.h{font:500 10px "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--t4)}
+.mini .grp{padding:7px 10px;font-weight:500;color:var(--t1);background:var(--bg3)}
+.mini .new{background:var(--up-lt)}
+</style></head><body><div class="pg">
+<div class="hd"><span class="key epic">KS-1241</span><span class="tag">Epic</span><span class="tag">Aloha v2 · Fund Setup parity</span></div>
+<h1>Aloha v2 parity review: where Fund Setup stands, surface by surface</h1><p class="lede">A status map for the epic as of cycle 2 (2026-11-23), updated 2026-11-26: KS-1262 filed for the Private fund type; Primary Contact Email is being made required. It is a board view of the bugs, not a screen to build.</p>
+<div class="one"><div style="position:relative"><span class="n" style="top:-9px;right:-9px">1</span><div class="pane"><div class="cap now">Surface 1 · Top-bar Fund Setup dialog · not at parity</div><div class="stage"><table class="k"><tr><th>Check</th><th>v1 (workbench-app)</th><th>v2 today</th><th>Status</th><th>Ticket</th></tr><tr><td><b>Stage</b></td><td>1 - Pre-One Pager, locked</td><td>Not shown</td><td><span class="st no">✗ gap</span></td><td class="mono">KS-1243</td></tr><tr><td><b>Asset class fields</b></td><td>Derived Asset Class / L1 / L2</td><td>Sub-Asset-Class only</td><td><span class="st no">✗ gap</span></td><td class="mono">KS-1244</td></tr><tr><td><b>Required fields</b></td><td>* and orange border</td><td>None · "Save failed."</td><td><span class="st no">✗ gap</span></td><td class="mono">KS-1246</td></tr><tr><td><b>Fund Manager</b></td><td>Search existing</td><td>Free text</td><td><span class="st wait">⏳ dev owns</span></td><td class="mono">KS-1239</td></tr><tr><td><b>Primary Contact Email</b></td><td>Being made required (not marked yet)</td><td>Missing</td><td><span class="st wait">⏳ dev owns</span></td><td class="mono">KS-1239 · KS-1246</td></tr><tr><td><b>Private fund type (Modeling)</b></td><td>Fund List + Add Fund</td><td>Same 4 fields</td><td><span class="st no">✗ gap</span></td><td class="mono">KS-1262</td></tr><tr><td><b>Primary Responsible label</b></td><td>Primary Responsible *</td><td>Responsible</td><td><span class="st wait">⏳ dev owns</span></td><td class="mono">KS-1239</td></tr></table></div></div></div><div style="position:relative"><span class="n" style="top:-9px;right:-9px">2</span><div class="pane"><div class="cap ref">Surface 2 · Fund page → Fund Setup tab (KS-1190) · mostly at parity</div><div class="stage"><table class="k"><tr><th>Check</th><th>v1 (workbench-app)</th><th>v2 today</th><th>Status</th><th>Ticket</th></tr><tr><td><b>Required markers</b></td><td>Yes</td><td>Yes</td><td><span class="st ok">✓ at parity</span></td><td class="mono">KS-1190</td></tr><tr><td><b>Derived asset class</b></td><td>Yes</td><td>Yes</td><td><span class="st ok">✓ at parity</span></td><td class="mono">KS-1190</td></tr><tr><td><b>Stage control</b></td><td>KS-893 moves</td><td>Disabled</td><td><span class="st no">✗ gap</span></td><td class="mono">KS-1260</td></tr><tr><td><b>Header badge</b></td><td>None</td><td>P-PORTFOLIO always</td><td><span class="st no">✗ gap</span></td><td class="mono">KS-1261</td></tr><tr><td><b>Primary Contact</b></td><td>Filled</td><td>Empty</td><td><span class="st wait">⏳ dev owns</span></td><td class="mono">KS-1239 (asked)</td></tr><tr><td><b>Stage for a never-pushed fund</b></td><td>All 6 stages offered</td><td>—</td><td><span class="st q">? PO</span></td><td class="mono">KS-1242 (PO)</td></tr></table></div></div></div></div><div class="pane" style="margin-top:18px;position:relative"><span class="n">3</span><div class="cap ref">Review sequence</div><div style="padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="st no" style="font-size:12px;padding:6px 10px">1 · Fund Setup · in progress</span><span style="color:var(--t4)">→</span><span class="st wait" style="font-size:12px;padding:6px 10px">2 · Pipeline · 1 issue found (KS-1171)</span><span style="color:var(--t4)">→</span><span class="st" style="font-size:12px;padding:6px 10px;background:var(--bg3);color:var(--t3)">3 · Public / Private Funds</span><span style="color:var(--t4)">→</span><span class="st" style="font-size:12px;padding:6px 10px;background:var(--bg3);color:var(--t3)">4 · Models</span></div></div>
+<div class="notes"><h3>Callouts</h3><div class="nl"><span class="n i">1</span><div><b>Dialog:</b> 4 bugs filed (KS-1262 added 2026-11-26), 3 items owned by KS-1239 (dev confirmed 2026-11-18). No change in v2 since cycle 1.</div></div><div class="nl"><span class="n i">2</span><div><b>Fund page tab:</b> markers and asset-class fields are at parity. 2 new bugs filed in cycle 2. One question for PO on KS-1242.</div></div><div class="nl"><span class="n i">3</span><div><b>Not yet observed:</b> any real Save, waiting for the PO's OK on test data. Also the Private Manager tab on the fund page.</div></div></div>
+<div class="ft"><span>BA mockup, 2026-11-26. Proposal, not a pixel spec. It keeps v2's current layout and uses v2 tokens. v1 = workbench-app sandbox.</span><span class="mono">KS-1241 · KS-1242 · KS-1243 · KS-1244 · KS-1246 · KS-1260 · KS-1261 · KS-1262</span></div>
+</div></body></html>

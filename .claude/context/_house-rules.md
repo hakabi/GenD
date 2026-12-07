@@ -44,6 +44,31 @@ Working root: `D:\source\GenD`. All paths are relative to it.
 - **Forward-only.** Propose the change; do not relitigate how the code got this way.
 - Write for a developer who has attended none of our meetings.
 
+### Length is a rule, not a preference
+
+Rules 3 and 4 both push length up. Nothing here pushed it down, and it showed: an 8,101-word plan and
+2,000-word test reports that were correct but unreadable in review. These are the counterweight.
+
+- **Separate the decision surface from the evidence.** The decision surface — finding, recommendation,
+  verdict, open question — comes first and fits on one screen. Evidence — file paths, line numbers,
+  quotes, request IDs, per-test detail — goes below, under a heading the reader can skip.
+- **Never delete evidence to be shorter. Move it.** A claim with no evidence is worse than a long file.
+- **Budgets.** Plan: 1,200 words of decision surface, appendix unbounded. Test report: verdict plus one
+  row per test, detail in the appendix. Any prose section: 5 sentences. Tickets: see `_ticket-style.md`.
+- **Over budget is a signal, not a formatting problem.** The story is too big, the plan holds two plans,
+  or a finding needs its own document. Say that instead of writing more.
+- **Never shorten** error text, exact criteria wording, IDs, versions, dates or endpoints. Compress the
+  connective tissue; never the facts.
+
+## 4b. Ticket style
+
+Jira tickets follow `_ticket-style.md`. **Format follows the content, not one exemplar.** Read it before
+drafting or refining any ticket. Short version: epic ≤ 200 words · deliverable story ≤ 150 · behavioural
+story ≤ 300 · acceptance is **Gherkin for `harness-ux`** — Harness parses it into spec steps — checkboxes
+elsewhere, and a **decision table** when a rule must be total over an enum · no "As a… I want…" ·
+evidence stays out of the ticket **except in `aloha-mcp-qa`**, where the reproducible call and the server
+build belong inside it.
+
 ## 5. Vocabulary that must not change
 
 - **Harness internal step names stay visible and unrenamed:** `crew_phase_a_build`, `render_nlonly_spec`,
@@ -74,12 +99,28 @@ If the BA gives you a slug, or points you at an earlier file in the chain, reuse
 
 Site `gendvn.atlassian.net`, cloud id `a5cab9f1-9fa7-40f1-9025-cd77c2fdcfb4`.
 
-**No agent has Jira write access.** No create, edit, transition or comment tool appears in any allowlist.
-You produce a file; the BA applies it. Never state that you have created, updated or commented on an
-issue, and never ask for write access.
+**Subagents have no Jira write tools.** The `gend-*` allowlists carry read tools only. A subagent
+produces a file and stops; it never creates, edits, transitions or comments on an issue, never claims to
+have, and never asks for write access.
+
+**The main session may write to Jira, but only on an explicit instruction from the BA naming the
+action** — *"file these"*, *"overwrite QG-141"*, *"comment on KS-1070"*. Without that instruction the
+default is unchanged: produce the draft file and stop. Approval for one write is not approval for the
+next. This does not weaken **D9** in `harness-ux` — for that pack, confirm before the first write of a
+session even when the instruction reads clearly.
+
+Four rules hold whenever a write is authorised:
+
+1. **Read the issue and archive what you are about to replace.** An overwrite cannot be undone from
+   Jira's UI. Paste the original into the draft file's appendix *before* editing.
+2. **Create before you destroy.** If scope is being lifted out of an issue, the new issue exists first.
+3. **Verify by reading back.** Report only keys you have seen returned; never state a key you assumed.
+4. **Never transition, close or delete** an issue on your own initiative. Each needs its own instruction.
 
 Reading is encouraged — check for an existing ticket before proposing a new one. If a ticket already
-covers the ground, say so and propose an **edit to it** rather than a duplicate.
+covers the ground, say so and propose an **edit to it** rather than a duplicate. **Read the description,
+not the summary.** On 23 Aug a summary-level guess called five issues duplicates when only one was; four
+valid tickets would have been destroyed.
 
 If the Atlassian connector is unauthorized the tools will error. Do not stall: fall back to the repo's
 ticket indexes and say in your output that the duplicate check is incomplete.

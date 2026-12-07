@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-175 &mdash; Unclassified cases, missing purpose, and requests with nothing to show</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--brand);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  .cap.warn{color:var(--warn);background:var(--warn-bg)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td b{color:var(--text)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .note.warn{border-left-color:var(--warn-bd);background:var(--warn-bg)}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .gh{display:flex;align-items:center;gap:8px;padding:6px 13px;background:var(--sunken);
+      border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)}
+  .gh b{font-size:10.5px;color:var(--text)}
+  .chev{width:12px;color:var(--muted);font-size:9px}
+  .row{display:grid;grid-template-columns:22px 12px 1fr 78px;gap:10px;padding:7px 13px;align-items:start;
+       border-bottom:1px solid var(--border)}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:3px;display:inline-block}
+  .nm{display:block;font-size:10.5px;font-weight:600;line-height:1.32}
+  .pp{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.34}
+  .tg{display:inline-block;font-size:9px;padding:1px 6px;border-radius:var(--r);background:var(--brand-subtle);color:var(--brand-text)}
+  .ix{font-size:9px;color:var(--disabled)}
+  .empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:10.5px}
+  .empty b{display:block;font-size:11.5px;margin-bottom:3px}
+  .lnk{color:var(--brand-text);font-weight:600}
+  .banner{padding:7px 13px;font-size:10px;border-bottom:1px solid var(--border);background:var(--warn-bg);color:var(--warn)}
+  .ghost{border:1px dashed var(--border);border-radius:var(--r);margin:6px 13px;padding:6px 9px;font-size:9.5px;
+         color:var(--disabled);text-align:center}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-175</span><span class="id">GAPS</span></div>
+  <h1>Unclassified cases, missing purpose, and requests with nothing to show</h1>
+  <p>The page must be honest on the day it ships, when <span class="mono">category</span> is <span class="mono">default</span> on
+  <b>all 333 catalog cases</b> and nothing generates the purpose sentence yet. Neither is a reason to hold the layout,
+  and <b>neither may be faked with placeholder text</b>.</p>
+
+  <div class="two">
+    <div class="card">
+      <div class="cap warn">Day one &mdash; every case unclassified</div>
+      <div class="ui">
+        <div class="gh"><span class="chev">&#9662;</span><b>Unclassified</b><span>15 cases</span></div>
+        <div class="row"><span class="m ix">01</span><span class="dot" style="background:var(--success)"></span>
+          <span><span class="nm">Verify Total Risk table is displayed</span></span><span class="tg">default</span></div>
+        <div class="row"><span class="m ix">02</span><span class="dot" style="background:var(--danger)"></span>
+          <span><span class="nm">Verify Download Report button is displayed</span></span><span class="tg">default</span></div>
+        <div class="row"><span class="m ix">03</span><span class="dot" style="background:var(--disabled)"></span>
+          <span><span class="nm">Verify Risk tab opens from the Public Fund menu</span></span><span class="tg">default</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cap good">Later &mdash; the same page, no code change</div>
+      <div class="ui">
+        <div class="gh"><span class="chev">&#9662;</span><b>Positive</b><span>5 cases</span></div>
+        <div class="row"><span class="m ix">01</span><span class="dot" style="background:var(--success)"></span>
+          <span><span class="nm">Verify Total Risk table is displayed</span><span class="pp">Checks the dashboard renders its totals table on first load</span></span><span class="tg">positive</span></div>
+        <div class="row"><span class="m ix">02</span><span class="dot" style="background:var(--danger)"></span>
+          <span><span class="nm">Verify Download Report button is displayed</span><span class="pp">Checks the export control is present and enabled</span></span><span class="tg">positive</span></div>
+        <div class="gh"><span class="chev">&#9662;</span><b>Negative</b><span>4 cases</span></div>
+        <div class="row"><span class="m ix">06</span><span class="dot" style="background:var(--success)"></span>
+          <span><span class="nm">Verify Risk tab rejects an empty fund selection</span><span class="pp">Checks an error appears when no fund has been chosen</span></span><span class="tg">negative</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top:10px">The left card is what ships. <b>Groups and purpose sentences appear on their own</b> as classification and QG-168 land &mdash;
+  no further change to this page. What must <b>never</b> appear is the third option:</p>
+
+  <div class="card">
+    <div class="cap" style="color:var(--danger-fg);background:var(--danger-bg)">Never &mdash; a placeholder standing in for missing data</div>
+    <div class="ui">
+      <div class="row"><span class="m ix">01</span><span class="dot" style="background:var(--success)"></span>
+        <span><span class="nm">Verify Total Risk table is displayed</span><span class="pp" style="font-style:italic">No description available</span></span><span class="tg">default</span></div>
+      <div class="ghost">an empty reserved line, waiting for a sentence that may never come</div>
+    </div>
+  </div>
+
+  <h2>What the Cases view shows, by request status</h2>
+  <table>
+  <thead><tr><th style="width:18%"><span class="mono">status</span></th><th style="width:24%"><span class="mono">work_outcome_bucket</span></th><th>Cases view shows</th></tr></thead>
+  <tr><td><b class="mono">pending</b></td><td><span class="mono">queued</span></td><td><i>Queued &mdash; no cases yet</i>, and a link to the Execution tab</td></tr>
+  <tr><td><b class="mono">running</b></td><td><span class="mono">running</span></td><td>The cases produced so far, above a <i>still running</i> note naming the current step</td></tr>
+  <tr><td><b class="mono">awaiting_review</b></td><td><span class="mono">cases_created</span>, or <span class="mono">no_cases</span> at 0</td><td>The full list, exactly as for a finished request</td></tr>
+  <tr><td><b class="mono">successful</b></td><td><span class="mono">cases_created</span>, or <span class="mono">no_cases</span> at 0</td><td>The full list</td></tr>
+  <tr><td><b class="mono">failed</b></td><td><span class="mono">no_cases</span>, or <span class="mono">cases_created</span> if some landed first</td><td>The cases produced before the failure, above the failure reason and a link to Execution</td></tr>
+  <tr><td><b class="mono">rejected</b></td><td><span class="mono">closed</span></td><td><i>This request was closed</i>, and the case count as it stood</td></tr>
+  <tr><td><b class="mono">duplicate</b></td><td><span class="mono">closed</span></td><td><i>This request was closed as a duplicate</i>, and a link to the request it duplicates</td></tr>
+  </table>
+  <p style="margin-top:6px;font-size:12.5px">The table is <b>total over all seven status values</b>. That is the acceptance criterion &mdash; seven scenarios would only imply it.
+  <b>Two enums, deliberately.</b> The page branches on the raw <span class="mono">status</span>, because it needs distinctions the bucket
+  collapses &mdash; <span class="mono">pending</span> from <span class="mono">running</span>, and <span class="mono">rejected</span> from
+  <span class="mono">duplicate</span>. <span class="mono">work_outcome_bucket</span>, shipped by QG-141, is what the Requests list filters
+  on, and it is in the table so the two cannot drift apart.</p>
+  <p style="margin-top:6px;font-size:12.5px"><b>Observed on lab, 4 September</b> &mdash; <span class="mono">limit=60</span>, 60 rows:
+  <span class="mono">awaiting_review &rarr; cases_created</span> on <b>11</b> rows, <span class="mono">successful &rarr; cases_created</span>
+  on <b>16</b>, <span class="mono">failed &rarr; cases_created</span> on <b>33</b>. A failed request therefore usually <b>does</b> carry
+  cases, which is why that row lists <span class="mono">cases_created</span> first.
+  <span class="mono">pending</span>, <span class="mono">running</span>, <span class="mono">rejected</span> and
+  <span class="mono">duplicate</span> had no live example, so <b>their mapping is specified here, not measured</b> &mdash; confirm before
+  this story closes.
+  <br><i>No request key is quoted as evidence: see <b>QG-180</b> &mdash; <span class="mono">key</span> is not unique, so a key does not
+  identify the row it was observed on.</i></p>
+
+  <div class="two">
+    <div class="card">
+      <div class="cap"><span class="mono">running</span> &mdash; partial, and says so</div>
+      <div class="ui">
+        <div class="banner">Still running &mdash; step 3 of 6, <span class="mono">crew_phase_b_migrate</span>. <span class="lnk">Watch Execution</span></div>
+        <div class="gh"><span class="chev">&#9662;</span><b>Unclassified</b><span>2 of an unknown total</span></div>
+        <div class="row"><span class="m ix">01</span><span class="dot" style="background:var(--disabled)"></span>
+          <span><span class="nm">Verify Total Risk table is displayed</span></span><span class="tg">default</span></div>
+        <div class="row"><span class="m ix">02</span><span class="dot" style="background:var(--disabled)"></span>
+          <span><span class="nm">Verify Download Report button is displayed</span></span><span class="tg">default</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cap"><span class="mono">failed</span> &mdash; nothing produced</div>
+      <div class="ui">
+        <div class="empty"><b>No cases produced</b>
+        Commit &amp; open PR failed: missing artifacts.<br>
+        <span class="lnk">Open Execution</span> &nbsp;&middot;&nbsp; <span class="lnk">Fix &amp; retry</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Rules</h2>
+  <ul>
+    <li><b>The Cases tab never disappears.</b> Every state above renders <i>inside</i> it &mdash; a request with no cases at all still shows the tab, selected, carrying its empty state. An empty view is a state; a missing tab is a bug.</li>
+    <li><b>All cases <span class="mono">default</span> &rarr; one group named <span class="mono">Unclassified</span></b>, holding every case. Not fifteen groups of one, and not an unlabelled list.</li>
+    <li><b>No purpose &rarr; no line.</b> No placeholder, no italic apology, and no empty reserved row that shifts when the sentence arrives.</li>
+    <li>Every empty and partial state <b>names the next action</b> &mdash; Execution, or Fix &amp; retry. A dead end is not a state.</li>
+    <li>The <span class="mono">categories covered</span> count in the strip reads <b>1</b> while everything is unclassified. It is correct, not broken.</li>
+  </ul>
+
+  <div class="note warn"><b class="h">Two rows to confirm before build</b>
+  <span class="mono">duplicate</span> assumes a request records <i>which</i> request it duplicates, and the removed-case row in QG-176
+  assumes a request keeps its case references after a case is deleted. If either field does not exist, that row changes &mdash;
+  the <span class="mono">duplicate</span> row loses its link, and QG-176 loses a scenario.</div>
+
+  <div class="ft">Mockup for <b>QG-175</b>, under epic QG-171 &middot; Business Analyst, 3 September 2026 &middot; <b>revised 4 September</b> against the shipped QG-141, QG-164 and QG-165 &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

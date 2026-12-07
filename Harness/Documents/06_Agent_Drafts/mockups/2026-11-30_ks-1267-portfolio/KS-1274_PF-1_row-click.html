@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1274 PF-1 row click</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css"><link rel="stylesheet" href="portfolio.css"></head>
+<body>
+<div class="banner"><b>MOCKUP r2</b><span>KS-1274 · PF-1 — Public and Private Funds: clicking a fund row does nothing · BA, 2026-11-30</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Fund row → fund page, and the ratings dialog</h1>
+  <div class="sub">Same behaviour on Public Funds and Private Funds. Group rows (asset class) keep expand/collapse only.</div>
+
+  <div style="display:grid; grid-template-columns: 1.15fr 40px .85fr; gap:12px; margin-top:14px">
+    <div class="panel" style="margin:0">
+      <div class="phead"><span class="t">Fund Returns &amp; Ratings</span><span class="meta">PUBLIC FUNDS · RATINGS</span></div>
+      <table>
+        <thead><tr><th>FUND</th><th class="n">EST DAILY NAV</th><th class="n">EDGE</th><th class="n">TOTAL</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="g">▼ Equity Hedge</td><td class="n">1,299,047,736</td><td class="n dim">—</td><td class="n dim">—</td><td></td></tr>
+          <tr><td class="ind">59 North Partners, LP</td><td class="n">114,682,515</td><td class="n dim">—</td><td class="n dim">—</td><td></td></tr>
+          <tr class="rowhover hl"><td class="ind">ACK Asset Partners II, LP <span class="pin">1</span></td><td class="n">151,583,472</td><td class="n">10.0</td><td class="n">10.0</td><td class="rowact"><span class="pin">2</span> <span class="ico">★</span> <span class="pin">3</span> <span class="ico">↗</span></td></tr>
+          <tr><td class="ind">Altimeter Offshore Ltd</td><td class="n">17,337,970</td><td class="n">10.0</td><td class="n">10.0</td><td></td></tr>
+          <tr><td class="ind">Alua Offshore Fund Ltd.</td><td class="n">427,434</td><td class="n">10.0</td><td class="n">10.0</td><td></td></tr>
+        </tbody>
+      </table>
+      <div style="padding:12px 14px; font-size:12.5px; line-height:1.6; color:var(--t3)">
+        <span class="pin">1</span> Click the row → open <code>/reports/public-fund/744/solovis</code> (private: the manager page), same as a Pipeline row today.<br>
+        <span class="pin">2</span> ★ opens the ratings dialog (right).<br>
+        <span class="pin">3</span> ↗ opens the fund page in a new tab, as v1's row icon.
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="dialog">
+      <div class="dh"><span>ACK Asset Partners II, LP</span><span>✕</span></div>
+      <div class="dt"><span class="on">Ratings</span><span>Rating History</span><span>Team Rating History</span></div>
+      <div class="db">
+        <div class="slider"><span>Edge</span><div class="tr"></div><b>10.0</b></div>
+        <div class="slider"><span>Organization</span><div class="tr"></div><b>10.0</b></div>
+        <div class="slider"><span>Track Record</span><div class="tr"></div><b>10.0</b></div>
+        <div class="slider"><span>Conviction</span><div class="select"><span class="dim">Select…</span><span>▾</span></div><span></span></div>
+        <div style="font-size:12px; color:var(--t4); margin:-4px 0 12px 120px">Options: High · Medium · Low (empty allowed)</div>
+        <span class="btn primary sm">✓ Save</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected (from v1, workbench-app, 2026-11-30)</h3>
+    <ul>
+      <li><b>Row → fund page</b>, per KS, 24 Aug 2026, A7: <i>"When you click the row, it should open the Fund Screen like it currently does."</i> v1's ratings dialog moves to <b>★</b>, so it stays one click away.</li>
+      <li>The dialog keeps v1's three tabs and fields: Edge, Organization, Track Record as 0–10 sliders, Conviction as High / Medium / Low, and Save.</li>
+      <li>Saving updates the row's ratings without a page reload.</li>
+    </ul>
+  </div>
+</div>
+</body></html>

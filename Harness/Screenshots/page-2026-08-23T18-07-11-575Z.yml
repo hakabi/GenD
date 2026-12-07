@@ -1,0 +1,839 @@
+- generic [active] [ref=f11e1]:
+  - navigation [ref=f11e2]:
+    - generic [ref=f11e3]:
+      - generic [ref=f11e10]:
+        - generic [ref=f11e11]: KSBE IMG
+        - generic [ref=f11e12]: Investment Management Group
+      - generic [ref=f11e13]: Aloha · Port 3000 · Live
+    - generic [ref=f11e15]:
+      - generic [ref=f11e16]: Overview
+      - link "At a Glance" [ref=f11e17] [cursor=pointer]:
+        - /url: "#glance"
+      - link "Risk" [ref=f11e23] [cursor=pointer]:
+        - /url: "#risk"
+      - link "Allocation" [ref=f11e26] [cursor=pointer]:
+        - /url: "#allocation"
+      - link "Cash Forecast" [ref=f11e30] [cursor=pointer]:
+        - /url: "#cashfc"
+      - generic [ref=f11e34]: Performance
+      - link "Summary" [ref=f11e35] [cursor=pointer]:
+        - /url: "#perf"
+      - link "Top Funds 10" [ref=f11e38] [cursor=pointer]:
+        - /url: "#topfunds"
+        - text: Top Funds
+        - generic [ref=f11e41]: "10"
+      - link "Bottom Funds" [ref=f11e42] [cursor=pointer]:
+        - /url: "#bottomfunds"
+      - generic [ref=f11e45]: Models
+      - link "Risk Model" [ref=f11e46] [cursor=pointer]:
+        - /url: "#models"
+      - link "Cash Forecast Model" [ref=f11e49] [cursor=pointer]:
+        - /url: "#models"
+      - link "Equity Beta Model" [ref=f11e53] [cursor=pointer]:
+        - /url: "#models"
+      - generic [ref=f11e57]: Portfolio
+      - link "Public Funds" [ref=f11e58] [cursor=pointer]:
+        - /url: "#publicfunds"
+      - link "Private Funds" [ref=f11e61] [cursor=pointer]:
+        - /url: "#privatefunds"
+    - generic [ref=f11e65]:
+      - generic [ref=f11e66]:
+        - generic [ref=f11e67]: IM
+        - generic [ref=f11e68]:
+          - generic [ref=f11e69]: IMG Team
+          - generic [ref=f11e70]: Endowment Portal
+      - button "Toggle light/dark mode" [ref=f11e71] [cursor=pointer]:
+        - generic [ref=f11e74]: Dark Mode
+        - generic [ref=f11e75]: "ON"
+  - main [ref=f11e76]:
+    - generic [ref=f11e78]:
+      - textbox "Search" [ref=f11e80]
+      - generic [ref=f11e81]:
+        - generic [ref=f11e82]:
+          - generic [ref=f11e83]: Thuyen Nguyen
+          - generic [ref=f11e84]: TN
+        - button "Upload" [ref=f11e86] [cursor=pointer]
+        - button "Fund Setup" [ref=f11e91] [cursor=pointer]
+        - button "Settings" [ref=f11e95] [cursor=pointer]
+    - generic [ref=f11e99]:
+      - generic [ref=f11e100]:
+        - generic [ref=f11e101]:
+          - generic [ref=f11e102]:
+            - generic [ref=f11e103]: Overview
+            - generic [ref=f11e104]: Total Endowment · Aug 07, 2026 15:01 HST
+          - generic [ref=f11e105]: Aloha Workbench · Aug 07, 2026
+        - generic [ref=f11e106]:
+          - generic [ref=f11e107]:
+            - generic [ref=f11e108]: NAV
+            - generic [ref=f11e109]: $14.69B
+            - generic [ref=f11e110]: Net Asset Value · Solovis
+            - generic [ref=f11e111]:
+              - generic [ref=f11e112]:
+                - generic [ref=f11e113]: Private NAV
+                - generic [ref=f11e114]: $8.51B
+              - generic [ref=f11e115]:
+                - generic [ref=f11e116]: Public NAV
+                - generic [ref=f11e117]: $6.18B
+            - generic [ref=f11e118]: ALOHA · SOLOVIS · AUG 07 2026
+          - generic [ref=f11e119]:
+            - generic [ref=f11e120]: Cash Balance
+            - generic [ref=f11e121]: $918.4M
+            - generic [ref=f11e122]:
+              - generic [ref=f11e123]:
+                - generic [ref=f11e124]: Endowment Cash
+                - generic [ref=f11e125]: $472.0M
+              - generic [ref=f11e126]:
+                - generic [ref=f11e127]: Collateral Cash
+                - generic [ref=f11e128]: $446.4M
+            - generic [ref=f11e129]: ALOHA · CASH FORECAST · AUG 13 2026
+          - generic [ref=f11e130]:
+            - generic [ref=f11e131]: Risk %
+            - generic [ref=f11e132]: 14.4%
+            - generic [ref=f11e133]: Annualized portfolio volatility
+            - generic [ref=f11e134]: ALOHA · RISK MODEL · AUG 07 2026
+          - generic [ref=f11e135]:
+            - generic [ref=f11e136]: Equity Beta
+            - generic [ref=f11e137]: 76.4%
+            - generic [ref=f11e138]: Total Endowment · 0.764
+            - generic [ref=f11e139]:
+              - generic [ref=f11e140]:
+                - generic [ref=f11e141]: Private Equity Beta
+                - generic [ref=f11e142]: "1.19"
+              - generic [ref=f11e143]:
+                - generic [ref=f11e144]: Public Equity Beta
+                - generic [ref=f11e145]: "0.84"
+            - generic [ref=f11e146]: ALOHA · AUG 07 2026 ✓ LIVE
+          - generic [ref=f11e147]:
+            - generic [ref=f11e148]: Illiquid Assets
+            - generic [ref=f11e149]: 40.9%
+            - generic [ref=f11e150]: "% of portfolio NAV"
+            - generic [ref=f11e151]: ALOHA · SOLOVIS · AUG 07 2026
+          - generic [ref=f11e152]:
+            - generic [ref=f11e153]: Unfunded Commitment
+            - generic [ref=f11e154]: $1.2B
+            - generic [ref=f11e155]: Total unfunded commitments
+            - generic [ref=f11e156]: ALOHA · SOLOVIS · AUG 07 2026
+      - separator [ref=f11e157]
+      - generic [ref=f11e158]:
+        - generic [ref=f11e159]:
+          - generic [ref=f11e160] [cursor=pointer]:
+            - generic [ref=f11e161]: ▼
+            - text: Risk Overview
+          - generic [ref=f11e162]: "JUL 31, 2026 · SOURCE: ALOHA · CRBM"
+        - generic [ref=f11e164]:
+          - generic [ref=f11e165]:
+            - generic [ref=f11e166]: Total Risk as of Aug 13, 2026
+            - generic [ref=f11e167]: ALOHA · RISK MODEL OUTPUT
+          - generic [ref=f11e168]:
+            - generic [ref=f11e169]:
+              - generic [ref=f11e170]: Total Risk
+              - generic [ref=f11e171]: 14.43%
+              - generic [ref=f11e172]: Total FAD · annualized
+            - generic [ref=f11e173]:
+              - generic [ref=f11e174]: Expected Real Return
+              - generic [ref=f11e175]: 7.26%
+              - generic [ref=f11e176]: Beta 4.70% + Alpha 3.58%
+            - generic [ref=f11e177]:
+              - generic [ref=f11e178]: Beta Risk
+              - generic [ref=f11e179]: 15.41%
+              - generic [ref=f11e180]: 85.75% of risk allocation
+            - generic [ref=f11e181]:
+              - generic [ref=f11e182]: Alpha Risk
+              - generic [ref=f11e183]: 5.09%
+              - generic [ref=f11e184]: 14.25% of risk allocation
+          - table [ref=f11e186]:
+            - rowgroup [ref=f11e187]:
+              - row [ref=f11e188]:
+                - columnheader "Category" [ref=f11e189]
+                - columnheader "Weight" [ref=f11e190]
+                - columnheader "Exp. Real Return" [ref=f11e191]
+                - columnheader "Risk" [ref=f11e192]
+                - columnheader "Marg. Risk" [ref=f11e193]
+                - columnheader "Risk Alloc." [ref=f11e194]
+            - rowgroup [ref=f11e195]:
+              - row [ref=f11e196]:
+                - cell "Equity - Beta" [ref=f11e197]
+                - cell "72.95%" [ref=f11e198]
+                - cell "5.00%" [ref=f11e199]
+                - cell "17.03%" [ref=f11e200]
+                - cell "11.74%" [ref=f11e201]
+                - cell "81.38%" [ref=f11e202]
+              - row [ref=f11e203]:
+                - cell "Credit - Beta" [ref=f11e204]
+                - cell "3.99%" [ref=f11e205]
+                - cell "3.00%" [ref=f11e206]
+                - cell "8.00%" [ref=f11e207]
+                - cell "0.20%" [ref=f11e208]
+                - cell "1.37%" [ref=f11e209]
+              - row [ref=f11e210]:
+                - cell "Nominal Bond - Beta" [ref=f11e211]
+                - cell "3.95%" [ref=f11e212]
+                - cell "1.50%" [ref=f11e213]
+                - cell "6.00%" [ref=f11e214]
+                - cell "0.03%" [ref=f11e215]
+                - cell "0.19%" [ref=f11e216]
+              - row [ref=f11e217]:
+                - cell "TIPS - Beta" [ref=f11e218]
+                - cell "0.00%" [ref=f11e219]
+                - cell "1.29%" [ref=f11e220]
+                - cell "5.00%" [ref=f11e221]
+                - cell "0.00%" [ref=f11e222]
+                - cell "0.00%" [ref=f11e223]
+              - row [ref=f11e224]:
+                - cell "Real Assets - Beta" [ref=f11e225]
+                - cell "3.75%" [ref=f11e226]
+                - cell "4.00%" [ref=f11e227]
+                - cell "20.00%" [ref=f11e228]
+                - cell "0.41%" [ref=f11e229]
+                - cell "2.82%" [ref=f11e230]
+              - row [ref=f11e231]:
+                - cell "Equity - Alpha" [ref=f11e232]
+                - cell "27.00%" [ref=f11e233]
+                - cell "1.61%" [ref=f11e234]
+                - cell "4.21%" [ref=f11e235]
+                - cell "0.23%" [ref=f11e236]
+                - cell "1.60%" [ref=f11e237]
+              - row [ref=f11e238]:
+                - cell "AR - Alpha" [ref=f11e239]
+                - cell "24.06%" [ref=f11e240]
+                - cell "1.64%" [ref=f11e241]
+                - cell "3.57%" [ref=f11e242]
+                - cell "0.16%" [ref=f11e243]
+                - cell "1.10%" [ref=f11e244]
+              - row [ref=f11e245]:
+                - cell "PE/RA - Alpha" [ref=f11e246]
+                - cell "40.52%" [ref=f11e247]
+                - cell "6.05%" [ref=f11e248]
+                - cell "10.42%" [ref=f11e249]
+                - cell "1.67%" [ref=f11e250]
+                - cell "11.55%" [ref=f11e251]
+              - row [ref=f11e252]:
+                - cell "Total Beta" [ref=f11e253]
+                - cell "84.65%" [ref=f11e254]
+                - cell "4.70%" [ref=f11e255]
+                - cell "15.41%" [ref=f11e256]
+                - cell "12.37%" [ref=f11e257]
+                - cell "85.75%" [ref=f11e258]
+              - row [ref=f11e259]:
+                - cell "Total Alpha" [ref=f11e260]
+                - cell "91.58%" [ref=f11e261]
+                - cell "3.58%" [ref=f11e262]
+                - cell "5.09%" [ref=f11e263]
+                - cell "2.06%" [ref=f11e264]
+                - cell "14.25%" [ref=f11e265]
+              - row [ref=f11e266]:
+                - cell "Total FAD" [ref=f11e267]
+                - cell "176.23%" [ref=f11e268]
+                - cell "7.26%" [ref=f11e269]
+                - cell "14.43%" [ref=f11e270]
+                - cell "14.43%" [ref=f11e271]
+                - cell "100.00%" [ref=f11e272]
+      - separator [ref=f11e273]
+      - generic [ref=f11e274]:
+        - generic [ref=f11e275]:
+          - generic [ref=f11e276] [cursor=pointer]:
+            - generic [ref=f11e277]: ▼
+            - text: Cash Forecast
+          - generic [ref=f11e278]: "AUG 13, 2026 · SOURCE: ALOHA · IMG CASH FORECAST"
+        - generic [ref=f11e280]:
+          - generic [ref=f11e281]:
+            - generic [ref=f11e282]:
+              - generic [ref=f11e283]: Cash Balance & Beta Projection
+              - generic [ref=f11e284]: 12-MONTH ROLLING · AUG 14 2026 – JUL 30 2027
+            - generic [ref=f11e285]:
+              - img [ref=f11e286]:
+                - generic [ref=f11e287]: "0"
+                - generic [ref=f11e288]: "200"
+                - generic [ref=f11e289]: "400"
+                - generic [ref=f11e290]: "600"
+                - generic [ref=f11e291]: "800"
+                - generic [ref=f11e292]: "1000"
+                - generic [ref=f11e293]: 0%
+                - generic [ref=f11e294]: 20%
+                - generic [ref=f11e295]: 40%
+                - generic [ref=f11e296]: 60%
+                - generic [ref=f11e297]: 80%
+                - generic [ref=f11e339]: 8/14/2026
+                - generic [ref=f11e340]: 9/9/2026
+                - generic [ref=f11e341]: 10/3/2026
+                - generic [ref=f11e342]: 10/28/2026
+                - generic [ref=f11e343]: 11/22/2026
+                - generic [ref=f11e344]: 12/17/2026
+                - generic [ref=f11e345]: 1/11/2027
+                - generic [ref=f11e346]: 2/5/2027
+                - generic [ref=f11e347]: 3/2/2027
+                - generic [ref=f11e348]: 3/27/2027
+                - generic [ref=f11e349]: 4/21/2027
+                - generic [ref=f11e350]: 5/16/2027
+                - generic [ref=f11e351]: 6/10/2027
+                - generic [ref=f11e352]: 7/5/2027
+                - generic [ref=f11e353]: 7/30/2027
+                - generic [ref=f11e354]: Amount ($M)
+                - generic [ref=f11e355]: Risk (%)
+              - generic [ref=f11e356]:
+                - generic [ref=f11e357]: Cash Closing
+                - generic [ref=f11e360]: Closing Risk (right axis)
+                - generic [ref=f11e363]: Buffer
+              - generic [ref=f11e366]:
+                - text: Closing cash builds from
+                - strong [ref=f11e367]: $418M
+                - text: to
+                - strong [ref=f11e368]: $918M
+                - text: over the forecast window while closing risk drifts down from
+                - strong [ref=f11e369]: 76.8%
+                - text: to
+                - strong [ref=f11e370]: 71.4%
+                - text: — the balance never approaches the buffer floor.
+          - generic [ref=f11e371]:
+            - generic [ref=f11e372]:
+              - generic [ref=f11e373]: Fixed Income, Cash & Derivatives
+              - generic [ref=f11e374]: AUG 13 2026
+            - generic [ref=f11e375]:
+              - generic [ref=f11e377]:
+                - generic [ref=f11e378]: Derivative Notional Value
+                - generic [ref=f11e379]: −$221,127,590
+              - generic [ref=f11e380]:
+                - generic [ref=f11e381]:
+                  - generic [ref=f11e382]: Fixed Income
+                  - generic [ref=f11e383]: $558,620,135
+                - generic [ref=f11e384]:
+                  - generic [ref=f11e385]: Payden US Treasury
+                  - generic [ref=f11e386]: $558,620,135
+              - generic [ref=f11e387]:
+                - generic [ref=f11e388]:
+                  - generic [ref=f11e389]: Total Cash
+                  - generic [ref=f11e390]: $918,367,584
+                - generic [ref=f11e391]:
+                  - generic [ref=f11e392]: Endowment Cash
+                  - generic [ref=f11e393]: $471,984,068
+                - generic [ref=f11e394]:
+                  - generic [ref=f11e395]: Collateral Cash
+                  - generic [ref=f11e396]: $446,383,516
+              - generic [ref=f11e397]:
+                - generic [ref=f11e398]:
+                  - generic [ref=f11e399]: Illiquid
+                  - generic [ref=f11e400]: $6,180,462,982
+                - generic [ref=f11e401]:
+                  - generic [ref=f11e402]: Total Endowment NAV
+                  - generic [ref=f11e403]: $14,562,454,090
+                - generic [ref=f11e404]:
+                  - generic [ref=f11e405]: Policy Illiquid NAV
+                  - generic [ref=f11e406]: $5,686,031,870
+                - generic [ref=f11e407]:
+                  - generic [ref=f11e408]: Percent Policy NAV
+                  - generic [ref=f11e409]: 39.05%
+              - generic [ref=f11e411]:
+                - generic [ref=f11e412]: Current Endowment Beta
+                - generic [ref=f11e413]: "0.763"
+      - separator [ref=f11e414]
+      - generic [ref=f11e415]:
+        - generic [ref=f11e416]:
+          - generic [ref=f11e417] [cursor=pointer]:
+            - generic [ref=f11e418]: ▼
+            - text: Asset Allocation
+          - generic [ref=f11e419]: 696 FUNDS TRACKED · JUL 31, 2026
+        - generic [ref=f11e421]:
+          - generic [ref=f11e422]:
+            - generic [ref=f11e423]:
+              - generic [ref=f11e424]: Asset Class Breakdown
+              - generic [ref=f11e425]: ALLOCATION BY NAV · AUG 13 2026
+            - generic [ref=f11e426]:
+              - generic [ref=f11e427]:
+                - generic:
+                  - generic: $14.92B
+                  - generic: Total NAV
+              - generic [ref=f11e440]:
+                - generic [ref=f11e441]:
+                  - generic [ref=f11e442]: Private Equity
+                  - generic [ref=f11e445]: 36.9%
+                - generic [ref=f11e446]:
+                  - generic [ref=f11e447]: Absolute Return
+                  - generic [ref=f11e450]: 24.1%
+                - generic [ref=f11e451]:
+                  - generic [ref=f11e452]: Non-US Developed Equity
+                  - generic [ref=f11e455]: 7.7%
+                - generic [ref=f11e456]:
+                  - generic [ref=f11e457]: Domestic Equity
+                  - generic [ref=f11e460]: 6.2%
+                - generic [ref=f11e461]:
+                  - generic [ref=f11e462]: Total Cash
+                  - generic [ref=f11e465]: 6.2%
+                - generic [ref=f11e466]:
+                  - generic [ref=f11e467]: Global Equity
+                  - generic [ref=f11e470]: 6.1%
+                - generic [ref=f11e471]:
+                  - generic [ref=f11e472]: Emerging Markets Equity
+                  - generic [ref=f11e475]: 5.2%
+                - generic [ref=f11e476]:
+                  - generic [ref=f11e477]: Real Assets
+                  - generic [ref=f11e480]: 4.0%
+                - generic [ref=f11e481]:
+                  - generic [ref=f11e482]: Fixed Income
+                  - generic [ref=f11e485]: 3.7%
+          - generic [ref=f11e486]:
+            - generic [ref=f11e487]:
+              - generic [ref=f11e488]: Beta by Asset Class
+              - generic [ref=f11e489]: TOTAL FAD POLICY
+            - generic [ref=f11e490]:
+              - generic [ref=f11e492]:
+                - generic [ref=f11e493]: Private Equity
+                - generic [ref=f11e494]: "1.19"
+              - generic [ref=f11e498]:
+                - generic [ref=f11e499]: Real Assets
+                - generic [ref=f11e500]: "0.95"
+              - generic [ref=f11e504]:
+                - generic [ref=f11e505]: Public Equities
+                - generic [ref=f11e506]: "0.84"
+              - generic [ref=f11e510]:
+                - generic [ref=f11e511]: Absolute Return
+                - generic [ref=f11e512]: "0.31"
+              - generic [ref=f11e516]:
+                - generic [ref=f11e517]: Total Cash
+                - generic [ref=f11e518]: "0.00"
+              - generic [ref=f11e521]:
+                - generic [ref=f11e522]: Fixed Income
+                - generic [ref=f11e523]: −0.07
+      - separator [ref=f11e526]
+      - generic [ref=f11e527]:
+        - generic [ref=f11e528]:
+          - generic [ref=f11e529] [cursor=pointer]:
+            - generic [ref=f11e530]: ▼
+            - text: Performance Summary
+          - generic [ref=f11e531]: "FYTD NET · JUL 2025–JUL 2026 · SOURCE: ALOHA"
+        - generic [ref=f11e533]:
+          - generic [ref=f11e534]:
+            - generic [ref=f11e535]:
+              - generic [ref=f11e536]: Endowment Historical Returns
+              - combobox [ref=f11e537] [cursor=pointer]:
+                - option "Total IMG" [selected]
+                - option "Private Equity"
+                - option "Public Equity"
+                - option "Absolute Return Historical Returns"
+                - option "Hedge Fund Historical Returns"
+            - generic [ref=f11e539]:
+              - img [ref=f11e540]:
+                - generic [ref=f11e541]: 0%
+                - generic [ref=f11e542]: 5%
+                - generic [ref=f11e543]: 10%
+                - generic [ref=f11e544]: 15%
+                - generic [ref=f11e545]: 20%
+                - generic [ref=f11e547]: +4.8%
+                - generic [ref=f11e549]: +3.9%
+                - generic [ref=f11e550]: QTD
+                - generic [ref=f11e552]: +12.3%
+                - generic [ref=f11e554]: +10.1%
+                - generic [ref=f11e555]: FYTD
+                - generic [ref=f11e557]: +9.1%
+                - generic [ref=f11e559]: +8.4%
+                - generic [ref=f11e560]: 3 Yr
+                - generic [ref=f11e562]: +8.7%
+                - generic [ref=f11e564]: +7.9%
+                - generic [ref=f11e565]: 5 Yr
+                - generic [ref=f11e567]: +8.2%
+                - generic [ref=f11e569]: +7.5%
+                - generic [ref=f11e570]: 10 Yr
+              - generic [ref=f11e571]:
+                - generic [ref=f11e572]: Endowment (Net)
+                - generic [ref=f11e575]: Policy Benchmark
+          - generic [ref=f11e578]:
+            - generic [ref=f11e580]:
+              - generic [ref=f11e581]:
+                - generic [ref=f11e582]: FYTD High
+                - generic [ref=f11e583]: +106.5%
+                - generic [ref=f11e584]: Trivest China Focus
+              - generic [ref=f11e585]:
+                - generic [ref=f11e586]: FYTD Low
+                - generic [ref=f11e587]: −38.2%
+                - generic [ref=f11e588]: Vor Opportunities
+              - generic [ref=f11e589]:
+                - generic [ref=f11e590]: Top Volatility
+                - generic [ref=f11e591]: 46.85%
+                - generic [ref=f11e592]: Ribbit OB1 (Cayman)
+              - generic [ref=f11e593]:
+                - generic [ref=f11e594]: Median Return
+                - generic [ref=f11e595]: +9.05%
+                - generic [ref=f11e596]: of 70 active funds
+            - generic [ref=f11e597]:
+              - generic [ref=f11e598]:
+                - generic [ref=f11e599]: Top Sharpe Ratios
+                - generic [ref=f11e600]: ALOHA LIVE
+              - generic [ref=f11e601]:
+                - generic [ref=f11e603]:
+                  - generic [ref=f11e604]: Bayview MSR Opportunity
+                  - generic [ref=f11e605]: "11.71"
+                - generic [ref=f11e609]:
+                  - generic [ref=f11e610]: Juniperus Insurance
+                  - generic [ref=f11e611]: "5.20"
+                - generic [ref=f11e615]:
+                  - generic [ref=f11e616]: Deep Track Biotech
+                  - generic [ref=f11e617]: "5.15"
+                - generic [ref=f11e621]:
+                  - generic [ref=f11e622]: CPA Opportunity Offshore
+                  - generic [ref=f11e623]: "4.59"
+                - generic [ref=f11e627]:
+                  - generic [ref=f11e628]: Sessa Capital, L.P.
+                  - generic [ref=f11e629]: "3.62"
+      - separator [ref=f11e632]
+      - generic [ref=f11e633]:
+        - generic [ref=f11e634]:
+          - generic [ref=f11e635] [cursor=pointer]:
+            - generic [ref=f11e636]: ▼
+            - text: Top Performing Funds
+          - generic [ref=f11e637]: "FYTD NET · JUL 2025–JUL 2026 · SOURCE: ALOHA"
+        - table [ref=f11e640]:
+          - rowgroup [ref=f11e641]:
+            - row [ref=f11e642]:
+              - columnheader "#" [ref=f11e643]
+              - columnheader "Fund" [ref=f11e644]
+              - columnheader "Beta" [ref=f11e645]
+              - columnheader "NAV" [ref=f11e646]
+              - columnheader "% FAD" [ref=f11e647]
+              - columnheader "MTD" [ref=f11e648]
+              - columnheader "QTD" [ref=f11e649]
+              - columnheader "FYTD" [ref=f11e650]
+              - columnheader "5 YR" [ref=f11e651]
+              - columnheader "Volatility" [ref=f11e652]
+              - columnheader "Sharpe" [ref=f11e653]
+          - rowgroup [ref=f11e654]:
+            - row [ref=f11e655]:
+              - cell "1" [ref=f11e656]
+              - cell "Trivest Advisors (TAL) China Focus Fund 25% MSCI EM Hdg CHF · 50% T-Bill · 25% CSI 300" [ref=f11e657]:
+                - text: Trivest Advisors (TAL) China Focus Fund
+                - generic [ref=f11e658]: 25% MSCI EM Hdg CHF · 50% T-Bill · 25% CSI 300
+              - cell "0.44" [ref=f11e659]
+              - cell "$274.2M" [ref=f11e660]
+              - cell "1.87%" [ref=f11e661]
+              - cell "−13.49%" [ref=f11e662]
+              - cell "+14.06%" [ref=f11e663]
+              - cell "+106.51% +7.32%" [ref=f11e664]:
+                - text: +106.51%
+                - generic [ref=f11e665]: +7.32%
+              - cell "+21.30%" [ref=f11e666]
+              - cell "41.86%" [ref=f11e667]
+              - cell "2.54" [ref=f11e668]
+            - row [ref=f11e670]:
+              - cell "2" [ref=f11e671]
+              - cell "HHLR Fund, L.P. 25% MSCI Asia ex-JP · 75% MSCI EM Hdg CHF" [ref=f11e672]:
+                - text: HHLR Fund, L.P.
+                - generic [ref=f11e673]: 25% MSCI Asia ex-JP · 75% MSCI EM Hdg CHF
+              - cell "0.92" [ref=f11e674]
+              - cell "$30.6M" [ref=f11e675]
+              - cell "0.21%" [ref=f11e676]
+              - cell "+6.27%" [ref=f11e677]
+              - cell "+36.65%" [ref=f11e678]
+              - cell "+93.21% +7.72%" [ref=f11e679]:
+                - text: +93.21%
+                - generic [ref=f11e680]: +7.72%
+              - cell "+4.95%" [ref=f11e681]
+              - cell "34.23%" [ref=f11e682]
+              - cell "2.72" [ref=f11e683]
+            - row [ref=f11e685]:
+              - cell "3" [ref=f11e686]
+              - cell "Whale Rock Long Opportunities Fund Ltd 100% NASDAQ 100" [ref=f11e687]:
+                - text: Whale Rock Long Opportunities Fund Ltd
+                - generic [ref=f11e688]: 100% NASDAQ 100
+              - cell "1.23" [ref=f11e689]
+              - cell "$205.3M" [ref=f11e690]
+              - cell "1.40%" [ref=f11e691]
+              - cell "−18.80%" [ref=f11e692]
+              - cell "+12.05%" [ref=f11e693]
+              - cell "+91.25% +22.58%" [ref=f11e694]:
+                - text: +91.25%
+                - generic [ref=f11e695]: +22.58%
+              - cell "+17.20%" [ref=f11e696]
+              - cell "45.93%" [ref=f11e697]
+              - cell "1.99" [ref=f11e698]
+            - row [ref=f11e700]:
+              - cell "4" [ref=f11e701]
+              - cell "Deep Track Biotechnology Offshore, LTD. 70% R2000 HC Biotech · 30% 3-Mo T-Bill" [ref=f11e702]:
+                - text: Deep Track Biotechnology Offshore, LTD.
+                - generic [ref=f11e703]: 70% R2000 HC Biotech · 30% 3-Mo T-Bill
+              - cell "0.85" [ref=f11e704]
+              - cell "$182.3M" [ref=f11e705]
+              - cell "1.24%" [ref=f11e706]
+              - cell "−1.30%" [ref=f11e707]
+              - cell "+12.92%" [ref=f11e708]
+              - cell "+83.65% +59.44%" [ref=f11e709]:
+                - text: +83.65%
+                - generic [ref=f11e710]: +59.44%
+              - cell "+25.14%" [ref=f11e711]
+              - cell "16.24%" [ref=f11e712]
+              - cell "5.15" [ref=f11e713]
+            - row [ref=f11e715]:
+              - cell "5" [ref=f11e716]
+              - cell "Sessa Capital Special Opportunity Fund II 100% Russell 3000 TR" [ref=f11e717]:
+                - text: Sessa Capital Special Opportunity Fund II
+                - generic [ref=f11e718]: 100% Russell 3000 TR
+              - cell "1.02" [ref=f11e719]
+              - cell "$250.7M" [ref=f11e720]
+              - cell "1.71%" [ref=f11e721]
+              - cell "−0.70%" [ref=f11e722]
+              - cell "+20.56%" [ref=f11e723]
+              - cell "+52.74% +19.60%" [ref=f11e724]:
+                - text: +52.74%
+                - generic [ref=f11e725]: +19.60%
+              - cell "+20.65%" [ref=f11e726]
+              - cell "18.49%" [ref=f11e727]
+              - cell "2.85" [ref=f11e728]
+            - row [ref=f11e730]:
+              - cell "6" [ref=f11e731]
+              - cell "Sessa Capital, L.P. 60% Russell 3000 TR · 40% 3-Mo T-Bill" [ref=f11e732]:
+                - text: Sessa Capital, L.P.
+                - generic [ref=f11e733]: 60% Russell 3000 TR · 40% 3-Mo T-Bill
+              - cell "0.87" [ref=f11e734]
+              - cell "$303.6M" [ref=f11e735]
+              - cell "2.07%" [ref=f11e736]
+              - cell "+0.00%" [ref=f11e737]
+              - cell "+19.14%" [ref=f11e738]
+              - cell "+51.30% +13.31%" [ref=f11e739]:
+                - text: +51.30%
+                - generic [ref=f11e740]: +13.31%
+              - cell "+26.97%" [ref=f11e741]
+              - cell "14.18%" [ref=f11e742]
+              - cell "3.62" [ref=f11e743]
+            - row [ref=f11e745]:
+              - cell "7" [ref=f11e746]
+              - cell "Arrowstreet Global All Country Alpha Ext. 100% MSCI ACWI IMI" [ref=f11e747]:
+                - text: Arrowstreet Global All Country Alpha Ext.
+                - generic [ref=f11e748]: 100% MSCI ACWI IMI
+              - cell "0.98" [ref=f11e749]
+              - cell "$274.5M" [ref=f11e750]
+              - cell "1.87%" [ref=f11e751]
+              - cell "+2.58%" [ref=f11e752]
+              - cell "+8.51%" [ref=f11e753]
+              - cell "+34.11% +22.27%" [ref=f11e754]:
+                - text: +34.11%
+                - generic [ref=f11e755]: +22.27%
+              - cell "+17.88%" [ref=f11e756]
+              - cell "14.63%" [ref=f11e757]
+              - cell "2.33" [ref=f11e758]
+            - row [ref=f11e760]:
+              - cell "8" [ref=f11e761]
+              - cell "Fourth Sail Discovery Offshore Fund LP 67% MSCI LatAm · 33% MSCI Brazil" [ref=f11e762]:
+                - text: Fourth Sail Discovery Offshore Fund LP
+                - generic [ref=f11e763]: 67% MSCI LatAm · 33% MSCI Brazil
+              - cell "0.81" [ref=f11e764]
+              - cell "$46.1M" [ref=f11e765]
+              - cell "0.31%" [ref=f11e766]
+              - cell "+3.00%" [ref=f11e767]
+              - cell "−0.66%" [ref=f11e768]
+              - cell "+31.38% +45.12%" [ref=f11e769]:
+                - text: +31.38%
+                - generic [ref=f11e770]: +45.12%
+              - cell "+7.96%" [ref=f11e771]
+              - cell "12.74%" [ref=f11e772]
+              - cell "2.46" [ref=f11e773]
+            - row [ref=f11e775]:
+              - cell "9" [ref=f11e776]
+              - cell "Linden International Ltd. 65% US Agg Bond · 35% 3-Mo T-Bill" [ref=f11e777]:
+                - text: Linden International Ltd.
+                - generic [ref=f11e778]: 65% US Agg Bond · 35% 3-Mo T-Bill
+              - cell "0.34" [ref=f11e779]
+              - cell "$372.3M" [ref=f11e780]
+              - cell "2.54%" [ref=f11e781]
+              - cell "−1.35%" [ref=f11e782]
+              - cell "+3.38%" [ref=f11e783]
+              - cell "+24.95% +5.60%" [ref=f11e784]:
+                - text: +24.95%
+                - generic [ref=f11e785]: +5.60%
+              - cell "+12.98%" [ref=f11e786]
+              - cell "7.03%" [ref=f11e787]
+              - cell "3.55" [ref=f11e788]
+            - row [ref=f11e790]:
+              - cell "10" [ref=f11e791]
+              - cell "Woodline Spire Fund LP 100% S&P 500 TR" [ref=f11e792]:
+                - text: Woodline Spire Fund LP
+                - generic [ref=f11e793]: 100% S&P 500 TR
+              - cell "1.00" [ref=f11e794]
+              - cell "$252.2M" [ref=f11e795]
+              - cell "1.72%" [ref=f11e796]
+              - cell "−0.59%" [ref=f11e797]
+              - cell "+4.47%" [ref=f11e798]
+              - cell "+21.99% +19.56%" [ref=f11e799]:
+                - text: +21.99%
+                - generic [ref=f11e800]: +19.56%
+              - cell "—" [ref=f11e801]
+              - cell "13.49%" [ref=f11e802]
+              - cell "1.63" [ref=f11e803]
+      - separator [ref=f11e805]
+      - generic [ref=f11e806]:
+        - generic [ref=f11e807]:
+          - generic [ref=f11e808] [cursor=pointer]:
+            - generic [ref=f11e809]: ▼
+            - text: Bottom Performing Funds
+          - generic [ref=f11e810]: "FYTD NET · WATCH LIST · SOURCE: ALOHA"
+        - table [ref=f11e813]:
+          - rowgroup [ref=f11e814]:
+            - row [ref=f11e815]:
+              - columnheader "#" [ref=f11e816]
+              - columnheader "Fund" [ref=f11e817]
+              - columnheader "Beta" [ref=f11e818]
+              - columnheader "NAV" [ref=f11e819]
+              - columnheader "% FAD" [ref=f11e820]
+              - columnheader "MTD" [ref=f11e821]
+              - columnheader "QTD" [ref=f11e822]
+              - columnheader "FYTD" [ref=f11e823]
+              - columnheader "5 YR" [ref=f11e824]
+              - columnheader "Volatility" [ref=f11e825]
+              - columnheader "Sharpe" [ref=f11e826]
+          - rowgroup [ref=f11e827]:
+            - row [ref=f11e828]:
+              - cell "1" [ref=f11e829]
+              - cell "Vor Opportunities Fund Limited 80% MSCI Europe · 20% 3-Mo T-Bill" [ref=f11e830]:
+                - text: Vor Opportunities Fund Limited
+                - generic [ref=f11e831]: 80% MSCI Europe · 20% 3-Mo T-Bill
+              - cell "0.77" [ref=f11e832]
+              - cell "$37.0M" [ref=f11e833]
+              - cell "0.30%" [ref=f11e834]
+              - cell "+2.00%" [ref=f11e835]
+              - cell "+2.40%" [ref=f11e836]
+              - cell "−38.15% +9.77%" [ref=f11e837]:
+                - text: −38.15%
+                - generic [ref=f11e838]: +9.77%
+              - cell "−5.90%" [ref=f11e839]
+              - cell "19.60%" [ref=f11e840]
+              - cell "−1.95" [ref=f11e841]
+            - row [ref=f11e843]:
+              - cell "2" [ref=f11e844]
+              - cell "Ribbit OB1 (Cayman Feeder), Ltd. 140% CSI 300 (levered)" [ref=f11e845]:
+                - text: Ribbit OB1 (Cayman Feeder), Ltd.
+                - generic [ref=f11e846]: 140% CSI 300 (levered)
+              - cell "1.52" [ref=f11e847]
+              - cell "$3.6M" [ref=f11e848]
+              - cell "0.00%" [ref=f11e849]
+              - cell "+5.40%" [ref=f11e850]
+              - cell "+0.70%" [ref=f11e851]
+              - cell "−35.65% —" [ref=f11e852]:
+                - text: −35.65%
+                - generic [ref=f11e853]: —
+              - cell "—" [ref=f11e854]
+              - cell "46.85%" [ref=f11e855]
+              - cell "−0.76" [ref=f11e856]
+            - row [ref=f11e858]:
+              - cell "3" [ref=f11e859]
+              - cell "Encompass Capital Fund L.P. 100% 3-Mo T-Bill" [ref=f11e860]:
+                - text: Encompass Capital Fund L.P.
+                - generic [ref=f11e861]: 100% 3-Mo T-Bill
+              - cell "0.00" [ref=f11e862]
+              - cell "$71.1M" [ref=f11e863]
+              - cell "0.50%" [ref=f11e864]
+              - cell "+0.10%" [ref=f11e865]
+              - cell "−17.80%" [ref=f11e866]
+              - cell "−23.94% +4.00%" [ref=f11e867]:
+                - text: −23.94%
+                - generic [ref=f11e868]: +4.00%
+              - cell "+5.14%" [ref=f11e869]
+              - cell "33.36%" [ref=f11e870]
+              - cell "−0.72" [ref=f11e871]
+            - row [ref=f11e873]:
+              - cell "4" [ref=f11e874]
+              - cell "Zeno Investment Fund 100% MSCI World Small Cap" [ref=f11e875]:
+                - text: Zeno Investment Fund
+                - generic [ref=f11e876]: 100% MSCI World Small Cap
+              - cell "0.92" [ref=f11e877]
+              - cell "$0.9M" [ref=f11e878]
+              - cell "0.00%" [ref=f11e879]
+              - cell "+1.70%" [ref=f11e880]
+              - cell "+3.30%" [ref=f11e881]
+              - cell "−20.01% +22.73%" [ref=f11e882]:
+                - text: −20.01%
+                - generic [ref=f11e883]: +22.73%
+              - cell "−27.80%" [ref=f11e884]
+              - cell "35.70%" [ref=f11e885]
+              - cell "−0.56" [ref=f11e886]
+            - row [ref=f11e888]:
+              - cell "5" [ref=f11e889]
+              - cell "RA Capital Healthcare Fund 100% R2000 HC Biotech" [ref=f11e890]:
+                - text: RA Capital Healthcare Fund
+                - generic [ref=f11e891]: 100% R2000 HC Biotech
+              - cell "1.17" [ref=f11e892]
+              - cell "$0.3M" [ref=f11e893]
+              - cell "0.00%" [ref=f11e894]
+              - cell "+0.00%" [ref=f11e895]
+              - cell "+0.00%" [ref=f11e896]
+              - cell "−19.75% —" [ref=f11e897]:
+                - text: −19.75%
+                - generic [ref=f11e898]: —
+              - cell "−13.70%" [ref=f11e899]
+              - cell "18.07%" [ref=f11e900]
+              - cell "−1.09" [ref=f11e901]
+            - row [ref=f11e903]:
+              - cell "6" [ref=f11e904]
+              - cell "Teng Yue Partners Offshore Fund, L.P. 50% MSCI EM Hdg CHF · 50% 3-Mo T-Bill" [ref=f11e905]:
+                - text: Teng Yue Partners Offshore Fund, L.P.
+                - generic [ref=f11e906]: 50% MSCI EM Hdg CHF · 50% 3-Mo T-Bill
+              - cell "0.32" [ref=f11e907]
+              - cell "$19.9M" [ref=f11e908]
+              - cell "0.10%" [ref=f11e909]
+              - cell "+0.30%" [ref=f11e910]
+              - cell "−5.40%" [ref=f11e911]
+              - cell "−13.98% +1.91%" [ref=f11e912]:
+                - text: −13.98%
+                - generic [ref=f11e913]: +1.91%
+              - cell "−2.80%" [ref=f11e914]
+              - cell "11.58%" [ref=f11e915]
+              - cell "−1.21" [ref=f11e916]
+            - row [ref=f11e918]:
+              - cell "7" [ref=f11e919]
+              - cell "AKO European Long-only Fund Limited 100% MSCI Europe" [ref=f11e920]:
+                - text: AKO European Long-only Fund Limited
+                - generic [ref=f11e921]: 100% MSCI Europe
+              - cell "0.92" [ref=f11e922]
+              - cell "$159.4M" [ref=f11e923]
+              - cell "1.10%" [ref=f11e924]
+              - cell "+1.60%" [ref=f11e925]
+              - cell "+1.90%" [ref=f11e926]
+              - cell "−7.01% +23.24%" [ref=f11e927]:
+                - text: −7.01%
+                - generic [ref=f11e928]: +23.24%
+              - cell "+0.50%" [ref=f11e929]
+              - cell "15.43%" [ref=f11e930]
+              - cell "−0.45" [ref=f11e931]
+            - row [ref=f11e933]:
+              - cell "8" [ref=f11e934]
+              - cell "Golden China Fund 80% MSCI EM Hdg CHF · 20% 3-Mo T-Bill" [ref=f11e935]:
+                - text: Golden China Fund
+                - generic [ref=f11e936]: 80% MSCI EM Hdg CHF · 20% 3-Mo T-Bill
+              - cell "0.52" [ref=f11e937]
+              - cell "$321.0M" [ref=f11e938]
+              - cell "2.20%" [ref=f11e939]
+              - cell "+0.40%" [ref=f11e940]
+              - cell "+4.20%" [ref=f11e941]
+              - cell "−5.48% +0.19%" [ref=f11e942]:
+                - text: −5.48%
+                - generic [ref=f11e943]: +0.19%
+              - cell "+0.90%" [ref=f11e944]
+              - cell "17.24%" [ref=f11e945]
+              - cell "−0.32" [ref=f11e946]
+            - row [ref=f11e948]:
+              - cell "9" [ref=f11e949]
+              - cell "Nanook Energy Fund, LP 100% 3-Mo T-Bill" [ref=f11e950]:
+                - text: Nanook Energy Fund, LP
+                - generic [ref=f11e951]: 100% 3-Mo T-Bill
+              - cell "0.00" [ref=f11e952]
+              - cell "$49.1M" [ref=f11e953]
+              - cell "0.30%" [ref=f11e954]
+              - cell "+0.10%" [ref=f11e955]
+              - cell "+0.60%" [ref=f11e956]
+              - cell "−1.92% —" [ref=f11e957]:
+                - text: −1.92%
+                - generic [ref=f11e958]: —
+              - cell "—" [ref=f11e959]
+              - cell "6.44%" [ref=f11e960]
+              - cell "−0.30" [ref=f11e961]
+            - row [ref=f11e963]:
+              - cell "10" [ref=f11e964]
+              - cell "IVA LLC 100% MSCI World" [ref=f11e965]:
+                - text: IVA LLC
+                - generic [ref=f11e966]: 100% MSCI World
+              - cell "0.94" [ref=f11e967]
+              - cell "$0.0M" [ref=f11e968]
+              - cell "0.00%" [ref=f11e969]
+              - cell "+0.00%" [ref=f11e970]
+              - cell "+0.00%" [ref=f11e971]
+              - cell "−0.11% —" [ref=f11e972]:
+                - text: −0.11%
+                - generic [ref=f11e973]: —
+              - cell "−0.40%" [ref=f11e974]
+              - cell "5.09%" [ref=f11e975]
+              - cell "−0.02" [ref=f11e976]

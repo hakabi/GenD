@@ -33,9 +33,9 @@
 
 ## 2. The single most important open decision for whoever does AM-14/AM-15
 
-The plan's exit criteria (`aloha_mcp_uat_plan.md` §11.1) state: **"A confirmed S1 on user scoping (O4) is an automatic Fail regardless of every other result."**
+The plan's exit criteria (`01_Aloha_MCP_Test_Plan.md` §11.1) state: **"A confirmed S1 on user scoping (O4) is an automatic Fail regardless of every other result."**
 
-O4 (`get_user_info` never receives an identity, despite completed OAuth) is confirmed — for the **fourth** time, across Cursor, Antigravity, and Claude Code. But in [KS-1077 Claude Result.md](KS-1077%20Claude%20Result.md) I found the *consequence* is different from what the plan feared: `list_rating_details_by_user` **fails closed** (explicit "no identity" message, empty list) rather than serving one shared account's data to everyone. I classified this as **S2 (broken feature)**, not automatic S1 (data exposure), because no actual cross-user data was ever returned to anyone — but I explicitly flagged this as **my own judgment call, not a final answer**, since the S1/S2 distinction here determines the entire cycle's verdict.
+O4 (`get_user_info` never receives an identity, despite completed OAuth) is confirmed — for the **fourth** time, across Cursor, Antigravity, and Claude Code. But in [KS-1077 1st Test Result.md](KS-1077%20Claude%20Result.md) I found the *consequence* is different from what the plan feared: `list_rating_details_by_user` **fails closed** (explicit "no identity" message, empty list) rather than serving one shared account's data to everyone. I classified this as **S2 (broken feature)**, not automatic S1 (data exposure), because no actual cross-user data was ever returned to anyone — but I explicitly flagged this as **my own judgment call, not a final answer**, since the S1/S2 distinction here determines the entire cycle's verdict.
 
 **Whoever picks up AM-14 needs to explicitly confirm or overturn this classification before writing the verdict in AM-15.** Don't let it default to either answer by inertia — read KS-1077's "Why I did not fire a stop-and-escalate" section and make the call deliberately.
 
@@ -98,13 +98,13 @@ Every "first tester" ticket (KS-1075–1082, 8 of 15) has never had a second-cli
 - **`conceptia-aloha`'s OAuth token expires mid-session** — happened twice this session (once between KS-1076 and KS-1077's start, once mid-KS-1081). Symptom: `MCP server "conceptia-aloha" requires re-authorization (token expired)`. Fix: ask the user to run `claude` in an interactive terminal → `/mcp` → `conceptia-aloha` → Authenticate, then retry. This is itself indirect evidence for KS-1070/1080's "session persistence" open question — session lifetime is shorter than a multi-day testing cycle.
 - **Large tool responses auto-offload to disk.** When a tool result exceeds the harness's token limit, it's saved to `tool-results/*.txt` and only a pointer + size comes back into context. This is what made KS-1073/1078/1081's multi-hundred-KB and multi-MB payload testing safe to do live — use `Bash`/`grep`/`wc` on the saved file rather than trying to read it back in full.
 - **`atlassian-rovo` (Jira access) also disconnects and reconnects periodically**, independent of `conceptia-aloha`. If `getJiraIssue`/`editJiraIssue` calls fail with "no such tool," a `ToolSearch` for `select:mcp__atlassian-rovo__<toolname>` usually finds it again without needing user action.
-- **Fund 500** (Citadel Kensington Global Strategies Fund Ltd., source `solovis`) is the standing test fixture used throughout — matches the plan's own fixture list (`aloha_mcp_uat_plan.md` §4).
+- **Fund 500** (Citadel Kensington Global Strategies Fund Ltd., source `solovis`) is the standing test fixture used throughout — matches the plan's own fixture list (`01_Aloha_MCP_Test_Plan.md` §4).
 
 ---
 
 ## 7. Non-testing work also done this session
 
-- **`aloha_mcp_uat_tickets.md`** (`Aloha Server/Test Guide/`) updated with a full Draft-ID ↔ Jira-key mapping table, and every `AM-XX` cross-reference throughout the file annotated with its real `KS-XXXX` key.
+- **`01_Aloha_MCP_Test_Plan.md`** (`Aloha Server/Test Guide/`) updated with a full Draft-ID ↔ Jira-key mapping table, and every `AM-XX` cross-reference throughout the file annotated with its real `KS-XXXX` key.
 - **8 live Jira ticket descriptions** (KS-1070, 1071, 1075, 1076, 1079, 1080, 1083, 1084) had stale placeholder links like `[AM-12](.../browse/AM-12)` — pasted verbatim from the original draft file, pointing at a non-existent/wrong issue — corrected to point at the real tickets (e.g. `[KS-1081](.../browse/KS-1081)`). Confirmed via the update responses that all 8 now resolve correctly.
 
 ---
@@ -113,9 +113,9 @@ Every "first tester" ticket (KS-1075–1082, 8 of 15) has never had a second-cli
 
 All paths relative to `Aloha Server/`:
 
-- `Test Guide/aloha_mcp_uat_plan.md` — the QA plan (scope, fixtures, severity rubric, exit criteria)
-- `Test Guide/aloha_mcp_uat_tickets.md` — ticket drafts, now mapped to real Jira keys
-- `baseline/aloha-tool-inventory-2026-08-05.md`, `baseline/aloha-tool-inventory-2026-08-06.md` — prior tool catalog snapshots (Claude Code and Cursor respectively)
-- `Test Result/KS-1070 Cursor Result.md`, `KS-1071 Cursor Result.md` — Cursor's original results
-- `Test Result/KS-1070 through KS-1082 Claude Result.md` (13 files) — this session's results
+- `Test Guide/01_Aloha_MCP_Test_Plan.md` — the QA plan (scope, fixtures, severity rubric, exit criteria)
+- `Test Guide/01_Aloha_MCP_Test_Plan.md` — ticket drafts, now mapped to real Jira keys
+- `Test Guide/02_Aloha_MCP_Tool_Reference.md (§2)`, `Test Guide/02_Aloha_MCP_Tool_Reference.md (§2)` — prior tool catalog snapshots (Claude Code and Cursor respectively)
+- `Test Result/KS-1070 1st Test Result.md`, `KS-1071 1st Test Result.md` — Cursor's original results
+- `Test Result/KS-1070 through KS-1082 1st Test Result.md` (13 files) — this session's results
 - `Test Result/Claude Session Handoff.md` — this file

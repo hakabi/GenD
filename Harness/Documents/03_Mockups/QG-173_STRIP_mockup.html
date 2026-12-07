@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG-173 &mdash; The request collapses to a header strip</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1000px;margin:0 auto;padding:26px 20px 54px}
+  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .key{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+       background:var(--brand);color:#fff;padding:3px 9px;border-radius:var(--r)}
+  .id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;
+      background:var(--brand-subtle);color:var(--brand-text);padding:3px 9px;border-radius:var(--r)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:8px 0 4px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:26px 0 8px}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 12px}
+  b{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);
+        overflow:hidden;margin-top:10px}
+  .cap{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken)}
+  .cap.bad{color:var(--danger-fg);background:var(--danger-bg)}
+  .cap.good{color:var(--success);background:var(--success-bg)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td b{color:var(--text)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{font-size:13px;color:var(--text2);margin-bottom:4px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 13px;margin-top:12px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);margin-bottom:2px}
+  .note.warn{border-left-color:var(--warn-bd);background:var(--warn-bg)}
+  .ft{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  /* ---- app chrome ---- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .k{font-size:11px;font-weight:650;color:var(--brand-text)}
+  .sect{border:1px solid var(--border);border-radius:var(--r);margin:7px 13px;padding:7px 10px}
+  .lb{font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .strip{padding:10px 13px;border-bottom:1px solid var(--border)}
+  .r1{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .ttl{font-size:12.5px;font-weight:600}
+  .pr{font-size:9.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{font-size:9.5px;color:var(--muted);margin-top:3px}
+  .cnts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .ct{border:1px solid var(--border);border-radius:var(--r);padding:4px 9px;background:var(--sunken);min-width:74px}
+  .ct b{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .ct span{font-size:8.5px;color:var(--muted)}
+  .btn{border-radius:var(--r);padding:4px 10px;font-size:10.5px;display:inline-flex;align-items:center}
+  .bs{background:var(--raised);border:1px solid var(--border);color:var(--text2)}
+  .tg{display:inline-block;font-size:9px;padding:1px 6px;border-radius:var(--r);background:var(--brand-subtle);color:var(--brand-text)}
+  .strike{text-decoration:line-through;opacity:.55}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span class="key">QG-173</span><span class="id">STRIP</span></div>
+  <h1>The request collapses to a header strip</h1>
+  <p><b>Nine</b> stacked sections about the request become <b>one strip</b>, so the cases start at the top of the viewport instead of below
+  the fold. Nothing is lost &mdash; Info still holds every field.</p>
+
+  <div class="card">
+    <div class="cap bad">Today &mdash; the request fills the page above its own cases</div>
+    <div class="ui">
+      <div class="sect"><div class="lb">Test request</div><div style="font-size:10px;color:var(--text2);margin-top:3px">Project: aloha<br>Go to workbench-app.lab.gend.vn<br>Click on Risk tab<br>Verify the Total Risk table is displayed</div></div>
+      <div class="sect"><div class="lb">Request ID</div><div class="m" style="font-size:9.5px;color:var(--text2);margin-top:3px">adff95cd-a53c-4f0c-8081-ea9872013a11</div></div>
+      <div class="sect"><div class="lb">Request attributes</div><div style="font-size:10px;color:var(--text2);margin-top:3px">status &middot; request mode &middot; created time &middot; created by &middot; request source</div></div>
+      <div class="sect"><div class="lb">Linked test cases</div><div style="font-size:10px;color:var(--text2);margin-top:3px">1 &mdash; the cases, finally, four sections down</div></div>
+      <div class="sect"><div class="lb">Acceptance criteria</div><div style="font-size:10px;color:var(--text2);margin-top:3px">what the cases above are supposed to satisfy &mdash; QG-179 surfaces this beside them</div></div>
+      <div class="sect"><div class="lb">Next step</div><div style="font-size:10px;color:var(--text2);margin-top:3px">Request is still processing &mdash; watch Execution</div></div>
+      <div class="sect"><div class="lb">Direct test &middot; Lifecycle &middot; Request setup</div><div style="font-size:10px;color:var(--text2);margin-top:3px">three more sections, all below the cases</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cap good">After &mdash; one strip, then the cases</div>
+    <div class="ui">
+      <div class="strip">
+        <div class="r1"><span class="k">REQ-201</span>
+          <span class="ttl">Risk dashboard &mdash; Total Risk table &amp; download report</span>
+          <span style="color:var(--success);font-weight:650;font-size:10.5px">15 cases created</span>
+          <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:1px 6px;border-radius:var(--r);background:var(--warn-bg);color:var(--warn)">to_review &middot; 3</span>
+          <span style="margin-left:auto" class="btn bs">View prompt</span></div>
+        <div class="pr">Project: aloha Go to workbench-app.lab.gend.vn Click on Risk tab Verify the Total Risk table is displayed Verify the Download Report button is present and enabled&hellip;</div>
+        <div class="meta">nguyenhoangly103 &middot; 2h &middot; all cases inherit <b>risk / dashboard</b>
+          <span class="tg">fund:public</span> <span class="tg">env:lab</span></div>
+        <div class="cnts">
+          <div class="ct"><b>15</b><span>cases produced</span></div>
+          <div class="ct"><b style="color:var(--success)">9</b><span>passed</span></div>
+          <div class="ct"><b style="color:var(--danger)">3</b><span>failed</span></div>
+          <div class="ct"><b style="color:var(--muted)">3</b><span>never run</span></div>
+          <div class="ct"><b>6</b><span>categories covered</span></div>
+        </div>
+      </div>
+      <div style="padding:9px 13px;font-size:10px;color:var(--muted)">&darr; the grouped case list starts here &mdash; QG-174</div>
+    </div>
+  </div>
+
+  <h2>Where each count comes from</h2>
+  <table>
+  <thead><tr><th style="width:24%">Count</th><th style="width:32%">Derived from</th><th>Note</th></tr></thead>
+  <tr><td><b>Outcome</b></td><td><span class="mono">work_outcome</span></td><td><b>A finished string from the API</b>, computed on read by QG-141 &mdash; <span class="mono">13 cases created</span>. The strip <b>prints it verbatim</b> and never composes it. See <b>QG-178</b>: it is wrong at a count of one</td></tr>
+  <tr><td><b>cases produced</b></td><td><span class="mono">cases_count</span></td><td>The same field the Requests list shows in its Cases column &mdash; QG-141. Never recomputed here</td></tr>
+  <tr><td><b>passed</b></td><td>Last run outcome per case</td><td>Same source as the row status dot in QG-174</td></tr>
+  <tr><td><b>failed</b></td><td>Last run outcome per case</td><td>&nbsp;</td></tr>
+  <tr><td><b>never run</b></td><td>No run recorded</td><td>Shown as <span class="mono">&mdash;</span> in the Last run column of All cases today</td></tr>
+  <tr><td><b>categories covered</b></td><td>Distinct <span class="mono">category</span></td><td>Reads <b>1</b> until classification runs &mdash; see QG-175</td></tr>
+  <tr><td><b>Needs you</b></td><td><span class="mono">action_needed</span></td><td>An <b>ordered verdict</b> from QG-141, first match wins &mdash; <span class="mono">failing &middot; n</span>, <span class="mono">to_review &middot; n</span>, <span class="mono">fix_retry</span>, <span class="mono">none</span>. Printed verbatim, and <b>not rendered at all</b> when it reads <span class="mono">none</span></td></tr>
+  <tr><td class="strike">3 need a decision</td><td>&mdash;</td><td><b>Not built.</b> No proposed or accepted state exists on a Harness case. <b><span class="mono">action_needed</span> is not this</b>: it is one verdict for the whole request, not a tally of cases each awaiting a human choice</td></tr>
+  <tr><td class="strike">12 ready to create</td><td>&mdash;</td><td><b>Not built.</b> A request's cases are <b>already in the catalog</b> &mdash; they appear in All cases and carry run results. There is no pending state to be &ldquo;ready&rdquo; from</td></tr>
+  </table>
+
+  <h2>Rules</h2>
+  <ul>
+    <li><b>The strip sits above the tab bar, not in place of it.</b> Cases, Info, Execution and History render below it, untouched. Collapsing the request does not collapse its navigation.</li>
+    <li><b>The counts must equal the list.</b> Cases produced equals the number of rows rendered below, collapsed groups included.</li>
+    <li><b>One Outcome, not two.</b> The strip prints <span class="mono">work_outcome</span> exactly as the API returns it, which is the same string the Requests list prints. Not a second implementation that can drift.</li>
+    <li><b>Needs-you is printed the same way.</b> <span class="mono">action_needed</span> renders as a pill beside the Outcome &mdash; and <b>disappears entirely at <span class="mono">none</span></b>. A request that needs nobody should say nothing, not say &ldquo;none&rdquo;.</li>
+    <li><b>The prompt is one line.</b> Clamped, never wrapped. <b>View prompt</b> expands it in full, untruncated.</li>
+    <li><b>Inherited labels are stated once.</b> Every case from one request carries the same <span class="mono">feature</span> and <span class="mono">labels[]</span>; the strip says it, the rows do not repeat it.</li>
+    <li>Age follows the QG-166 rule &mdash; counted from the last state change, not from creation.</li>
+  </ul>
+
+  <div class="note" style="border-left-color:var(--success)"><b class="h">Why <span class="mono">action_needed</span> is here and the D1 counts are not</b>
+  Measured on lab, 4 September, across 60 requests: <span class="mono">none</span> on 51 rows, <span class="mono">failing &middot; 1</span> on 5,
+  <span class="mono">to_review &middot; 1</span> on 4. Every <span class="mono">to_review</span> row is <span class="mono">awaiting_review</span>;
+  every <span class="mono">failing</span> row is <span class="mono">failed</span>. That is a <b>request-level</b> verdict and it belongs on the strip.
+  <br><br>D1's <i>3 need a decision</i> meant three <b>cases</b> each flagged <i>Duplicate</i>, <i>Similar 91%</i> or <i>Extends</i> and each awaiting a
+  human choice. One string per request cannot be decomposed into that, and the per-case state it counts does not exist.</div>
+
+  <div class="note warn"><b class="h">What the strip deliberately does not carry</b>
+  The request ID, request mode, request source and the Next step block stay on <b>Info</b>. The strip answers
+  <i>which request is this, and what did it produce</i> &mdash; nothing else. Every field added here is a line
+  pushing the cases back below the fold.</div>
+
+  <div class="ft">Mockup for <b>QG-173</b>, under epic QG-171 &middot; Business Analyst, 3 September 2026 &middot; <b>revised 4 September</b> against the shipped QG-141, QG-164 and QG-165 &middot; renders in both themes.</div>
+</div>
+</body>
+</html>

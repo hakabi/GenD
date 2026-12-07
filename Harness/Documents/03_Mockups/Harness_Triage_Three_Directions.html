@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage &mdash; four directions</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC; --brand-bd:#4C9AFF;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --hover:#EBECF0; --selected:#DEEBFF;
+    --text:#172B4D; --text-bold:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6; --border-strong:#C1C7D0;
+    --success:#006644; --success-bg:#E3FCEF; --success-solid:#36B37E;
+    --danger:#BF2600; --danger-bg:#FFEBE6; --danger-solid:#DE350B;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47; --warn-solid:#FFAB00;
+    --purple:#403294; --purple-bg:#EAE6FF; --purple-bd:#998DD9;
+    --neutral-solid:#A5ADBA;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14); --shadow-lg:0 4px 12px rgba(9,30,66,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF; --brand-bd:#0C66E4;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --hover:#2C333A; --selected:#1C2B41;
+      --text:#B6C2CF; --text-bold:#DEE4EA; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A; --border-strong:#454F59;
+      --success:#7EE2B8; --success-bg:#1C3329; --success-solid:#2ABB7F;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-solid:#F87168;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04; --warn-solid:#E2B203;
+      --purple:#9F8FEF; --purple-bg:#2B273F; --purple-bd:#5E4DB2;
+      --neutral-solid:#738496;
+      --shadow:none; --shadow-lg:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF; --brand-bd:#0C66E4;
+    --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+    --hover:#2C333A; --selected:#1C2B41;
+    --text:#B6C2CF; --text-bold:#DEE4EA; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+    --border:#38414A; --border-strong:#454F59;
+    --success:#7EE2B8; --success-bg:#1C3329; --success-solid:#2ABB7F;
+    --danger:#FD9891; --danger-bg:#42221F; --danger-solid:#F87168;
+    --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04; --warn-solid:#E2B203;
+    --purple:#9F8FEF; --purple-bg:#2B273F; --purple-bd:#5E4DB2;
+    --neutral-solid:#738496;
+    --shadow:none; --shadow-lg:none;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+  .pin{display:inline-grid;place-items:center;min-width:19px;height:15px;padding:0 3px;border-radius:8px;
+       background:#DE350B;color:#FFFFFF;font-size:8.5px;font-weight:800;line-height:1;
+       margin-right:5px;vertical-align:middle;flex:none;
+       font-family:-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+  .pinL{display:inline-grid;place-items:center;min-width:29px;height:23px;padding:0 5px;border-radius:12px;
+        background:#DE350B;color:#FFFFFF;font-size:11px;font-weight:800;line-height:1;flex:none;
+        font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+
+  .doc{max-width:1500px;margin:0 auto;padding:26px 22px 70px}
+  .doc h1{font-size:22px;font-weight:600;letter-spacing:-.016em;margin:0 0 4px}
+  .doc .sub{font-size:13.5px;color:var(--text2);margin:0 0 16px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+        padding:10px 14px;margin:0 0 18px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .note b.h{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+  .note.warnn{border-left-color:var(--warn-solid);background:var(--warn-bg)}
+  .note.warnn b.h{color:var(--warn)}
+
+  .dirhead{display:flex;align-items:center;gap:12px;margin:44px 0 6px;padding-top:20px;
+           border-top:3px solid var(--border);flex-wrap:wrap}
+  .dirtag{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+          background:var(--brand);color:#fff;font-size:15px;font-weight:800;flex:none}
+  .dirhead h2{font-size:19px;font-weight:600;margin:0;letter-spacing:-.014em}
+  .dirhead .cost{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+                 padding:3px 10px;border-radius:var(--r)}
+  .cost.lo{background:var(--success-bg);color:var(--success)}
+  .cost.md{background:var(--brand-subtle);color:var(--brand-text)}
+  .cost.hi{background:var(--warn-bg);color:var(--warn)}
+  .why{font-size:13px;color:var(--text2);margin:0 0 12px;max-width:100ch}
+  .why b{color:var(--text)}
+
+  .themebar{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;
+            padding:9px 0 11px;background:var(--surface);margin-bottom:6px;flex-wrap:wrap}
+  .tbtn{padding:5px 13px;font-size:12px;border-radius:var(--r);border:1px solid var(--border);
+        background:var(--raised);color:var(--text2);cursor:pointer}
+  .tbtn.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .doc .ft{margin-top:38px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+
+  .zh{display:flex;align-items:baseline;gap:9px;font-size:11px;font-weight:700;letter-spacing:.07em;
+      text-transform:uppercase;color:var(--brand-text);margin:20px 0 2px}
+  .zh span{letter-spacing:0;text-transform:none;font-weight:400;font-size:12.5px;color:var(--text2)}
+  .anno{border:1px solid var(--border);border-radius:5px;background:var(--raised);
+        padding:12px 15px 2px;margin-top:10px;box-shadow:var(--shadow)}
+  .ah{display:flex;align-items:center;gap:9px;padding-bottom:9px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .ah .nm{font-size:14.5px;font-weight:600;color:var(--text-bold);letter-spacing:-.01em}
+  .ah .where{margin-left:auto;font-size:10.5px;color:var(--muted);text-align:right;
+             font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+       padding:2px 8px;border-radius:var(--r)}
+  .tag.exists{background:var(--success-bg);color:var(--success)}
+  .tag.newc{background:var(--brand-subtle);color:var(--brand-text)}
+  .tag.blocked{background:var(--warn-bg);color:var(--warn)}
+  .tag.same{background:var(--sunken);color:var(--muted);border:1px solid var(--border)}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:2px 26px;padding:11px 0 2px}
+  .fld{padding-bottom:9px}
+  .fld .lb{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+           margin-bottom:2px}
+  .fld p{margin:0;font-size:12.5px;color:var(--text2)}
+  .fld p b{color:var(--text)}
+  .ev{border-left:3px solid var(--border-strong);background:var(--sunken);border-radius:var(--r);
+      padding:9px 12px;margin:0 0 12px;font-size:12px;color:var(--text2)}
+  .ev b.h{display:block;color:var(--text);font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+          margin-bottom:3px}
+  .ev.good{border-left-color:var(--success-solid)}
+  .ev.warnc{border-left-color:var(--warn-solid);background:var(--warn-bg)}
+  .ev.warnc b.h{color:var(--warn)}
+
+  .verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px;font-size:12.5px}
+  .verdict div b{display:block;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+                 margin-bottom:3px}
+  .verdict div p{margin:0;color:var(--text2)}
+
+  table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  table.cmp th,table.cmp td{text-align:left;padding:9px 12px 9px 0;vertical-align:top;
+       border-bottom:1px solid var(--border);color:var(--text2)}
+  table.cmp th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  table.cmp td b{color:var(--text)}
+  table.cmp td.win{color:var(--success);font-weight:600}
+
+  /* ---------- the product ---------- */
+  .app{display:grid;grid-template-columns:212px 1fr;border:1px solid var(--border-strong);
+       border-radius:5px;overflow:hidden;background:var(--raised);box-shadow:var(--shadow-lg)}
+  .side{background:var(--nav);border-right:1px solid var(--border);display:flex;flex-direction:column}
+  .brand{padding:13px 15px 11px;border-bottom:1px solid var(--border)}
+  .brand .n{font-size:14.5px;font-weight:600;color:var(--text-bold)}
+  .brand .n em{font-style:normal;color:var(--brand-text)}
+  .brand .t{font-size:10px;color:var(--muted);margin-top:1px}
+  .nav{padding:8px 0;flex:1}
+  .nav a,.nav .grp{display:flex;align-items:center;gap:9px;padding:6px 15px;font-size:12.5px;
+       color:var(--text2);text-decoration:none;cursor:default}
+  .nav .grp{color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+       margin-top:6px}
+  .nav .grp .cv{margin-left:auto;font-size:8px;color:var(--disabled)}
+  .nav a.sub{padding-left:30px}
+  .nav a.sub.on{background:var(--selected);color:var(--brand-text);font-weight:600;
+       box-shadow:inset 3px 0 0 var(--brand)}
+  .nav a .ct{margin-left:auto;font-size:10.5px;color:var(--muted);
+       font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .nav a.sub.on .ct{color:var(--brand-text)}
+  .sfoot{border-top:1px solid var(--border);padding:10px 15px;font-size:11px;color:var(--muted)}
+  .sfoot .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+  .sel{width:100%;background:var(--input);border:1px solid var(--border);border-radius:var(--r);
+       padding:4px 8px;font-size:11.5px;color:var(--text2)}
+  .who{display:flex;align-items:center;gap:8px;padding:9px 15px;border-top:1px solid var(--border);font-size:11px;color:var(--text2)}
+  .av{width:21px;height:21px;border-radius:50%;background:var(--brand-subtle);color:var(--brand-text);
+      display:grid;place-items:center;font-size:9.5px;font-weight:700;flex:none}
+
+  .main{display:flex;flex-direction:column;min-width:0;background:var(--surface)}
+  .phead{display:flex;align-items:center;gap:12px;padding:13px 20px 0;background:var(--raised)}
+  .phead h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.014em;color:var(--text-bold)}
+  .phead .tot{font-size:11.5px;color:var(--muted);font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .phead .sp{margin-left:auto}
+  .tabs{display:flex;gap:2px;padding:10px 20px 0;background:var(--raised);
+        border-bottom:2px solid var(--border);margin-top:9px}
+  .tab{padding:7px 13px 8px;font-size:12.5px;color:var(--text2);border-bottom:2px solid transparent;
+       margin-bottom:-2px;display:flex;align-items:center;gap:7px;cursor:default}
+  .tab.on{color:var(--brand-text);border-bottom-color:var(--brand);font-weight:600}
+  .tab .b{font-size:10px;padding:0 6px;border-radius:var(--r);background:var(--sunken);
+       color:var(--muted);font-family:"Fira Code",ui-monospace,Consolas,monospace;border:1px solid var(--border)}
+  .tab.on .b{background:var(--brand-subtle);color:var(--brand-text);border-color:var(--brand-subtle)}
+  .tab .b.hot{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-bg)}
+
+  .fbar{display:flex;gap:8px;align-items:center;padding:10px 20px;background:var(--raised);
+        border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .inp{background:var(--input);border:1px solid var(--border);border-radius:var(--r);
+       padding:5px 10px;font-size:12px;color:var(--muted);min-width:230px;display:inline-flex;align-items:center}
+  .chip{background:var(--input);border:1px solid var(--border);border-radius:var(--r);
+        padding:5px 10px;font-size:12px;color:var(--text2);display:inline-flex;align-items:center;gap:6px}
+  .chip .cv{font-size:8px;color:var(--disabled)}
+  .chip.on{border-color:var(--brand);background:var(--brand-subtle);color:var(--brand-text);font-weight:600}
+  .btn{padding:5px 12px;font-size:12px;border-radius:var(--r);border:1px solid var(--border);
+       background:var(--input);color:var(--text2);display:inline-flex;align-items:center;gap:6px;cursor:default}
+  .btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .btn.sm{padding:3px 9px;font-size:11px}
+  .btn.qt{background:transparent;border-color:transparent;color:var(--brand-text);font-weight:600}
+  .kbd{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:2px;
+       border:1px solid var(--border-strong);background:var(--input);color:var(--muted);
+       font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:9.5px;font-weight:700}
+
+  .body{flex:1;background:var(--surface)}
+  .strip{background:var(--raised);border-bottom:1px solid var(--border);padding:12px 20px 13px}
+  .strip .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .strip .big{font-size:17px;font-weight:600;color:var(--text-bold);
+       font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .strip .cap{font-size:12.5px;color:var(--text2)}
+  .strip .sp{margin-left:auto}
+  .meter{display:flex;height:8px;border-radius:2px;overflow:hidden;margin:9px 0 7px;background:var(--border)}
+  .meter i{display:block;height:100%}
+  .lgd{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--text2);align-items:center}
+  .lgd span{display:inline-flex;align-items:center;gap:6px}
+  .lgd b{color:var(--text);font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .sw{width:9px;height:9px;border-radius:2px;flex:none}
+
+  .gh{display:flex;align-items:center;gap:10px;padding:8px 20px;background:var(--sunken);
+      border-bottom:1px solid var(--border);border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+  .gh b{font-size:12.5px;color:var(--text);font-weight:600}
+  .gh .cv{font-size:8px;color:var(--muted);width:9px}
+  .gh .sp{margin-left:auto}
+
+  .rows{background:var(--raised)}
+  .r{display:grid;grid-template-columns:26px 1fr 196px 138px;gap:14px;padding:11px 20px 12px;
+     align-items:start;border-bottom:1px solid var(--border)}
+  .r.on{background:var(--selected)}
+  .r input{margin-top:3px}
+  .nm{font-size:13px;font-weight:600;color:var(--text-bold);line-height:1.4;display:block}
+  .wy{font-size:12px;color:var(--text2);line-height:1.45;margin-top:3px;display:block;max-width:92ch}
+  .wy b{color:var(--text)}
+  .should{font-size:12px;color:var(--brand-text);line-height:1.45;margin-top:5px;display:block;max-width:92ch;
+          padding-left:9px;border-left:2px solid var(--brand-bd)}
+  .should b{color:var(--brand-text)}
+  .acfmt{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+         padding:1px 6px;border-radius:var(--r);background:var(--brand-subtle);color:var(--brand-text)}
+  .acfmt.simple{background:var(--warn-bg);color:var(--warn)}
+  .qac{font-size:14.5px;line-height:1.6;color:var(--brand-text);border-left:3px solid var(--brand-bd);
+       background:var(--brand-subtle);border-radius:var(--r);padding:12px 15px;margin-bottom:12px}
+  .qac b{color:var(--brand-text)}
+  .qac dl{display:grid;grid-template-columns:52px 1fr;gap:3px 10px;margin:5px 0 0}
+  .qac dt{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;padding-top:3px}
+  .qac dd{margin:0}
+  .mt{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .tg{font-size:10.5px;padding:1px 7px;border-radius:var(--r);background:var(--sunken);
+      color:var(--text2);border:1px solid var(--border)}
+  .tg.id{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:10px}
+  .tg.un{border-style:dashed;color:var(--disabled)}
+
+  .pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r);
+        letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+  .p-fail{background:var(--danger-bg);color:var(--danger)}
+  .p-pass{background:var(--success-bg);color:var(--success)}
+  .p-flaky{background:var(--warn-bg);color:var(--warn)}
+
+  .sug{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:3px 9px;border-radius:var(--r);
+       background:var(--warn-bg);color:var(--warn);border:1px dashed var(--warn-bd);font-weight:600;
+       white-space:nowrap}
+  .sug .ai{font-size:9px;letter-spacing:.06em;opacity:.8}
+  .sugact{margin-top:5px;display:flex;gap:6px}
+  .lab{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:3px 9px;border-radius:var(--r);
+       background:var(--sunken);color:var(--text2);border:1px solid var(--border);white-space:nowrap}
+
+  .trend{display:inline-flex;gap:2.5px;vertical-align:middle;margin-top:5px}
+  .trend i{width:6px;height:13px;border-radius:1px;display:block;background:var(--danger-solid)}
+  .trend i.g{background:var(--success-solid)}
+  .trend i.n{background:var(--border)}
+  .age{font-size:11px;color:var(--muted);display:block;margin-top:4px;
+       font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .bulk{display:flex;align-items:center;gap:10px;padding:9px 20px;background:var(--brand-subtle);
+        border-bottom:1px solid var(--brand-bd);font-size:12.5px;color:var(--brand-text);font-weight:600}
+  .bulk .sp{margin-left:auto}
+  .bulk .btn{background:var(--raised);border-color:var(--border);color:var(--text2);font-weight:400}
+
+  /* ---- B : focus queue ---- */
+  .qprog{display:flex;align-items:center;gap:12px;padding:11px 24px;background:var(--raised);
+         border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .qprog .n{font-size:13px;font-weight:600;color:var(--text-bold);
+            font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .qprog .track{flex:1;min-width:120px;height:6px;border-radius:3px;background:var(--border);overflow:hidden}
+  .qprog .track i{display:block;height:100%;width:11.5%;background:var(--brand)}
+  .qprog .sp{margin-left:auto}
+  .qwrap{display:grid;grid-template-columns:1fr 258px;background:var(--raised)}
+  .qcase{padding:24px 28px 20px;border-right:1px solid var(--border);min-width:0}
+  .qcase .fea{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  .qcase h4{margin:5px 0 12px;font-size:22px;font-weight:600;letter-spacing:-.018em;color:var(--text-bold);
+            line-height:1.3}
+  .qwhy{font-size:15px;line-height:1.62;color:var(--text2);border-left:3px solid var(--danger-solid);
+        background:var(--danger-bg);border-radius:var(--r);padding:13px 16px;margin-bottom:18px}
+  .qwhy b{color:var(--danger)}
+  .qsteps{margin-bottom:6px}
+  .qstep{display:grid;grid-template-columns:18px 42px 1fr;gap:10px;padding:6px 0;font-size:12.5px;
+         color:var(--muted);align-items:center;border-bottom:1px solid var(--border)}
+  .qstep .ty{font-size:9.5px;font-weight:700}
+  .qstep.ok{color:var(--text2)} .qstep.ok .ty{color:var(--success)}
+  .qstep.bad{color:var(--danger);font-weight:600;background:var(--danger-bg);
+             margin:0 -28px;padding:7px 28px}
+  .qstep.bad .ty{color:var(--danger)}
+  .qdec{padding:16px 28px 22px;background:var(--sunken);border-top:1px solid var(--border);
+        grid-column:1/-1}
+  .qdec .lb{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+            margin-bottom:9px;display:flex;align-items:center}
+  .qbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .qb{flex:1;min-width:150px;border:1px solid var(--border-strong);border-radius:4px;background:var(--raised);
+      padding:11px 14px;display:flex;flex-direction:column;gap:3px;cursor:default}
+  .qb .t{font-size:13.5px;font-weight:600;color:var(--text-bold);display:flex;align-items:center;gap:8px}
+  .qb .d{font-size:11px;color:var(--muted)}
+  .qb.rec{border-color:var(--brand);border-width:2px;background:var(--brand-subtle);padding:10px 13px}
+  .qb.rec .t{color:var(--brand-text)}
+  .qb.rec .d{color:var(--brand-text);opacity:.85}
+  .qb.skip{flex:0 0 120px;min-width:120px;background:var(--input)}
+  .qb.skip .t{color:var(--text2);font-weight:500}
+  .qside{padding:20px 18px}
+  .qside .sec{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+              margin:0 0 8px;display:flex;align-items:center}
+  .qsim{border:1px solid var(--warn-bd);background:var(--warn-bg);border-radius:4px;padding:11px 13px;
+        margin-bottom:20px}
+  .qsim .t{font-size:12.5px;font-weight:600;color:var(--warn);margin-bottom:3px}
+  .qsim .d{font-size:11.5px;color:var(--warn);opacity:.9;margin-bottom:8px;line-height:1.45}
+  .qdone{font-size:12px;color:var(--text2);line-height:1.8}
+  .qdone .l{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid var(--border)}
+  .qdone .l span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+  .qfoot{display:flex;align-items:center;gap:14px;padding:9px 24px;background:var(--raised);
+         border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+
+  /* ---- C : split workbench ---- */
+  .cwrap{display:grid;grid-template-columns:330px 1fr;background:var(--raised);min-height:520px}
+  .clist{border-right:1px solid var(--border);display:flex;flex-direction:column;min-width:0}
+  .clisthd{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--sunken);
+           border-bottom:1px solid var(--border);font-size:11px;color:var(--muted)}
+  .clisthd b{color:var(--text);font-size:11.5px}
+  .clisthd .sp{margin-left:auto}
+  .ci{padding:10px 14px;border-bottom:1px solid var(--border);cursor:default;display:block}
+  .ci.on{background:var(--selected);box-shadow:inset 3px 0 0 var(--brand)}
+  .ci .t{font-size:12.5px;font-weight:600;color:var(--text-bold);line-height:1.35;
+         display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ci .w{font-size:11px;color:var(--muted);line-height:1.4;margin-top:3px;
+         display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ci .f{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:10px;color:var(--muted)}
+  .dot{width:7px;height:7px;border-radius:50%;flex:none}
+  .cdet{padding:0;min-width:0;display:flex;flex-direction:column}
+  .cdhd{padding:14px 20px 0}
+  .cdhd h4{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:-.012em;color:var(--text-bold);line-height:1.35}
+  .cdhd .mt2{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .cdec{margin:13px 20px 0;border:1px solid var(--brand-bd);background:var(--brand-subtle);
+        border-radius:4px;padding:12px 15px}
+  .cdec .lb{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+            color:var(--brand-text);margin-bottom:8px;display:flex;align-items:center}
+  .cdec .row2{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .cdtabs{display:flex;gap:2px;padding:14px 20px 0;border-bottom:2px solid var(--border);margin-top:14px}
+  .cdbody{padding:15px 20px 20px;flex:1}
+  .sec{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+       margin:0 0 7px;display:flex;align-items:center}
+  .step{display:grid;grid-template-columns:18px 40px 1fr;gap:9px;padding:6px 0;
+        border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text2);align-items:start}
+  .step .no{color:var(--disabled);font-size:11px;font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .step .ty{font-size:9.5px;font-weight:700;color:var(--muted)}
+  .step.chk .ty{color:var(--success)}
+  .step.fail{background:var(--danger-bg);margin:0 -20px;padding:7px 20px}
+  .step.fail .ty{color:var(--danger)}
+  .fold{border:1px solid var(--border);border-radius:var(--r);background:var(--sunken);
+        padding:8px 12px;font-size:11.5px;color:var(--muted);margin-top:14px;
+        display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fold .cv{font-size:8px}
+
+  /* ---- D : kanban board ---- */
+  .kbar{display:flex;align-items:center;gap:10px;padding:9px 20px;background:var(--raised);
+        border-bottom:1px solid var(--border);font-size:12px;color:var(--text2);flex-wrap:wrap}
+  .kbar .sp{margin-left:auto}
+  .kb{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sunken);min-height:470px}
+  .kcol{border-right:1px solid var(--border);min-width:0;display:flex;flex-direction:column}
+  .kcol:last-child{border-right:0}
+  .kch{padding:9px 12px 10px;background:var(--raised);border-bottom:1px solid var(--border)}
+  .kch .row1{display:flex;align-items:baseline;gap:8px}
+  .kch .t{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text2)}
+  .kch .n{font-size:17px;font-weight:600;color:var(--text-bold);margin-left:auto;
+          font-family:"Fira Code",ui-monospace,Consolas,monospace}
+  .kch .d{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .kch .rule{height:3px;border-radius:2px;margin-top:8px;background:var(--neutral-solid)}
+  .kch.bug .t{color:var(--danger)} .kch.bug .rule{background:var(--danger-solid)}
+  .kch.scr .t{color:var(--warn)} .kch.scr .rule{background:var(--warn-solid)}
+  .kch.una .t{color:var(--purple)} .kch.una .rule{background:var(--purple-bd)}
+  .kcards{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .kc{background:var(--raised);border:1px solid var(--border);border-radius:4px;padding:9px 11px;
+      box-shadow:var(--shadow);cursor:default}
+  .kc .t{font-size:11.5px;font-weight:600;color:var(--text-bold);line-height:1.35;
+         display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .kc .w{font-size:10px;color:var(--muted);line-height:1.4;margin-top:4px;
+         display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .kc .f{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:9.5px;color:var(--muted)}
+  .kc.ghost{border-style:dashed;border-color:var(--brand-bd);background:transparent;box-shadow:none}
+  .kc.ghost .t{color:var(--text2)}
+  .kc.drag{border:2px solid var(--brand);box-shadow:var(--shadow-lg);transform:rotate(-1.4deg)}
+  .kmore{text-align:center;font-size:10.5px;color:var(--muted);padding:7px 0 3px}
+  .kconf{padding:8px 10px;border-top:1px solid var(--border);background:var(--brand-subtle);
+         display:flex;align-items:center;gap:8px;font-size:11px;color:var(--brand-text);font-weight:600}
+  .kdrop{border:2px dashed var(--brand-bd);border-radius:4px;background:var(--brand-subtle);
+         padding:14px 10px;text-align:center;font-size:10.5px;color:var(--brand-text);font-weight:600}
+
+  @media (max-width:1000px){
+    .app{grid-template-columns:1fr}
+    .side{display:none}
+    .kb{grid-template-columns:1fr 1fr}
+    .r{grid-template-columns:26px 1fr}
+    .r>*:nth-child(n+3){grid-column:2;margin-top:6px}
+    .qwrap,.cwrap{grid-template-columns:1fr}
+    .qcase{border-right:0;border-bottom:1px solid var(--border)}
+    .clist{border-right:0;border-bottom:1px solid var(--border)}
+    .fields,.verdict{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<div class="themebar">
+  <button class="tbtn on" id="b-light" onclick="setT('light')">Day</button>
+  <button class="tbtn" id="b-dark" onclick="setT('dark')">Night</button>
+  <button class="tbtn" id="b-sys" onclick="setT('system')">System</button>
+  <span style="font-size:11.5px;color:var(--muted);margin-left:6px">Shipped Harness tokens &mdash; 3px radius, no shadows in Night, OS system font.</span>
+</div>
+
+<h1>Triage &mdash; four directions</h1>
+<p class="sub">One page, four ways to build it. All four do the same job &mdash; put a reason on a failing case
+&mdash; and differ in <b>what the unit of work is</b>: a row, a case, a selection, or a card.
+Catalog and Runs are out of scope here.</p>
+
+<div class="note">
+  <b class="h">How to read this</b>
+  <b>A</b> is the direction already agreed &mdash; carried over unchanged, pins <span class="m">A1&ndash;A15</span>.
+  <b>B</b>, <b>C</b> and <b>D</b> are new, pinned <span class="m">B1&ndash;B10</span>,
+  <span class="m">C1&ndash;C10</span> and <span class="m">D1&ndash;D10</span>.
+  A red number marks a change from what ships today; each is written up under its screen.
+  Comparison and recommendation are at the end.
+</div>
+
+<div class="note warnn">
+  <b class="h">One assumption is carrying weight &mdash; and it is unverified</b>
+  Direction <b>B</b> is built for someone sitting down to clear a long backlog. Nobody has confirmed that is how
+  triage happens, because <b>triage is not happening at all</b> &mdash; 331 of 333 cases are unlabeled and two labels
+  have been applied in the catalog's lifetime. If the real pattern is <i>a few cases, reactively, when one blocks
+  somebody</i>, B is over-built and C is the safer answer. <b>This is the single question worth answering before
+  choosing.</b>
+</div>
+
+<div class="note">
+  <b class="h">The numbers all three are designed against</b>
+  Measured live, 16 Sep 2026: <b>105 failing</b> &middot; <b>104 unlabeled</b> of them &middot;
+  <span class="m">agent_guess</span> populated on <b>50/50</b> runs and shown nowhere &middot;
+  <span class="m">failure_summary</span> populated on <b>50/50</b> &middot;
+  <span class="m">recent_trend</span> <span class="m">[]</span> on all 333 &middot;
+  <span class="m">failed_step</span> <b>0/50</b>.
+</div>
+
+
+<!-- ==================================================================== A -->
+<div class="dirhead">
+  <span class="dirtag">A</span>
+  <h2>Annotated list</h2>
+  <span style="font-size:12.5px;color:var(--muted)">&mdash; agreed 16 Sep, carried over unchanged</span>
+  <span class="cost md">Medium change</span>
+</div>
+<p class="why"><b>The unit of work is a row.</b> One full-width list; every row carries why it failed and a pre-filled
+label to accept or change. You read down the page and decide as you go. No detail pane, no mode switch.</p>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="n">QOps <em>Harness</em></div><div class="t">Web UI for test ops</div></div>
+    <nav class="nav">
+      <a>Requests</a>
+      <div class="grp">Test cases<span class="cv">&#9660;</span></div>
+      <a class="sub on">Triage<span class="ct">105</span></a>
+      <a class="sub">Catalog<span class="ct">333</span></a>
+      <a class="sub">Runs<span class="ct">50</span></a>
+      <div class="grp">Test groups<span class="cv">&#9654;</span></div>
+      <div class="grp">Knowledge<span class="cv">&#9654;</span></div>
+      <div class="grp">Dashboards<span class="cv">&#9654;</span></div>
+    </nav>
+    <div class="sfoot"><div class="lbl">Project</div><div class="sel">All projects</div></div>
+    <div class="who"><span class="av">H</span>hakhoabinh@gmail.com</div>
+  </aside>
+
+  <div class="main">
+    <div class="phead">
+      <h3>Test cases</h3>
+      <span class="tot"><span class="pin">A3</span>333 in catalog</span>
+      <span class="sp"></span><span class="chip">Environment: default<span class="cv">&#9660;</span></span>
+    </div>
+    <div class="tabs">
+      <div class="tab on"><span class="pin">A1</span>Triage<span class="b hot"><span class="pin">A4</span>105</span></div>
+      <div class="tab">Catalog<span class="b">333</span></div>
+      <div class="tab"><span class="pin">A2</span>Runs<span class="b">50</span></div>
+    </div>
+    <div class="fbar">
+      <span class="inp"><span class="pin">A5</span>Search name, case ID or error text&hellip;</span>
+      <span class="chip">Feature<span class="cv">&#9660;</span></span>
+      <span class="chip on"><span class="pin">A6</span>Outcome: Failed<span class="cv">&#9660;</span></span>
+      <span class="sp" style="flex:1"></span>
+      <span class="btn qt"><span class="pin">A7</span>Save this view</span>
+    </div>
+    <div class="body">
+      <div class="strip">
+        <div class="top">
+          <span class="pinL">A8</span><span class="big">104</span><span class="cap">cases waiting for a label</span>
+          <span class="sp"></span><span class="btn sm"><span class="pin">A9</span>Sort: oldest failure</span>
+        </div>
+        <div class="meter">
+          <i style="width:1.9%;background:var(--warn-solid)"></i>
+          <i style="width:0.95%;background:var(--danger-solid)"></i>
+          <i style="width:97.15%;background:var(--neutral-solid);opacity:.35"></i>
+        </div>
+        <div class="lgd">
+          <span><i class="sw" style="background:var(--warn-solid)"></i>Test script <b>2</b></span>
+          <span><i class="sw" style="background:var(--danger-solid)"></i>App bug <b>1</b></span>
+          <span><i class="sw" style="background:var(--neutral-solid);opacity:.35"></i>Unlabeled <b>104</b></span>
+          <span style="margin-left:auto;color:var(--muted)">Labels applied in the last 30 days: <b>2</b></span>
+        </div>
+      </div>
+      <div class="gh"><span class="cv">&#9660;</span><b>Oldest unlabeled</b><span>sorted by first failure</span>
+        <span class="sp"></span><span>showing 1&ndash;4 of 104</span></div>
+      <div class="rows">
+        <div class="r on">
+          <span><input type="checkbox" checked disabled></span>
+          <span>
+            <span class="nm">Calendar icon is displayed next to Settlement Date</span>
+            <span class="should"><span class="pin">AC1</span><b>Should:</b> the calendar icon is displayed to the
+              right of the Settlement Date field when the Details tab is open. <span class="acfmt">Gherkin</span></span>
+            <span class="wy"><span class="pin">A10</span><b>Why:</b> the Details tab rendered, but the calendar control
+              never mounted &mdash; the locator resolved to zero nodes after a 30s wait.</span>
+            <span class="mt"><span class="pin">A11</span><span class="tg">cash-forecast</span><span class="tg">aloha</span>
+              <span class="tg id">cash-forecast-0117</span> from <b style="color:var(--brand-text)">REQ-1042</b></span>
+          </span>
+          <span><span class="sug"><span class="pin">A12</span><span class="ai">AI</span> Test script</span>
+            <span class="sugact"><span class="btn sm pri">Accept</span><span class="btn sm">Change</span></span></span>
+          <span><span class="pill p-fail"><span class="pin">A13</span>Failed</span>
+            <span class="trend"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="age"><span class="pin">A14</span>8 nights</span></span>
+        </div>
+        <div class="r">
+          <span><input type="checkbox" disabled></span>
+          <span><span class="nm">Verify NAV is numeric on Risk dashboard</span>
+            <span class="wy"><b>Why:</b> the Risk tab loaded and the table rendered, but the NAV column contained an
+              empty string for row 1.</span>
+            <span class="mt"><span class="tg">risk-dashboard</span><span class="tg">aloha</span>
+              <span class="tg id">risk-0042</span> from <b style="color:var(--brand-text)">REQ-1038</b></span></span>
+          <span><span class="sug"><span class="ai">AI</span> App bug</span>
+            <span class="sugact"><span class="btn sm pri">Accept</span><span class="btn sm">Change</span></span></span>
+          <span><span class="pill p-flaky">Flaky</span>
+            <span class="trend"><i class="g"></i><i class="g"></i><i></i><i class="g"></i><i></i><i></i><i class="g"></i><i></i></span>
+            <span class="age">4 of last 8</span></span>
+        </div>
+        <div class="r">
+          <span><input type="checkbox" disabled></span>
+          <span><span class="nm">Application loads without redirect loop and displays main fund navigation</span>
+            <span class="wy"><b>Why:</b> navigation entered a redirect loop between the login callback and the
+              dashboard route; the Overview tab never became visible.</span>
+            <span class="mt"><span class="tg un">unclassified</span><span class="tg">aloha</span>
+              <span class="tg id">aloha-0061</span> from <b style="color:var(--brand-text)">REQ-1039</b></span></span>
+          <span><span class="sug"><span class="ai">AI</span> Test script</span>
+            <span class="sugact"><span class="btn sm pri">Accept</span><span class="btn sm">Change</span></span></span>
+          <span><span class="pill p-fail">Failed</span>
+            <span class="trend"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="age">8 nights</span></span>
+        </div>
+        <div class="r">
+          <span><input type="checkbox" disabled></span>
+          <span><span class="nm">Download report button is visible when navigating to Pipeline</span>
+            <span class="wy"><b>Why:</b> the Pipeline view rendered with an empty result set, so the toolbar &mdash;
+              and the Download button with it &mdash; was not drawn.</span>
+            <span class="mt"><span class="tg">pipeline</span><span class="tg">aloha</span>
+              <span class="tg id">pipeline-0009</span> from <b style="color:var(--brand-text)">REQ-1044</b></span></span>
+          <span><span class="sug"><span class="ai">AI</span> Feature unavailable</span>
+            <span class="sugact"><span class="btn sm pri">Accept</span><span class="btn sm">Change</span></span></span>
+          <span><span class="pill p-fail">Failed</span>
+            <span class="trend"><i class="n"></i><i class="n"></i><i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i><i></i></span>
+            <span class="age">3 nights</span></span>
+        </div>
+      </div>
+      <div class="bulk"><span class="pin">A15</span>1 selected<span class="sp"></span>
+        <span class="btn">Accept all suggestions</span><span class="btn">Label as&hellip;</span>
+        <span class="btn">Add note</span><span class="btn">Run</span><span class="btn qt">Clear</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="note" style="margin-top:14px">
+  <b class="h">A &mdash; register</b>
+  Unchanged from the agreed mockup. <span class="m">A1</span> tab renames &middot;
+  <span class="m">A2</span> Runs onto <span class="m">/cases</span> &middot;
+  <span class="m">A3</span> catalog total always on screen &middot;
+  <span class="m">A4</span> counts in the tab strip &middot;
+  <span class="m">A5</span> search covers error text &middot;
+  <span class="m">A6</span> Outcome not status &middot;
+  <span class="m">A7</span> saved views &middot;
+  <span class="m">A8</span> one distribution line replacing five counter cards &middot;
+  <span class="m">A9</span> explicit sort &middot;
+  <span class="m">A10</span> Why on the row &middot;
+  <span class="m">A11</span> provenance on the row &middot;
+  <span class="m">A12</span> AI suggestion with Accept / Change &middot;
+  <span class="m">A13</span> Outcome pill &middot;
+  <span class="m">A14</span> run strip and streak &middot;
+  <span class="m">A15</span> bulk bar on selection.
+  Full write-ups: <span class="m">Harness_TestCases_Page_Mockup.html</span>, pins 1&ndash;15.
+</div>
+
+<div class="verdict">
+  <div><b>Centre of gravity</b><p>The list. Reading and deciding are the same motion.</p></div>
+  <div><b>Best for</b><p>A reader who wants to <b>understand the failures</b>, not just clear them &mdash; and for reusing one row component on Catalog and a request's Cases tab.</p></div>
+  <div><b>Weakness</b><p>Each row is tall. Roughly 6 fit on screen, so 104 cases is a long scroll, and the decision controls sit in a narrow column.</p></div>
+</div>
+
+
+<!-- ==================================================================== B -->
+<div class="dirhead">
+  <span class="dirtag" style="background:var(--warn-solid);color:#172B4D">B</span>
+  <h2>Focus queue</h2>
+  <span style="font-size:12.5px;color:var(--muted)">&mdash; one case at a time, keyboard first</span>
+  <span class="cost hi">High change</span>
+</div>
+<p class="why"><b>The unit of work is a case.</b> The list disappears. One case fills the screen, the decision is three
+large buttons bound to number keys, and the AI's guess is pre-selected so <span class="kbd">&crarr;</span> accepts it
+and advances. Built to clear 104 cases without the mouse &mdash; the model is a review queue, not a table.</p>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="n">QOps <em>Harness</em></div><div class="t">Web UI for test ops</div></div>
+    <nav class="nav">
+      <a>Requests</a>
+      <div class="grp">Test cases<span class="cv">&#9660;</span></div>
+      <a class="sub on">Triage<span class="ct">105</span></a>
+      <a class="sub">Catalog<span class="ct">333</span></a>
+      <a class="sub">Runs<span class="ct">50</span></a>
+      <div class="grp">Test groups<span class="cv">&#9654;</span></div>
+      <div class="grp">Knowledge<span class="cv">&#9654;</span></div>
+      <div class="grp">Dashboards<span class="cv">&#9654;</span></div>
+    </nav>
+    <div class="sfoot"><div class="lbl">Project</div><div class="sel">All projects</div></div>
+    <div class="who"><span class="av">H</span>hakhoabinh@gmail.com</div>
+  </aside>
+
+  <div class="main">
+    <div class="phead">
+      <h3>Triage</h3>
+      <span class="tot">333 in catalog</span>
+      <span class="sp"></span>
+      <span class="btn"><span class="pin">B10</span>Exit to list</span>
+    </div>
+
+    <div class="qprog">
+      <span class="pinL">B1</span>
+      <span class="n">12 of 104</span>
+      <span class="track"><i></i></span>
+      <span class="n" style="color:var(--muted)">92 left</span>
+      <span class="sp"></span>
+      <span style="font-size:11.5px;color:var(--muted)">11 labelled this session &middot; about 9s each</span>
+      <span class="btn sm"><span class="pin">B8</span>Undo <span class="kbd">U</span></span>
+    </div>
+
+    <div class="qwrap">
+      <div class="qcase">
+        <div class="fea">cash-forecast &middot; aloha &middot; failed 8 nights</div>
+        <h4><span class="pin">B2</span>Calendar icon is displayed next to Settlement Date</h4>
+
+        <div class="qac"><span class="pin">AC2</span><b>What it should do.</b>
+          <span class="acfmt" style="margin-left:4px">Gherkin</span>
+          <span class="pill p-flaky" style="font-size:9.5px">Unreviewed</span>
+          <dl>
+            <dt>Given</dt><dd>the Cash Forecast view is open for a fund with forecast data</dd>
+            <dt>When</dt><dd>the user opens the <b>Details</b> tab</dd>
+            <dt>Then</dt><dd>the calendar icon is displayed to the right of the <b>Settlement Date</b> field</dd>
+          </dl>
+        </div>
+
+        <div class="qwhy"><span class="pin">B3</span><b>Why it failed.</b>
+          The Details tab rendered, but the calendar control never mounted &mdash; the locator
+          <span class="m" style="font-size:13px">[data-testid=settlement-date-calendar]</span> resolved to zero nodes
+          after a 30&nbsp;second wait. The preceding navigation and the tab click both succeeded.</div>
+
+        <p class="sec"><span class="pin">B4</span>Where it broke</p>
+        <div class="qsteps">
+          <div class="qstep ok"><span class="m">1</span><span class="ty">NAV</span><span>Navigate to cash-forecast</span></div>
+          <div class="qstep ok"><span class="m">2</span><span class="ty">NAV</span><span>Click the Details tab</span></div>
+          <div class="qstep ok"><span class="m">3</span><span class="ty">CHECK</span><span>Details panel is fully loaded</span></div>
+          <div class="qstep bad"><span class="m">4</span><span class="ty">CHECK</span><span>Calendar icon is displayed next to Settlement Date &mdash; 0 nodes</span></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:11px">
+          from <b style="color:var(--brand-text)">REQ-1042</b> &middot; created by quan@gend.vn &middot;
+          <span class="m">cash-forecast-0117</span>
+        </div>
+      </div>
+
+      <div class="qside">
+        <p class="sec"><span class="pin">B7</span>Others like this</p>
+        <div class="qsim">
+          <div class="t">4 cases share this error</div>
+          <div class="d">Same locator, same 30s timeout, all under <b>cash-forecast</b>.</div>
+          <span class="btn sm pri">Apply to all 4 <span class="kbd" style="border-color:rgba(255,255,255,.5);background:transparent;color:#fff">A</span></span>
+        </div>
+
+        <p class="sec">Labelled just now</p>
+        <div class="qdone">
+          <div class="l"><span>Charts display correctly with&hellip;</span><span class="lab" style="font-size:10px;padding:1px 6px">Script</span></div>
+          <div class="l"><span>Fund detail page displays&hellip;</span><span class="lab" style="font-size:10px;padding:1px 6px">App bug</span></div>
+          <div class="l"><span>Redirect to login page when&hellip;</span><span class="lab" style="font-size:10px;padding:1px 6px">Script</span></div>
+        </div>
+      </div>
+
+      <div class="qdec">
+        <div class="lb"><span class="pin">B5</span>What kind of failure is this?</div>
+        <div class="qbtns">
+          <div class="qb rec">
+            <div class="t"><span class="kbd" style="border-color:var(--brand);color:var(--brand-text)">2</span>Test script
+              <span class="sug" style="font-size:9.5px;padding:1px 6px"><span class="ai">AI</span></span></div>
+            <div class="d">The test is wrong, the app is fine</div>
+          </div>
+          <div class="qb">
+            <div class="t"><span class="kbd">1</span>App bug</div>
+            <div class="d">A real defect in Aloha</div>
+          </div>
+          <div class="qb">
+            <div class="t"><span class="kbd">3</span>Feature unavailable</div>
+            <div class="d">Not built yet, or turned off</div>
+          </div>
+          <div class="qb skip">
+            <div class="t"><span class="pin">B9</span><span class="kbd">S</span>Skip</div>
+            <div class="d">Decide later</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qfoot">
+      <span class="pin">B6</span>
+      <span><span class="kbd">&crarr;</span> accept <b>Test script</b> and go to the next case</span>
+      <span><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> label</span>
+      <span><span class="kbd">N</span> add a note</span>
+      <span><span class="kbd">S</span> skip</span>
+      <span><span class="kbd">U</span> undo</span>
+      <span><span class="kbd">Esc</span> back to the list</span>
+    </div>
+  </div>
+</div>
+
+<div class="zh">B &mdash; register <span>B1&ndash;B10</span></div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B1</span><span class="nm">Progress, and the pace you are working at</span>
+    <span class="tag newc">New</span><span class="where">top bar</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p><b>12 of 104</b>, a bar, how many are left, how many you have done this session and roughly how long each is taking.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>A backlog with no visible end does not get cleared. A bar that moves is the whole motivation of this direction.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Depends on the assumption</b>Only earns its place if people work in sessions. If triage is reactive, a progress bar over a queue nobody intends to finish is noise.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B2</span><span class="nm">One case, no list</span>
+    <span class="tag newc">New</span><span class="where">the whole content area</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The case fills the screen at document scale &mdash; 22px title, no competing rows, no side list.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Removes the two costs a list imposes on a decision: choosing which row to look at, and re-finding your place after each one.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Trade-off, stated plainly</b><b>You cannot compare, and you cannot see what is coming.</b> If two cases are near-duplicates you will label both without noticing &mdash; and <b>32 cases sit in 14 near-duplicate groups</b>. <span class="m">B7</span> is the partial answer.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B3</span><span class="nm">Why it failed, at reading size</span>
+    <span class="tag exists">Field exists</span><span class="where">below the title</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The same <span class="m">failure_summary</span> as A, but set at 15px in a callout rather than compressed into a row.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>This is the evidence the decision rests on. At one case per screen there is room to show it properly.</p></div>
+  </div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B4</span><span class="nm">Where it broke</span>
+    <span class="tag exists">Uses existing steps</span><span class="where">below the Why</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>All four steps, with the failing one marked. Passed steps stay visible and greyed.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p><i>Three steps worked and the fourth did not</i> is the fact that separates a test-script defect from an app bug. It is the only context a labeller needs.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Note</b>Derived from the step list, not from <span class="m">failed_step</span> &mdash; which is populated on <b>0 of 50</b> runs.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B5</span><span class="nm">Three buttons, one pre-selected</span>
+    <span class="tag exists">Field exists</span><span class="where">decision bar &middot; full width</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The three reasons as large targets with number keys. The AI's guess is outlined in brand colour and sits first. Each carries a plain-English gloss.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Makes the decision the biggest thing on the page, and teaches the vocabulary while it is being used &mdash; <i>the test is wrong, the app is fine</i>.</p></div>
+  </div>
+  <div class="ev good"><b class="h">Measured 16 Sep</b><span class="m">agent_guess</span> populated on <b>50/50</b> runs. Ordering the recommended option first is what makes <span class="m">B6</span> possible.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B6</span><span class="nm">Enter accepts and advances</span>
+    <span class="tag newc">New</span><span class="where">keyboard bar &middot; footer</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>One key confirms the suggestion, writes the label and loads the next case. The footer names every binding, always.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Reduces a labelled case to <b>read &rarr; press Enter</b>. That is the ceiling on how fast this job can go.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">The risk this creates</b>Enter-to-accept makes agreeing effortless and disagreeing deliberate. If the agent is wrong often, this manufactures wrong labels at speed. <b>Measure agreement before trusting it</b> &mdash; and see the audit question at the end.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B7</span><span class="nm">Others like this</span>
+    <span class="tag newc">New</span><span class="where">right rail</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What it is</div><p>Cases sharing this error signature, with one action to label them all.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The escape hatch from one-at-a-time. Without it, B makes you decide the same thing four times.</p></div>
+  </div>
+  <div class="ev"><b class="h">Note</b>This is the cause-grouping idea, demoted on 16 Sep, returning at the size it deserves &mdash; a panel offering a shortcut, not the organising principle of the page.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B8</span><span class="nm">Undo, and what you just did</span>
+    <span class="tag newc">New</span><span class="where">top bar, and the right rail</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The last three labels stay visible; <span class="kbd">U</span> reverses the last one.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>At one keystroke per case, mistakes happen. Cheap undo is what makes fast input safe &mdash; and it is the only trace the session leaves behind.</p></div>
+  </div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B9</span><span class="nm">Skip</span>
+    <span class="tag newc">New</span><span class="where">decision bar, right</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Moves on without labelling. Skipped cases return at the end of the queue, marked as seen-and-deferred.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Without it, one hard case blocks the session. <i>Skipped</i> is also useful data &mdash; a case nobody can classify is a signal about the case.</p></div>
+  </div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">B10</span><span class="nm">Exit to list</span>
+    <span class="tag newc">New</span><span class="where">page header, right</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Leaves the queue for a list view, at the case you were on.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Queue mode cannot be the only way in. Searching, filtering and comparing all need a list, so B needs A or C underneath it.</p></div>
+  </div>
+  <div class="ev"><b class="h">Consequence worth noticing</b>Because B needs a list behind it anyway, <b>B is most honestly a mode on top of A or C</b>, not a third alternative. That is the basis of the recommendation below.</div>
+</div>
+
+<div class="verdict">
+  <div><b>Centre of gravity</b><p>The decision. Everything else is evidence arranged around three buttons.</p></div>
+  <div><b>Best for</b><p>Clearing a backlog. If someone will sit and grind 104 cases, nothing here is faster.</p></div>
+  <div><b>Weakness</b><p>No comparison, no overview, no search. Bets on a working pattern nobody has observed &mdash; and Enter-to-accept can mass-produce wrong labels.</p></div>
+</div>
+
+
+<!-- ==================================================================== C -->
+<div class="dirhead">
+  <span class="dirtag" style="background:var(--success-solid);color:#fff">C</span>
+  <h2>Split workbench</h2>
+  <span style="font-size:12.5px;color:var(--muted)">&mdash; today's layout, fixed</span>
+  <span class="cost lo">Low change</span>
+</div>
+<p class="why"><b>The unit of work is a selection.</b> Keeps the list-plus-detail split that ships today, and repairs
+what is wrong with it: the list becomes scannable, and the panel leads with the decision instead of burying it under a
+screenshot slot, a feature field and a label box.</p>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="n">QOps <em>Harness</em></div><div class="t">Web UI for test ops</div></div>
+    <nav class="nav">
+      <a>Requests</a>
+      <div class="grp">Test cases<span class="cv">&#9660;</span></div>
+      <a class="sub on">Triage<span class="ct">105</span></a>
+      <a class="sub">Catalog<span class="ct">333</span></a>
+      <a class="sub">Runs<span class="ct">50</span></a>
+      <div class="grp">Test groups<span class="cv">&#9654;</span></div>
+      <div class="grp">Knowledge<span class="cv">&#9654;</span></div>
+      <div class="grp">Dashboards<span class="cv">&#9654;</span></div>
+    </nav>
+    <div class="sfoot"><div class="lbl">Project</div><div class="sel">All projects</div></div>
+    <div class="who"><span class="av">H</span>hakhoabinh@gmail.com</div>
+  </aside>
+
+  <div class="main">
+    <div class="phead">
+      <h3>Test cases</h3><span class="tot">333 in catalog</span>
+      <span class="sp"></span><span class="chip">Environment: default<span class="cv">&#9660;</span></span>
+    </div>
+    <div class="tabs">
+      <div class="tab on">Triage<span class="b hot">105</span></div>
+      <div class="tab">Catalog<span class="b">333</span></div>
+      <div class="tab">Runs<span class="b">50</span></div>
+    </div>
+    <div class="fbar">
+      <span class="inp">Search name, case ID or error text&hellip;</span>
+      <span class="chip">Feature<span class="cv">&#9660;</span></span>
+      <span class="chip">Reason<span class="cv">&#9660;</span></span>
+      <span class="sp" style="flex:1"></span>
+      <span class="btn sm"><span class="pin">C10</span>Focus mode <span class="kbd">F</span></span>
+    </div>
+
+    <div class="strip" style="padding:10px 20px 11px">
+      <div class="top">
+        <span class="pinL">C1</span><span class="big">104</span><span class="cap">cases waiting for a label</span>
+        <span class="sp"></span>
+        <span class="btn sm">Sort: oldest failure</span>
+      </div>
+      <div class="meter">
+        <i style="width:1.9%;background:var(--warn-solid)"></i>
+        <i style="width:0.95%;background:var(--danger-solid)"></i>
+        <i style="width:97.15%;background:var(--neutral-solid);opacity:.35"></i>
+      </div>
+      <div class="lgd">
+        <span><i class="sw" style="background:var(--warn-solid)"></i>Test script <b>2</b></span>
+        <span><i class="sw" style="background:var(--danger-solid)"></i>App bug <b>1</b></span>
+        <span><i class="sw" style="background:var(--neutral-solid);opacity:.35"></i>Unlabeled <b>104</b></span>
+      </div>
+    </div>
+
+    <div class="cwrap">
+      <div class="clist">
+        <div class="clisthd"><span class="pin">C3</span><b>6 of 104</b>
+          <span class="sp"></span><span><span class="kbd">J</span><span class="kbd">K</span> move</span></div>
+
+        <div class="ci on">
+          <div class="t">Calendar icon is displayed next to Settlement Date</div>
+          <div class="w"><span class="pin">C2</span>Why: the Details tab rendered, but the calendar control never mounted &mdash; the locator resolved to zero nodes&hellip;</div>
+          <div class="f"><i class="dot" style="background:var(--warn-solid)"></i>Test script (AI)
+            <span style="margin-left:auto" class="m">8 nights</span></div>
+        </div>
+        <div class="ci">
+          <div class="t">Verify NAV is numeric on Risk dashboard</div>
+          <div class="w">Why: the Risk tab loaded and the table rendered, but the NAV column contained an empty string for row 1.</div>
+          <div class="f"><i class="dot" style="background:var(--danger-solid)"></i>App bug (AI)
+            <span style="margin-left:auto" class="m">flaky</span></div>
+        </div>
+        <div class="ci">
+          <div class="t">Application loads without redirect loop and displays main fund navigation</div>
+          <div class="w">Why: navigation entered a redirect loop between the login callback and the dashboard route.</div>
+          <div class="f"><i class="dot" style="background:var(--warn-solid)"></i>Test script (AI)
+            <span style="margin-left:auto" class="m">8 nights</span></div>
+        </div>
+        <div class="ci">
+          <div class="t">Download report button is visible when navigating to Pipeline</div>
+          <div class="w">Why: the Pipeline view rendered with an empty result set, so the toolbar was not drawn.</div>
+          <div class="f"><i class="dot" style="background:var(--neutral-solid)"></i>Feature unavailable (AI)
+            <span style="margin-left:auto" class="m">3 nights</span></div>
+        </div>
+        <div class="ci">
+          <div class="t">Charts display correctly with legends and no loading spinner</div>
+          <div class="w">Why: the chart container rendered but the legend node was still absent when the assertion ran.</div>
+          <div class="f"><i class="dot" style="background:var(--success-solid)"></i>Test script &mdash; labelled
+            <span style="margin-left:auto" class="m">2 nights</span></div>
+        </div>
+      </div>
+
+      <div class="cdet">
+        <div class="cdhd">
+          <h4>Calendar icon is displayed next to Settlement Date</h4>
+          <div class="mt2"><span class="tg id">cash-forecast-0117</span><span class="tg">cash-forecast</span>
+            <span class="tg">aloha</span> from <b style="color:var(--brand-text)">REQ-1042</b>
+            <span style="margin-left:auto"><span class="pill p-fail">Failed</span></span></div>
+        </div>
+
+        <div class="cdec">
+          <div class="lb"><span class="pin">C4</span>Triage this case</div>
+          <div class="row2">
+            <span class="sug"><span class="ai">AI</span> Test script</span>
+            <span class="btn pri"><span class="pin">C9</span>Accept <span class="kbd" style="border-color:rgba(255,255,255,.5);background:transparent;color:#fff">&crarr;</span></span>
+            <span class="btn">App bug <span class="kbd">1</span></span>
+            <span class="btn">Feature unavailable <span class="kbd">3</span></span>
+            <span class="btn qt">Add a note</span>
+          </div>
+        </div>
+
+        <div class="cdtabs">
+          <div class="tab on">Info</div><div class="tab">Steps<span class="b">4</span></div>
+          <div class="tab">History</div><div class="tab">Groups<span class="b">2</span></div>
+        </div>
+
+        <div class="cdbody">
+          <div class="qac" style="font-size:13px;padding:10px 13px;margin-bottom:12px">
+            <span class="pin">AC4</span><b>Should</b>
+            <span class="acfmt" style="margin-left:4px">Gherkin</span>
+            <span class="pill p-flaky" style="font-size:9.5px">Unreviewed</span>
+            <dl style="grid-template-columns:48px 1fr">
+              <dt>Given</dt><dd>the Cash Forecast view is open for a fund with forecast data</dd>
+              <dt>When</dt><dd>the user opens the <b>Details</b> tab</dd>
+              <dt>Then</dt><dd>the calendar icon is displayed to the right of the <b>Settlement Date</b> field</dd>
+            </dl>
+          </div>
+          <div class="qwhy" style="font-size:13.5px;padding:11px 14px;margin-bottom:15px">
+            <span class="pin">C5</span><b>Why it failed &middot; 16 Sep 02:53.</b>
+            The Details tab rendered, but the calendar control never mounted &mdash; the locator
+            <span class="m" style="font-size:12px">[data-testid=settlement-date-calendar]</span> resolved to zero
+            nodes after a 30s wait.</div>
+
+          <p class="sec"><span class="pin">C6</span>Steps</p>
+          <div class="step"><span class="no">1</span><span class="ty">NAV</span><span>Navigate to cash-forecast</span></div>
+          <div class="step"><span class="no">2</span><span class="ty">NAV</span><span>Click the <b>Details</b> tab</span></div>
+          <div class="step chk"><span class="no">3</span><span class="ty">CHECK</span><span>Details panel is fully loaded</span></div>
+          <div class="step fail"><span class="no">4</span><span class="ty">CHECK</span>
+            <span><b>Calendar icon is displayed next to Settlement Date</b>
+            <span style="display:block;font-size:11.5px;margin-top:2px">failed &mdash; locator resolved to 0 nodes</span></span></div>
+
+          <div class="fold"><span class="cv">&#9654;</span><span class="pin">C7</span>
+            <b style="color:var(--text2)">Not collected for this run</b>
+            &mdash; screenshot &middot; AI and automation step counts &middot; Allure launch</div>
+
+          <div class="fold"><span class="cv">&#9654;</span><span class="pin">C8</span>
+            <b style="color:var(--text2)">Feature &amp; labels</b>
+            &mdash; catalog tags for grouping. Not the triage reason</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="zh">C &mdash; register <span>C1&ndash;C10</span></div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C1</span><span class="nm">Distribution line replaces the five cards</span>
+    <span class="tag same">Same as A8</span><span class="where">above the split</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Identical to <span class="m">A8</span>, at reduced height so the split below keeps its room.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Three of today's five counters read 0 and take the full width above the fold.</p></div>
+  </div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C2</span><span class="nm">The list row becomes scannable</span>
+    <span class="tag exists">Field exists</span><span class="where">list &middot; each item</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Two lines of the <b>Why</b>, clamped, plus a coloured dot for the suggested reason and the failure streak.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Lets a reader pick <i>which</i> case to open. Today the list shows a title and a slug, so every choice is blind.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Observed today</b>The list item is the case title plus <span class="m">feature &middot; project &middot; duration</span> &mdash; and the feature is a truncated copy of the title on 85% of cases, so the second line usually repeats the first.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C3</span><span class="nm">Position, and J / K</span>
+    <span class="tag newc">New</span><span class="where">list header</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p><b>6 of 104</b> above the list, and keys to move the selection without the mouse.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Gives C most of B's rhythm at none of B's cost &mdash; you can work down the list by keyboard while keeping the list.</p></div>
+  </div>
+  <div class="ev"><b class="h">Same bindings as</b>QG-167 KEYNAV on the Request list, so one set of keys works across both pages.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C4</span><span class="nm">The decision comes first</span>
+    <span class="tag newc">New</span><span class="where">detail panel &middot; above the tabs</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>A tinted block directly under the title: the suggestion, Accept, the two alternatives, a note field. Above the tab bar, so it never scrolls away.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The panel exists to support one decision. That decision should not be reachable only by scrolling.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Observed today</b><i>Save triage</i> sits below the screenshot box and Feature &amp; labels &mdash; roughly a screen and a half down &mdash; and is reached only after selecting a Reason from a dropdown.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C5</span><span class="nm">Why promoted above everything</span>
+    <span class="tag exists">Field exists</span><span class="where">Info tab &middot; first block</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The <b>Why</b> paragraph becomes the first thing on Info, with the run timestamp.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>It is the answer to the question that brought the reader here.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Observed today</b>Info opens on <b>Last failure</b> &mdash; a slug, a timestamp and an empty box reading <i>No screenshot captured</i>. The Why sits below that.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C6</span><span class="nm">Steps on Info, failing step marked</span>
+    <span class="tag exists">Uses existing steps</span><span class="where">Info tab</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The step list moves onto Info with the failing step highlighted. The Steps tab stays for editing.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Reading the failure and seeing where it happened should not be two tabs.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Replaces</b>The <b>FAILED STEP</b> field, populated on <b>0 of 50</b> runs.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C7</span><span class="nm">Empty fields folded away</span>
+    <span class="tag newc">New</span><span class="where">Info tab &middot; collapsed</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Screenshot, AI and automation counts and Allure collapse into one closed row naming what was not collected.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Reclaims the top of the panel from an empty grey box, and stops a <span class="m">0</span> reading as a measurement.</p></div>
+  </div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C8</span><span class="nm">Feature &amp; labels demoted</span>
+    <span class="tag newc">New</span><span class="where">Info tab &middot; collapsed</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Folded shut, labelled <i>catalog tags for grouping &mdash; not the triage reason</i>.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>They are catalog metadata, not part of this decision, and they currently sit between the reader and the Save button.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Observed today</b>The live page already carries the note <i>&ldquo;Catalog tags for grouping (not triage Reason)&rdquo;</i>. A caption that exists to prevent a confusion is evidence the layout causes it.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C9</span><span class="nm">One primary action</span>
+    <span class="tag exists">Field exists</span><span class="where">decision block</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p><b>Accept</b> is the only filled button in the panel and is bound to <span class="kbd">&crarr;</span>. Changing the reason is a click on the alternative, which saves immediately.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Removes the select-then-save two-step. There is nothing to save because there is nothing pending.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Observed today</b>Two separate save buttons sit in the panel &mdash; <i>Save triage</i> and <i>Save session</i> &mdash; for two unrelated things.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">C10</span><span class="nm">Focus mode</span>
+    <span class="tag newc">New &middot; optional</span><span class="where">filter bar, right</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>One button that hides the list and enters direction <b>B</b> at the current case. <span class="kbd">Esc</span> comes back.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Makes B a <b>mode</b> rather than a competing page, so the volume assumption can be tested without betting the design on it.</p></div>
+  </div>
+  <div class="ev good"><b class="h">Why this matters for the decision</b>If Focus mode goes unused, nothing is lost and C stands alone. If it gets used heavily, that is the evidence that justifies building B properly.</div>
+</div>
+
+<div class="verdict">
+  <div><b>Centre of gravity</b><p>The selection. The list says what to open; the panel decides it.</p></div>
+  <div><b>Best for</b><p>Shipping soon with no retraining. Every element already exists &mdash; this is reordering and repair, not a rebuild.</p></div>
+  <div><b>Weakness</b><p>The panel is ~60% of the width, so the list stays narrow and the Why is clamped to two lines. Inherits the split-pane ceiling on speed.</p></div>
+</div>
+
+
+<!-- ==================================================================== D -->
+<div class="dirhead">
+  <span class="dirtag" style="background:var(--purple);color:#fff">D</span>
+  <h2>Kanban board</h2>
+  <span style="font-size:12.5px;color:var(--muted)">&mdash; the backlog as four columns</span>
+  <span class="cost md">Medium change</span>
+</div>
+<p class="why"><b>The unit of work is a card.</b> The four reasons become four columns and a case is labelled by moving
+it. The whole backlog is visible as one shape &mdash; and the shape is the point: one enormous column and three empty
+ones is exactly what <b>331 unlabeled</b> looks like. <b>Sort by AI suggestion</b> deals the backlog into the columns
+as ghost cards, so the work becomes confirming three piles rather than dragging 104 cards.</p>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="n">QOps <em>Harness</em></div><div class="t">Web UI for test ops</div></div>
+    <nav class="nav">
+      <a>Requests</a>
+      <div class="grp">Test cases<span class="cv">&#9660;</span></div>
+      <a class="sub on">Triage<span class="ct">105</span></a>
+      <a class="sub">Catalog<span class="ct">333</span></a>
+      <a class="sub">Runs<span class="ct">50</span></a>
+      <div class="grp">Test groups<span class="cv">&#9654;</span></div>
+      <div class="grp">Knowledge<span class="cv">&#9654;</span></div>
+      <div class="grp">Dashboards<span class="cv">&#9654;</span></div>
+    </nav>
+    <div class="sfoot"><div class="lbl">Project</div><div class="sel">All projects</div></div>
+    <div class="who"><span class="av">H</span>hakhoabinh@gmail.com</div>
+  </aside>
+
+  <div class="main">
+    <div class="phead">
+      <h3>Test cases</h3><span class="tot">333 in catalog</span>
+      <span class="sp"></span><span class="chip">Environment: default<span class="cv">&#9660;</span></span>
+    </div>
+    <div class="tabs">
+      <div class="tab on">Triage<span class="b hot">105</span></div>
+      <div class="tab">Catalog<span class="b">333</span></div>
+      <div class="tab">Runs<span class="b">50</span></div>
+    </div>
+    <div class="fbar">
+      <span class="inp">Search name, case ID or error text&hellip;</span>
+      <span class="chip"><span class="pin">D10</span>Feature<span class="cv">&#9660;</span></span>
+      <span class="chip">Age<span class="cv">&#9660;</span></span>
+      <span class="sp" style="flex:1"></span>
+      <span class="seg" style="display:inline-flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
+        <span style="padding:5px 11px;font-size:11.5px;background:var(--brand);color:#fff;font-weight:600">Board</span>
+        <span style="padding:5px 11px;font-size:11.5px;background:var(--input);color:var(--text2);border-left:1px solid var(--border)">List</span>
+      </span>
+    </div>
+
+    <div class="kbar">
+      <span class="pinL">D5</span>
+      <span class="btn pri">Sort 104 by AI suggestion</span>
+      <span style="font-size:11.5px;color:var(--muted)">Deals every unlabeled case into the column the agent suggests. Nothing is saved until you confirm a column.</span>
+      <span class="sp"></span>
+      <span class="btn sm"><span class="pin">D9</span><span class="kbd">&larr;</span><span class="kbd">&rarr;</span> move focused card</span>
+    </div>
+
+    <div class="kb">
+      <div class="kcol">
+        <div class="kch">
+          <div class="row1"><span class="t"><span class="pin">D2</span>Unlabeled</span><span class="n">104</span></div>
+          <div class="d">oldest waiting 31 days</div>
+          <div class="rule"></div>
+        </div>
+        <div class="kcards">
+          <div class="kc drag">
+            <div class="t"><span class="pin">D4</span>Calendar icon is displayed next to Settlement Date</div>
+            <div class="w" style="color:var(--brand-text);border-left:2px solid var(--brand-bd);padding-left:7px">
+              <span class="pin">AC3</span>Should: the calendar icon is displayed right of Settlement Date</div>
+            <div class="f"><i class="dot" style="background:var(--warn-solid)"></i>AI: Test script
+              <span style="margin-left:auto" class="m">8 nights</span></div>
+          </div>
+          <div class="kc">
+            <div class="t"><span class="pin">D3</span>Verify NAV is numeric on Risk dashboard</div>
+            <div class="w" style="color:var(--brand-text);border-left:2px solid var(--brand-bd);padding-left:7px">
+              Should: every NAV value formats as a number to two decimal places</div>
+            <div class="f"><i class="dot" style="background:var(--danger-solid)"></i>AI: App bug
+              <span style="margin-left:auto" class="m">flaky</span></div>
+          </div>
+          <div class="kc">
+            <div class="t">Application loads without redirect loop and displays main fund navigation</div>
+            <div class="w">Why: navigation entered a redirect loop between the login callback and the dashboard route.</div>
+            <div class="f"><i class="dot" style="background:var(--warn-solid)"></i>AI: Test script
+              <span style="margin-left:auto" class="m">8 nights</span></div>
+          </div>
+          <div class="kc">
+            <div class="t">Fund detail page displays correctly when searching AQR Absolute Return</div>
+            <div class="w">Why: the search returned a result, but clicking it navigated to the fund list rather than the detail route.</div>
+            <div class="f"><i class="dot" style="background:var(--danger-solid)"></i>AI: App bug
+              <span style="margin-left:auto" class="m">7 nights</span></div>
+          </div>
+          <div class="kmore"><span class="pin">D8</span>showing 4 of 104 &middot; scroll for more</div>
+        </div>
+      </div>
+
+      <div class="kcol">
+        <div class="kch bug">
+          <div class="row1"><span class="t">App bug</span><span class="n">0</span></div>
+          <div class="d"><span class="pin">D7</span>+0 in the last 30 days</div>
+          <div class="rule"></div>
+        </div>
+        <div class="kcards">
+          <div class="kc ghost">
+            <div class="t">Verify NAV is numeric on Risk dashboard</div>
+            <div class="w">Why: the NAV column contained an empty string for row 1.</div>
+            <div class="f">suggested <span style="margin-left:auto" class="m">flaky</span></div>
+          </div>
+          <div class="kc ghost">
+            <div class="t">Fund detail page displays correctly when searching AQR Absolute Return</div>
+            <div class="w">Why: clicking the result navigated to the fund list, not the detail route.</div>
+            <div class="f">suggested <span style="margin-left:auto" class="m">7 nights</span></div>
+          </div>
+          <div class="kmore">+ 21 more suggested</div>
+        </div>
+        <div class="kconf"><span class="pin">D6</span>23 suggested
+          <span style="margin-left:auto"></span><span class="btn sm pri">Confirm all</span><span class="btn sm">Review</span></div>
+      </div>
+
+      <div class="kcol">
+        <div class="kch scr">
+          <div class="row1"><span class="t">Test script</span><span class="n">1</span></div>
+          <div class="d">+1 in the last 30 days</div>
+          <div class="rule"></div>
+        </div>
+        <div class="kcards">
+          <div class="kdrop">Drop here to label <b>Test script</b></div>
+          <div class="kc">
+            <div class="t">Charts display correctly with legends and no loading spinner</div>
+            <div class="w">Why: the chart container rendered but the legend node was still absent when the assertion ran.</div>
+            <div class="f"><i class="dot" style="background:var(--success-solid)"></i>labelled by quan@gend.vn
+              <span style="margin-left:auto" class="m">2 nights</span></div>
+          </div>
+          <div class="kc ghost">
+            <div class="t">Application loads without redirect loop and displays main fund navigation</div>
+            <div class="w">Why: navigation entered a redirect loop between the login callback and the dashboard route.</div>
+            <div class="f">suggested <span style="margin-left:auto" class="m">8 nights</span></div>
+          </div>
+          <div class="kmore">+ 60 more suggested</div>
+        </div>
+        <div class="kconf">61 suggested
+          <span style="margin-left:auto"></span><span class="btn sm pri">Confirm all</span><span class="btn sm">Review</span></div>
+      </div>
+
+      <div class="kcol">
+        <div class="kch una">
+          <div class="row1"><span class="t">Feature unavailable</span><span class="n">0</span></div>
+          <div class="d">+0 in the last 30 days</div>
+          <div class="rule"></div>
+        </div>
+        <div class="kcards">
+          <div class="kc ghost">
+            <div class="t">Download report button is visible when navigating to Pipeline</div>
+            <div class="w">Why: the Pipeline view rendered with an empty result set, so the toolbar was not drawn.</div>
+            <div class="f">suggested <span style="margin-left:auto" class="m">3 nights</span></div>
+          </div>
+          <div class="kmore">+ 19 more suggested</div>
+        </div>
+        <div class="kconf">20 suggested
+          <span style="margin-left:auto"></span><span class="btn sm pri">Confirm all</span><span class="btn sm">Review</span></div>
+      </div>
+    </div>
+
+    <div class="qfoot">
+      <span class="pin">D1</span>
+      <span>Columns are the four triage reasons. Moving a card writes the label immediately &mdash; <span class="kbd">U</span> undoes it.</span>
+    </div>
+  </div>
+</div>
+
+<div class="zh">D &mdash; register <span>D1&ndash;D10</span></div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D1</span><span class="nm">Columns are the four reasons</span>
+    <span class="tag newc">New</span><span class="where">the board</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p><b>Unlabeled &middot; App bug &middot; Test script &middot; Feature unavailable</b>, left to right. A card's column <i>is</i> its label.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Makes the vocabulary spatial. Someone learns the four reasons by using the board once, without reading a definition.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">The honest objection to this whole direction</b>
+    A Kanban board implies <b>flow</b> &mdash; work moving left to right through stages. A triage reason is not a stage;
+    it is a <b>classification</b>. A case does not progress into <i>App bug</i> and then onward. Nothing ever moves
+    between the three right-hand columns except to correct a mistake, so three quarters of the board is a destination
+    rather than a pipeline. <b>If you want a board that is honestly a board</b>, the columns should be workflow states
+    &mdash; <i>Needs triage &rarr; Triaged &rarr; Raised as a bug &rarr; Won't fix</i> &mdash; and the reason becomes a
+    field on the card. That is a different proposal, and worth asking for if the board idea appeals.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D2</span><span class="nm">Unlabeled is the inbox, at full size</span>
+    <span class="tag newc">New</span><span class="where">column 1</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>104 cards in one column, with the age of the oldest under the count. No truncation of the number, no rounding.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>The imbalance is the message. One full column beside three empty ones states the problem more plainly than any chart.</p></div>
+  </div>
+  <div class="ev good"><b class="h">Measured 16 Sep</b><b>331 of 333</b> cases unlabeled, <b>2</b> labels applied in the catalog's lifetime. This is the single most useful thing a board does here &mdash; it is unembarrassed about the backlog.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D3</span><span class="nm">The card</span>
+    <span class="tag exists">Fields exist</span><span class="where">every column</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Case name (2 lines), the <b>Why</b> (2 lines), a dot for the suggested reason, and the failure streak.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Enough to decide without opening anything &mdash; the same content as A's row, compressed to a quarter of the width.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">The cost of the format</b>A column is ~300px, so the Why is clamped to roughly <b>14 words</b> against A's full sentence. Cards trade evidence for overview. Whether that is acceptable depends on how much of the Why is load-bearing &mdash; on the four cases shown here, the useful half is usually in the first clause.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D4</span><span class="nm">Drag to label</span>
+    <span class="tag newc">New</span><span class="where">card interaction</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Pick up a card, drop it in a column, the label is written. Drop targets highlight; <span class="kbd">U</span> undoes.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>No dropdown, no save step. The gesture and the decision are the same action.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Slower than it feels</b>A drag is roughly <b>2&ndash;3 seconds</b> and needs aim; B's keystroke is under one and needs none. Dragging is more satisfying per card and worse per hundred. At 104 cards that is the difference between a coffee break and an afternoon &mdash; which is why <span class="m">D5</span> exists.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D5</span><span class="nm">Sort by AI suggestion</span>
+    <span class="tag exists">Field exists</span><span class="where">board toolbar &middot; primary action</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>One button deals all 104 unlabeled cases into the column the agent suggests, as <b>ghost cards</b>. Nothing is written until a column is confirmed.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p><b>This is what makes the board viable at 104.</b> The work stops being 104 drags and becomes three reviews &mdash; and each column is then a set of cases that share a judgement, which is easy to sanity-check as a group.</p></div>
+  </div>
+  <div class="ev good"><b class="h">Measured 16 Sep</b><span class="m">agent_guess</span> populated on <b>50 of 50</b> runs. The same field powers A12, B5 and C4 &mdash; here it powers a bulk deal instead of a per-row chip.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D6</span><span class="nm">Ghost cards, and Confirm all</span>
+    <span class="tag newc">New</span><span class="where">column footer</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Suggested cards sit dashed and unsaved. Each column footer offers <b>Confirm all</b> or <b>Review</b>; a card dragged out of a ghost pile is rejected and returns to Unlabeled.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Separates <i>the machine proposed this</i> from <i>a human agreed</i> &mdash; visually, before anything is written.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Same risk as B6, larger</b><i>Confirm all</i> on a column of 61 is one click that writes 61 labels. That is the fastest path in any of the four directions <b>and</b> the easiest way to mass-produce wrong ones. If this direction is chosen, <b>Review</b> should probably be the primary and <i>Confirm all</i> the secondary &mdash; the reverse of what is drawn here.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D7</span><span class="nm">Column counts and the 30-day delta</span>
+    <span class="tag newc">New</span><span class="where">column header</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The count, plus how many landed there in the last 30 days.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Distinguishes <i>nothing is an app bug</i> from <i>nobody has classified anything</i>. Today both read as 0.</p></div>
+  </div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D8</span><span class="nm">The column does not pretend to hold 104</span>
+    <span class="tag newc">New</span><span class="where">column footer</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Cards render in a virtual scroll with <b>showing 4 of 104</b> stated at the bottom.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Keeps the board from becoming a kilometre of DOM, and keeps the true size visible when only four cards are on screen.</p></div>
+  </div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D9</span><span class="nm">Keyboard alternative to dragging</span>
+    <span class="tag newc">New</span><span class="where">board toolbar</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p><span class="kbd">&uarr;</span><span class="kbd">&darr;</span> focus a card, <span class="kbd">&larr;</span><span class="kbd">&rarr;</span> move it between columns.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Drag-only is an accessibility failure and slow for volume. Every drag action needs a keyboard equivalent.</p></div>
+  </div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">D10</span><span class="nm">Filters scope the board, not a list</span>
+    <span class="tag same">Same as A&ndash;C</span><span class="where">filter bar</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The shared filter bar narrows every column at once, and a <b>Board / List</b> switch sits beside it.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Filtering to one feature turns the board into a tractable ten cards. It also means <b>D is a view on the same data as A or C</b>, not a separate place.</p></div>
+  </div>
+  <div class="ev"><b class="h">Consequence</b>Like B, D needs a list behind it for search and comparison &mdash; so D is also most honestly <b>a mode</b>, reached from the same toolbar.</div>
+</div>
+
+<div class="verdict">
+  <div><b>Centre of gravity</b><p>The board's shape. You see the state of the whole backlog before you see any case.</p></div>
+  <div><b>Best for</b><p>Making the backlog undeniable, teaching the four reasons, and a shared screen the team looks at together. With <span class="m">D5</span>, also the fastest way to clear 104 in one sitting.</p></div>
+  <div><b>Weakness</b><p>Columns are classifications, not stages, so the board metaphor overpromises. Cards clamp the Why hardest of the four. Dragging is the slowest per-case input, and <i>Confirm all</i> is the riskiest single click in any direction.</p></div>
+</div>
+
+
+<!-- ==================================================================== AC -->
+<div class="dirhead">
+  <span class="dirtag" style="background:var(--brand);color:#fff">AC</span>
+  <h2>The acceptance criterion &mdash; added to all four, 18 September</h2>
+  <span class="cost lo">Low &mdash; field exists</span>
+</div>
+<p class="why">The first draft of all four directions showed the reader <b>what happened</b> and never <b>what should
+have happened</b>. That is not a missing nicety &mdash; it is the half of the triage decision that makes the decision
+possible, and it is a plausible reason 331 cases sit unlabeled.</p>
+
+<div class="note warnn">
+  <b class="h">The worked example</b>
+  <i>&ldquo;the Details tab rendered, but the calendar control never mounted&rdquo;</i> &mdash; <b>App bug or Test
+  script?</b> Unanswerable. Now add the criterion: <i>&ldquo;Then the calendar icon is displayed to the right of the
+  Settlement Date field.&rdquo;</i> <b>Now it is decidable.</b> If that is a genuine requirement, the app is at fault.
+  If the criterion over-specifies &mdash; the icon moved, or was never required &mdash; the test is.
+  <b>The Why is what happened; the criterion is what should have happened. A triager needs both.</b>
+</div>
+
+<div class="note" style="border-left-color:var(--success)">
+  <b class="h">Measured 18 September</b>
+  Acceptance criteria are <b>first-class objects with their own API</b> &mdash;
+  <span class="m">GET /api/platform/acceptance-criteria?app_project=…</span>.
+  <b>333 criteria, 1:1 with cases</b>, no orphans either way &middot;
+  <b>273 gherkin · 60 simple</b> &middot; <b>319 positive · 14 negative</b> &middot;
+  <b><span class="m">needs_review</span> true on all 333</b>, rendered nowhere.
+  Nothing below needs new data. Full recheck: <span class="m">Harness_TestCases_Acceptance_Criteria.md</span>.
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">AC1</span><span class="nm">A &amp; C &mdash; the &ldquo;Should:&rdquo; line</span>
+    <span class="tag exists">Field exists</span><span class="where">row / list item &middot; above the Why</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>One clamped line carrying the criterion &mdash; the <b>Then</b> clause when the format is gherkin, the statement when it is simple, with a format badge.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Puts <i>should</i> directly above <i>actually</i>, so the pair reads as one thought.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">The format badge is not decoration</b>Per the <span class="m">nl-flow.js</span> contract, Given/When/Then parses into typed <span class="m">navigate</span> and <span class="m">check</span> spec steps; a loose statement falls back to one untyped <i>&ldquo;Primary flow&rdquo;</i> blob with no checks. <b>60 of 333 cases are built on that weaker footing</b> and nothing currently marks them.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">AC2</span><span class="nm">B &mdash; the criterion above the Why, at full size</span>
+    <span class="tag exists">Field exists</span><span class="where">focus queue &middot; above the failure</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Full <b>Given / When / Then</b> as three labelled lines, at the same scale as the Why, with the format badge and an <b>Unreviewed</b> pill.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>B has one case per screen and therefore the most room of the four. This is where the criterion can be read properly rather than clamped.</p></div>
+  </div>
+  <div class="ev good"><b class="h">It strengthens B's case</b>B was the direction with the least context. With the criterion at full size above the failure, it becomes the direction with the <b>most</b> &mdash; the reader sees the standard, the failure and every step without scrolling.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">AC3</span><span class="nm">D &mdash; the criterion on the card face</span>
+    <span class="tag blocked">Trade-off</span><span class="where">Kanban card &middot; replaces the Why</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>The card shows the criterion instead of the Why. The Why moves to the expanded card.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>A card fits roughly 14 words. Of the two halves, the criterion is the more decision-relevant one.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">This is a real cost to D</b><b>Only one of the two fits on a card.</b> Every other direction shows both. If the board is chosen, accept that a triager decides from half the evidence unless they expand the card &mdash; which is one of the costs the board was already carrying at <span class="m">D3</span>.</div>
+</div>
+
+<div class="anno">
+  <div class="ah"><span class="pinL">AC4</span><span class="nm">C &mdash; the criterion block in the panel</span>
+    <span class="tag exists">Field exists</span><span class="where">detail panel &middot; above the Why</span></div>
+  <div class="fields">
+    <div class="fld"><div class="lb">What is it</div><p>Full text in a tinted block directly under the decision bar, above the failure callout and the steps.</p></div>
+    <div class="fld"><div class="lb">What it is for</div><p>Makes the panel read top to bottom as <b>decide &rarr; should &rarr; actually &rarr; where</b>.</p></div>
+  </div>
+  <div class="ev warnc"><b class="h">Observed today</b>The criterion renders <b>only on the Steps tab</b> &mdash; not on Info, where the failure and the triage control are. The two halves of the decision are one click apart on the live page.</div>
+</div>
+
+<div class="note warnn">
+  <b class="h" style="color:var(--warn)">A second backlog, the same size, that none of the four addresses</b>
+  <span class="m">needs_review</span> is <b>true on all 333 criteria</b> &mdash; not one has ever been reviewed.
+  That is a different job from triage: triage asks <i>why did this fail</i>, review asks <i>is this the right thing to
+  test at all</i>. <b>Not designed here.</b> Surfaced as a filter and a gap link on the Catalog
+  (<span class="m">AC6</span>); whether it deserves its own queue is <b>Q7</b>.
+</div>
+
+<!-- ==================================================================== compare -->
+<div class="dirhead" style="border-top-width:3px">
+  <h2 style="font-size:18px">Comparison</h2>
+</div>
+
+<table class="cmp">
+<tr><th style="width:17%"></th><th style="width:21%">A &middot; Annotated list</th><th style="width:21%">B &middot; Focus queue</th><th style="width:21%">C &middot; Split workbench</th><th>D &middot; Kanban board</th></tr>
+<tr><td><b>Unit of work</b></td><td>A row</td><td>A case</td><td>A selection</td><td>A card &mdash; or a whole column</td></tr>
+<tr><td><b>Cases on screen</b></td><td>~6</td><td>1</td><td>~8 listed, 1 open</td><td class="win">~16 across four columns</td></tr>
+<tr><td><b>Input per label</b></td><td>2&ndash;3 (click Accept)</td><td class="win"><b>1 keystroke</b></td><td>1&ndash;2</td><td>A drag (~2&ndash;3s) &mdash; or <b>one click per column</b> via <span class="m">D5</span></td></tr>
+<tr><td><b>Clearing 104 in one sitting</b></td><td>Slow &mdash; long scroll</td><td class="win">Fastest per case</td><td>Moderate</td><td class="win"><b>Fastest overall</b>, via deal-and-confirm</td></tr>
+<tr><td><b>Evidence shown per case</b></td><td class="win">Full Why sentence</td><td class="win"><b>Why at reading size + all steps</b></td><td>Why clamped to 2 lines, full in the panel</td><td>Why clamped hardest (~14 words)</td></tr>
+<tr><td><b>Acceptance criterion</b><br><span style="font-size:11px;color:var(--muted)">the other half of the decision</span></td>
+    <td class="win"><span class="m">AC1</span> &mdash; <b>Should:</b> line above the Why</td>
+    <td class="win"><span class="m">AC2</span> &mdash; <b>full Given / When / Then</b>. The most room of the four</td>
+    <td class="win"><span class="m">AC4</span> &mdash; full text in the panel, above the Why</td>
+    <td><span class="m">AC3</span> &mdash; replaces the Why on the card face. <b>Only one of the two fits</b></td></tr>
+<tr><td><b>Finding a specific case</b></td><td class="win">Search and scan</td><td>Must exit the queue</td><td class="win">Search, then the list</td><td>Search filters all columns</td></tr>
+<tr><td><b>Comparing two cases</b></td><td class="win">Both visible</td><td>Not possible</td><td>One at a time</td><td class="win">Side by side across columns</td></tr>
+<tr><td><b>Seeing the backlog as a whole</b></td><td>A number</td><td>A progress bar</td><td>A number</td><td class="win"><b>The shape of the board</b></td></tr>
+<tr><td><b>Retraining needed</b></td><td>Some &mdash; new layout</td><td><b>Significant</b> &mdash; new interaction model</td><td class="win"><b>None</b></td><td>Some &mdash; but the metaphor is familiar</td></tr>
+<tr><td><b>Needs new data</b></td><td colspan="4" style="color:var(--text2)">None, in any of the four. <span class="m">agent_guess</span> and <span class="m">failure_summary</span> are populated 50/50 today. The run strip in A and C needs <span class="m">recent_trend</span>, which is <span class="m">[]</span> &mdash; degrade to a single outcome until it is filled.</td></tr>
+<tr><td><b>Reusable elsewhere</b></td><td class="win">The row also serves Catalog and a request's Cases tab</td><td>Triage only</td><td>The panel also serves the case page</td><td>Triage only</td></tr>
+<tr><td><b>Depends on the volume assumption</b></td><td>No</td><td><b>Yes &mdash; entirely</b></td><td class="win">No</td><td>Partly &mdash; the board pays off in a session</td></tr>
+<tr><td><b>Accessibility / keyboard</b></td><td class="win">Standard</td><td class="win">Keyboard is the design</td><td class="win">Standard + J/K</td><td>Drag needs a keyboard equivalent (<span class="m">D9</span>)</td></tr>
+<tr><td><b>Build cost</b></td><td>Medium</td><td>High</td><td class="win">Low</td><td>Medium &mdash; drag, virtual scroll, ghost state</td></tr>
+<tr><td><b>Biggest risk</b></td><td>Long scroll at 104</td><td>Built for a session nobody has</td><td class="win">Inherits the split-pane speed ceiling</td><td><b><i>Confirm all</i> writes 61 labels in one click</b></td></tr>
+</table>
+
+<div class="dirhead" style="border-top-width:1px;margin-top:30px;padding-top:16px">
+  <h2 style="font-size:18px">Recommendation</h2>
+</div>
+
+<p class="why"><b>Build C, with A's row inside it. Ship B and D as modes on the same toolbar, not as competing pages.</b>
+Only one of the four has to be a page &mdash; B and D both need a list behind them for search and comparison, and both
+admit it (<span class="m">B10</span>, <span class="m">D10</span>). Treating all four as mutually exclusive is what
+would make this decision expensive.</p>
+
+<table class="cmp">
+<tr><th style="width:8%">#</th><th style="width:28%">Step</th><th>Reasoning</th></tr>
+<tr><td><b>1</b></td><td><b>Ship C</b></td>
+    <td>Every element already exists; the work is reordering and repair. No retraining, and it can go out while the
+        volume question is still open. It fixes the two worst things on the live page &mdash; a blind list and a
+        decision buried a screen and a half down.</td></tr>
+<tr><td><b>2</b></td><td><b>Use A's row as C's list item</b></td>
+    <td>One row component, built once, used on Triage, Catalog and a request's Cases tab. In a wide window C's list
+        can widen to A's full-width row and the panel becomes an overlay &mdash; so <b>A is C at a different
+        breakpoint</b>, not a different product.</td></tr>
+<tr><td><b>3</b></td><td><b>Add the view switch: List &middot; Board &middot; Focus</b></td>
+    <td>One control, three views over the same filtered set. B and D each cost a button rather than a rebuild, and
+        usage tells you which deserves real investment. <b>Build the switch before building either view</b> &mdash;
+        it is what keeps them cheap.</td></tr>
+<tr><td><b>4</b></td><td><b>Build D's <i>Sort by AI suggestion</i> first, whichever view wins</b></td>
+    <td><span class="m">D5</span> is the strongest single idea across all four directions and it is <b>not tied to the
+        board</b> &mdash; deal-and-confirm works as a bulk action on a list just as well. It is the only mechanism here
+        that turns 104 decisions into three.</td></tr>
+<tr><td><b>5</b></td><td><b>Make Review the primary, not Confirm all</b></td>
+    <td>In D as drawn, one click writes 61 labels. Until agreement is measured, the safe default is
+        <b>Review</b> &mdash; the column opens as a checklist and confirming is deliberate.</td></tr>
+<tr><td><b>6</b></td><td><b>Measure agreement before trusting one-click accept</b></td>
+    <td>Track how often a reader accepts the AI's suggestion unchanged. High agreement justifies Enter-to-accept and
+        Confirm-all. <b>Low agreement means the suggestion should not be pre-selected at all</b> &mdash; in any of the
+        four directions.</td></tr>
+</table>
+
+<div class="note" style="margin-top:14px">
+  <b class="h">If the board is what appeals, ask for the other version of it</b>
+  D as drawn puts <b>classifications</b> in columns, and classifications do not flow. A board whose columns are
+  <b>workflow states</b> &mdash; <i>Needs triage &rarr; Triaged &rarr; Raised as a bug &rarr; Won't fix</i> &mdash; with
+  the reason as a field on the card, is a board that behaves like one: cards genuinely move left to right, and
+  <i>Raised as a bug</i> finally answers the question none of these four screens answers today, which is
+  <b>what happens after a case is labelled</b>. Say the word and I will draw it as <b>D2</b>.
+</div>
+
+<div class="note warnn" style="margin-top:20px">
+  <b class="h">Still open &mdash; and worth settling before build starts</b>
+  <b>1. Is triage anybody's job?</b> 331 unlabeled is a workflow fact before it is a UI fact. None of these three
+  helps if no one is expected to do it.
+  <b>2. Does an accepted suggestion need an audit trail?</b> One keystroke leaves no evidence a human read anything.
+  Record who accepted, when, and whether they changed it &mdash; or treat it as equal to a hand-typed label?
+  Decide this <i>before</i> 331 labels are applied, not after.
+  <b>3. The three reasons.</b> The live Reason filter offers <i>Unlabeled &middot; Product bug &middot; Test defect
+  &middot; Feature unavailable</i>. All three directions assume those are right. If the vocabulary is wrong, the
+  decision controls change shape.
+</div>
+
+<div class="ft">
+  Drawn by the Business Analyst, <b>18 September 2026</b>. Direction A is carried over unchanged from
+  <span class="m">Harness_TestCases_Page_Mockup.html</span> (pins 1&ndash;15, agreed 16 Sep); B, C and D are new.
+  Counts, field names and population figures measured live on 16 Sep against
+  <span class="m">qops-harness.lab.gend.vn</span>; failure text is illustrative. Tokens per
+  <span class="m">Harness_UI_Tokens_Shipped_2026-08-20.md</span>. Annotation style follows
+  <span class="m">Harness_Request_List_As_Built.html</span>. Catalog and Runs are deliberately out of scope.
+</div>
+
+</div>
+<script>
+function setT(mode){
+  var r=document.documentElement;
+  if(mode==='system'){r.removeAttribute('data-theme');}else{r.setAttribute('data-theme',mode);}
+  ['light','dark','sys'].forEach(function(k){
+    var el=document.getElementById('b-'+k);
+    if(el) el.classList.toggle('on',(k==='sys'?'system':k)===mode);
+  });
+}
+</script>
+</body>
+</html>

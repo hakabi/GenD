@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test cases &mdash; page redesign</title>
+<style>
+  :root{
+    --brand:#0052CC; --brand-subtle:#DEEBFF; --brand-text:#0052CC;
+    --surface:#F4F5F7; --raised:#FFFFFF; --nav:#FFFFFF; --sunken:#F4F5F7; --input:#FAFBFC;
+    --hover:#EBECF0;
+    --text:#172B4D; --text2:#42526E; --muted:#6B778C; --disabled:#A5ADBA;
+    --border:#DFE1E6;
+    --success:#006644; --success-bg:#E3FCEF;
+    --danger:#DE350B; --danger-bg:#FFEBE6; --danger-fg:#BF2600;
+    --warn:#974F0C; --warn-bg:#FFF7E6; --warn-bd:#F5CD47;
+    --purple:#403294; --purple-bg:#EAE6FF;
+    --r:3px; --shadow:0 1px 3px rgba(9,30,66,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#0C66E4; --brand-subtle:#1C2B41; --brand-text:#579DFF;
+      --surface:#161A1D; --raised:#22272B; --nav:#1D2125; --sunken:#161A1D; --input:#22272B;
+      --hover:#2C333A;
+      --text:#B6C2CF; --text2:#9FADBC; --muted:#8C9BAB; --disabled:#738496;
+      --border:#38414A;
+      --success:#7EE2B8; --success-bg:#1C3329;
+      --danger:#FD9891; --danger-bg:#42221F; --danger-fg:#FD9891;
+      --warn:#F5CD47; --warn-bg:#332E1B; --warn-bd:#533F04;
+      --purple:#9F8FEF; --purple-bg:#2B273F;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+       font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pg{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:23px;font-weight:600;letter-spacing:-.016em;margin:6px 0 6px}
+  h2{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+     margin:34px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  h3{font-size:15px;font-weight:600;margin:20px 0 4px;letter-spacing:-.008em}
+  p{font-size:13.5px;color:var(--text2);margin:0 0 11px}
+  b,strong{color:var(--text)}
+  .mono{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-size:.9em}
+  .lead{font-size:14.5px;color:var(--text2);margin-bottom:16px}
+  .banner{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--r);
+          padding:11px 14px;margin:0 0 18px;font-size:12.5px;color:var(--text2);background:var(--raised)}
+  .banner b.h{display:block;color:var(--text);margin-bottom:3px;font-size:13px}
+  .banner.alarm{border-left-color:var(--danger);background:var(--danger-bg)}
+  .banner.alarm b.h{color:var(--danger-fg)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:7px 12px 7px 0;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text2)}
+  th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  td b{color:var(--text)}
+  ul{margin:6px 0 12px;padding-left:19px}
+  li{font-size:13.2px;color:var(--text2);margin-bottom:5px}
+  li b{color:var(--text)}
+  .num{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+  .bad{color:var(--danger-fg);font-weight:600}
+  .ok{color:var(--success);font-weight:600}
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:5px;box-shadow:var(--shadow);
+        overflow:hidden;margin:12px 0 4px}
+  .cap{padding:7px 13px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+       border-bottom:1px solid var(--border);color:var(--muted);background:var(--sunken);
+       display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .cap .side{font-weight:600;letter-spacing:0;text-transform:none;font-size:10.5px}
+  .cap.now{color:var(--danger-fg);background:var(--danger-bg)}
+  .cap.prop{color:var(--brand-text);background:var(--brand-subtle)}
+
+  /* ---------- app chrome ---------- */
+  .ui{background:var(--raised);font-size:11px;line-height:1.45;color:var(--text)}
+  .ui .m{font-family:"Fira Code",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .ui-hd{display:flex;align-items:baseline;gap:9px;padding:10px 14px 8px;border-bottom:1px solid var(--border)}
+  .ui-hd h4{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .ui-hd .sub{font-size:10.5px;color:var(--muted)}
+  .ui-hd .sp{margin-left:auto}
+  .bar{display:flex;gap:7px;align-items:center;padding:7px 14px;background:var(--sunken);
+       border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .fld{background:var(--input);border:1px solid var(--border);border-radius:var(--r);
+       padding:3px 9px;font-size:10.5px;color:var(--text2)}
+  .fld.on{border-color:var(--brand);color:var(--brand-text);background:var(--brand-subtle);font-weight:600}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+  .seg span{padding:3px 11px;font-size:10.5px;color:var(--text2);border-right:1px solid var(--border);background:var(--input)}
+  .seg span:last-child{border-right:0}
+  .seg span.on{background:var(--brand);color:#fff;font-weight:600}
+  .btn{padding:3px 11px;font-size:10.5px;border-radius:var(--r);border:1px solid var(--border);
+       background:var(--input);color:var(--text2);display:inline-block}
+  .btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+
+  .pill{display:inline-block;font-size:9px;font-weight:700;padding:1px 7px;border-radius:var(--r);
+        letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+  .p-fail{background:var(--danger-bg);color:var(--danger-fg)}
+  .p-pass{background:var(--success-bg);color:var(--success)}
+  .p-never{background:var(--sunken);color:var(--muted);border:1px solid var(--border)}
+  .p-new{background:var(--brand-subtle);color:var(--brand-text)}
+  .p-warn{background:var(--warn-bg);color:var(--warn)}
+  .p-dup{background:var(--purple-bg);color:var(--purple)}
+
+  .gh{display:flex;align-items:center;gap:9px;padding:6px 14px;background:var(--sunken);
+      border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)}
+  .gh b{font-size:11px;color:var(--text)}
+  .gh .sp{margin-left:auto}
+  .chev{width:10px;font-size:9px;color:var(--muted)}
+  .row{display:grid;grid-template-columns:16px 1fr 158px 96px;gap:11px;padding:8px 14px;align-items:start;
+       border-bottom:1px solid var(--border)}
+  .row.sel{background:var(--brand-subtle)}
+  .nm{display:block;font-size:11.5px;font-weight:600;line-height:1.35;color:var(--text)}
+  .pp{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .mt{display:block;font-size:9.5px;color:var(--disabled);margin-top:3px}
+  .tg{display:inline-block;font-size:9px;padding:1px 6px;border-radius:var(--r);
+      background:var(--sunken);color:var(--text2);border:1px solid var(--border);margin-right:3px}
+  .sug{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;padding:2px 7px;border-radius:var(--r);
+       background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd);font-weight:600}
+  .strip{display:inline-flex;gap:2px;vertical-align:middle}
+  .strip i{width:6px;height:11px;border-radius:1px;display:inline-block;background:var(--danger);opacity:.85}
+  .strip i.g{background:var(--success);opacity:.8}
+  .strip i.n{background:var(--border)}
+  .anno{grid-column:1/-1;font-size:8.5px;color:var(--brand-text);font-weight:700;letter-spacing:.05em;
+        text-transform:uppercase;padding-top:5px}
+  .inc{padding:10px 14px;border-bottom:1px solid var(--border);background:var(--danger-bg)}
+  .inc .t{font-size:12px;font-weight:700;color:var(--danger-fg)}
+  .inc .d{font-size:10.5px;color:var(--text2);margin-top:3px}
+  .meter{display:flex;height:7px;border-radius:2px;overflow:hidden;margin:8px 14px 5px;background:var(--border)}
+  .meter i{display:block;height:100%}
+  .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:9.5px;color:var(--muted);padding:0 14px 9px}
+  .lg span{display:inline-flex;align-items:center;gap:5px}
+  .sw{width:8px;height:8px;border-radius:2px;display:inline-block}
+  .ft{margin-top:32px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+  .q{border:1px solid var(--border);border-left:3px solid var(--warn-bd);border-radius:var(--r);
+     background:var(--raised);padding:11px 14px;margin:10px 0}
+  .q b.h{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="pg">
+
+<h1>Test cases &mdash; page redesign</h1>
+<p class="lead">Three tabs, one page: <b>Failed</b> &middot; <b>All cases</b> &middot; <b>Executed history</b>.
+Drawn to the same design contract as the Request page work (QG-169 / QG-171), so a QA reader learns one set
+of patterns rather than two.</p>
+
+<div class="banner">
+  <b class="h">Provenance</b>
+  Every number below was measured on <span class="mono">qops-harness.lab.gend.vn</span> on
+  <b>16 September 2026</b> &mdash; from the live UI and from <span class="mono">GET /api/platform/cases</span>
+  and <span class="mono">GET /api/platform/runs</span>. Nothing is carried over from an earlier document.
+  Read-only throughout: nothing was run, saved, deleted or re-triaged.
+</div>
+
+<div class="banner" style="border-left-color:var(--success)">
+  <b class="h">Decisions taken, 16 September</b>
+  <b>1.</b> Tabs renamed <b>Triage &middot; Catalog &middot; Runs</b>.
+  <b>2.</b> All three move onto <span class="mono">/cases?view=</span>; Runs leaves <span class="mono">/runs</span>.
+  <b>3.</b> The credential outage in &sect;1 is a <b>known platform bug, handled separately</b> &mdash; it is
+  evidence here, not the organising idea. Nothing in &sect;&sect;4&ndash;9 depends on it being fixed first.
+  <b>4.</b> Output is a proposal to discuss plus a visual mockup &mdash;
+  <span class="mono">Harness_TestCases_Page_Mockup.html</span>. Nothing filed to Jira.
+</div>
+
+<h2>1 &middot; The finding that reframes the page</h2>
+
+<div class="banner alarm">
+  <b class="h">The last 50 runs are not 50 problems. They are one problem, 50 times.</b>
+  Every run between <b>8 and 16 September</b> failed at <b>global setup</b> &mdash; before a single test step
+  executed &mdash; because the stored credential no longer authenticates
+  (<span class="mono">AADSTS50126</span>). 50 of 50 runs, across only 10 distinct cases; five of those cases
+  have now failed <b>eight nights in a row</b>.
+  <b>Nine days of nightly runs have produced no test signal at all</b>, and no screen in Harness says so.
+</div>
+
+<p>This is the argument for the redesign, not a footnote to it. All three tabs render <b>one row per record</b>
+&mdash; 105 failing cases, 50 run rows, 333 catalog rows &mdash; and the truth inside that data is a single
+sentence. A reader opening <span class="mono">/cases?view=triage</span> today sees <b>105 things to do</b>.
+The correct reading is <b>one credential to fix</b>. Rows cannot express that. The page needs a layer above them.</p>
+
+<h3>What the data actually holds, today</h3>
+<table>
+<tr><th style="width:24%">Measure</th><th style="width:20%">Value</th><th>Consequence for the UI</th></tr>
+<tr><td><b>Cases in catalog</b></td><td><span class="num">333</span></td><td>aloha 254 &middot; harness 79. No screen shows this total</td></tr>
+<tr><td><b>Distinct <span class="mono">feature</span></b></td><td><span class="num">220</span></td><td><b class="bad">186 are truncated case titles</b> (85%). 34 are real values &rarr; <b>1.5 cases per value</b></td></tr>
+<tr><td><b><span class="mono">category</span></b></td><td><span class="mono">default</span> &times;333</td><td>The second grouping axis is empty. There is nothing to group by</td></tr>
+<tr><td><b><span class="mono">triage</span></b></td><td><span class="num">331</span> unlabeled</td><td>Two cases labelled in the catalog's entire lifetime</td></tr>
+<tr><td><b>Last run</b></td><td>216 passed &middot; 105 failed &middot; <span class="num">12</span> never run</td><td>12 cases have never executed. Nothing surfaces them</td></tr>
+<tr><td><b>Near-duplicate names</b></td><td><span class="num">14</span> groups / 32 cases</td><td>One check written four ways sits in the catalog as four cases</td></tr>
+<tr><td><b><span class="mono">agent_guess</span></b></td><td>populated <b class="ok">50/50</b></td><td><b>An agent already guesses the triage reason on every run. The UI never shows it</b></td></tr>
+<tr><td><b><span class="mono">failure_summary</span></b></td><td>populated <b class="ok">50/50</b></td><td>Ships as the <i>Why:</i> line &mdash; but only inside a case's Info tab</td></tr>
+<tr><td><b><span class="mono">failed_step</span></b></td><td>populated <b class="bad">0/50</b></td><td><b>FAILED STEP is a data gap, not a rendering bug.</b> Do not design around it</td></tr>
+<tr><td><b><span class="mono">recent_trend</span></b></td><td><span class="mono">[]</span> on all 333</td><td>Flakiness cannot be shown until this is filled</td></tr>
+<tr><td><b>screenshots &middot; steps &middot; Allure</b></td><td>0/50 each</td><td>Three detail panels that are always empty</td></tr>
+<tr><td><b><span class="mono">telemetry_complete</span></b></td><td><span class="mono">false</span> &times;50</td><td>The AI / Auto / AI-fallback zeros are <b>not measurements</b> &mdash; nothing was collected</td></tr>
+</table>
+
+<div class="q">
+  <b class="h">The rule this imposes on every screen below</b>
+  A field that is never populated must not render as <span class="mono">&mdash;</span> or <span class="mono">0</span>.
+  An em dash reads as <i>"we measured, and it was nothing"</i>; a zero reads as <i>"zero AI steps were used"</i>.
+  Both are false. Either populate the field or label it <b>Not collected</b>, and hide it entirely when it is
+  never collected for anyone. The Executed history detail panel currently shows five such fields in a row.
+</div>
+
+<h2>2 &middot; What is wrong with the three tabs as built</h2>
+
+<p>Taken one at a time, each screen is competent. Taken together they are <b>three different applications sharing a
+sidebar</b> &mdash; different layouts, different row grammar, different vocabulary &mdash; and one of them is not
+even on the same route.</p>
+
+<table>
+<tr><th style="width:15%">Tab</th><th style="width:22%">Layout today</th><th>The problem</th></tr>
+<tr>
+  <td><b>Failed</b><br><span class="mono" style="font-size:10px">/cases?view=triage</span></td>
+  <td>Five counter cards, then a list&nbsp;+&nbsp;detail split</td>
+  <td><b>Three of the five counters read 0</b> (App bug 0, New feature 0, Test script 1). They take the full width
+      above the fold and carry almost nothing. The two that do carry something &mdash; <b>105 failing now</b> and
+      <b>104 needs triage</b> &mdash; say nearly the same thing twice. Below them sit 105 undifferentiated rows for
+      what is, this week, one incident. The selected case's last run reads <b>17 August</b>, a month old, while runs
+      execute nightly &mdash; so the list is not ordered by anything a reader would expect.</td>
+</tr>
+<tr>
+  <td><b>All cases</b><br><span class="mono" style="font-size:10px">/cases?view=all</span></td>
+  <td>Table + right-hand panel</td>
+  <td>A different layout, row and selection model from the tab beside it. <b>No total appears anywhere</b> &mdash;
+      the catalog holds 333 cases and the page never says so. The <b>Feature</b> column, the only grouping axis, is a
+      truncated case title on 85% of rows; <b>Triage</b> reads <span class="mono">unlabeled</span> on 331 of 333.
+      Two of the five default columns are therefore dead, while
+      <span class="mono">created_by</span>, <span class="mono">last_run_by</span> and <span class="mono">case_id</span>
+      exist in the API and are hidden behind <i>Configure columns</i>.</td>
+</tr>
+<tr>
+  <td><b>Executed history</b><br><span class="mono" style="font-size:10px">/runs</span></td>
+  <td>Table + definition-list panel</td>
+  <td><b>Not on the <span class="mono">/cases</span> route at all</b>, so the "three tabs" are two URLs plus a foreign
+      one, and deep-linking and Back behave inconsistently between them. The <b>Run</b> column shows a truncated UUID;
+      the <b>Case</b> column shows a raw UUID whenever the case no longer resolves. Every row reads
+      <span class="mono">failed &middot; 0 &middot; 0</span>. Eight consecutive identical failures of one case render as
+      eight identical rows. The detail panel is <b>dev telemetry</b> &mdash; return code, spec path, session file &mdash;
+      not an answer to "what broke".</td>
+</tr>
+</table>
+
+<h3>One thing is genuinely good and must survive</h3>
+<p>The <b>Why:</b> paragraph on a case's Info tab is a plain-language, LLM-written explanation of the failure, and it is
+populated on every run. It is the most useful element on the page &mdash; and it is three clicks deep, inside a tab,
+inside a panel, behind a selection. <b>It belongs on the row.</b></p>
+
+<h2>3 &middot; The proposal in one sentence</h2>
+
+<p style="font-size:15px;color:var(--text)"><b>Give all three tabs one shell, one row grammar and one vocabulary
+&mdash; then put a band above each list that states the situation, so the reader is not left to infer it from
+105 rows.</b></p>
+
+<table>
+<tr><th style="width:8%">#</th><th style="width:26%">Move</th><th>What it does</th></tr>
+<tr><td><b>M1</b></td><td><b>Group failures by cause, when they share one</b>
+    <br><span style="font-size:11px;color:var(--muted)">secondary &mdash; see decision 3</span></td>
+    <td>An optional band that folds failures sharing a signature into one row with one action. Useful whenever a
+        cluster exists; <b>collapsed and out of the way when it does not</b>. This is an affordance, not the page's
+        centre of gravity &mdash; the row-level improvements in M2&ndash;M3 stand on their own.</td></tr>
+<tr><td><b>M2</b></td><td><b>Turn <span class="mono">agent_guess</span> into a one-click triage</b></td>
+    <td>The agent already guesses a reason on 50/50 runs. Show it as a pre-filled suggestion the reader accepts or
+        overrides. This is the only realistic path from <b>331 unlabeled</b> to a labelled catalog.</td></tr>
+<tr><td><b>M3</b></td><td><b>One row, everywhere</b></td>
+    <td>Name, then the <b>Why:</b> line, then chips, then outcome and recency. The same row renders in Failed,
+        All cases and a request's Cases tab &mdash; matching QG-174's grouped manifest.</td></tr>
+<tr><td><b>M4</b></td><td><b>Collapse repeat runs</b></td>
+    <td>Executed history groups consecutive runs of one case into a single row with a pass/fail strip, so
+        "failing every night since 8 Sep" is visible without counting rows.</td></tr>
+<tr><td><b>M5</b></td><td><b>Say the total, and name the gaps</b></td>
+    <td>333 cases &middot; 12 never run &middot; 32 in near-duplicate groups &middot; 331 unlabeled. These are the
+        catalog's real health numbers and none of them is currently displayed.</td></tr>
+<tr><td><b>M6</b></td><td><b>Hide what is never collected</b></td>
+    <td>Screenshot, failed step, AI/Auto/AI-fallback and Allure render as data today and are not. Label them
+        <b>Not collected</b> or remove them until the pipeline fills them.</td></tr>
+<tr><td><b>M7</b></td><td><b>Put Runs on <span class="mono">/cases</span></b> <span style="font-size:11px;color:var(--success)">&mdash; decided</span></td>
+    <td><span class="mono">/cases?view=history</span>, so all three tabs share a route, a shell and the
+        <span class="mono">?view=</span> deep-link contract the Request page already uses for
+        <span class="mono">?tab=</span>.</td></tr>
+</table>
+
+<h2>4 &middot; The shared shell</h2>
+
+<p>One header, one filter bar, one tab strip &mdash; identical across the three views. Only the band and the list
+below change. This is the same construction as the Request detail page: a <b>strip</b> that states the situation
+(QG-173) above a <b>list</b> that is the content (QG-174).</p>
+
+<div class="card">
+  <div class="cap prop">Proposed &mdash; shared shell<span class="side">identical on all three tabs</span></div>
+  <div class="ui">
+    <div class="ui-hd">
+      <h4>Test cases</h4>
+      <span class="sub m">333 in catalog &middot; aloha 254 &middot; harness 79</span>
+      <span class="sp"></span>
+      <span class="btn">Project: All</span>
+      <span class="btn">Environment: default</span>
+    </div>
+    <div class="bar">
+      <span class="seg"><span class="on">Failed 105</span><span>All cases 333</span><span>Executed history</span></span>
+      <span class="sp" style="flex:1"></span>
+      <span class="fld">Search name, ID or error&hellip;</span>
+      <span class="fld">Feature</span>
+      <span class="fld">Reason</span>
+      <span class="fld">Outcome</span>
+      <span class="btn">Save this view</span>
+    </div>
+    <div class="anno" style="padding:6px 14px 8px;grid-column:auto">&uarr; counts live in the tab strip, so switching views never loses them &mdash; matches QG-152</div>
+  </div>
+</div>
+
+<ul>
+  <li><b>The tab strip carries the counts.</b> Today the counts live in cards that disappear when you switch tab, so
+      the reader cannot compare 105 failing against 333 total without navigating.</li>
+  <li><b>One search box searches names, IDs and error text.</b> Today you cannot search by what broke &mdash; only by
+      ID or title &mdash; even though <span class="mono">failure_summary</span> is populated on every run.</li>
+  <li><b>Save this view</b> replaces the five fixed counters: a reader saves <i>Never run</i>, <i>Failing 3+ nights</i>
+      or <i>My cases</i> rather than being given three counters that read 0.</li>
+  <li><b>Outcome, not status.</b> Same derived vocabulary as the Request page (QG-141): <b>Passed &middot; Failed
+      &middot; Never run &middot; Flaky</b>, computed on read, raw status never displayed.</li>
+</ul>
+
+<h2>5 &middot; Tab A &mdash; Triage <span style="text-transform:none;letter-spacing:0;font-weight:400">(was Failed)</span></h2>
+
+<p>Renaming is optional; the behaviour is not. The page opens on <b>what is wrong right now</b>, stated once, with
+the cases that belong to it folded underneath.</p>
+
+<div class="two">
+  <div class="card">
+    <div class="cap now">As built &mdash; 16 Sep</div>
+    <div class="ui">
+      <div class="bar" style="gap:4px">
+        <span class="fld"><b class="m">105</b> Failing now</span>
+        <span class="fld"><b class="m" style="color:var(--disabled)">0</b> App bug</span>
+        <span class="fld"><b class="m">1</b> Test script</span>
+        <span class="fld"><b class="m" style="color:var(--disabled)">0</b> New feature</span>
+        <span class="fld"><b class="m">104</b> Needs triage</span>
+      </div>
+      <div class="row" style="grid-template-columns:16px 1fr">
+        <span></span>
+        <span><span class="nm">All cases list loads with pagination or scrollable catalog when navigating to cases view</span>
+        <span class="mt m">all-cases-list-loads-with-pagination-or-scrollab &middot; aloha &middot; 0:07</span></span>
+      </div>
+      <div class="row" style="grid-template-columns:16px 1fr">
+        <span></span>
+        <span><span class="nm">Application loads without redirect loop and displays main fund navigation and Overview tab when navigating to workbench-app.lab.gend.vn</span>
+        <span class="mt m">application-loads-without-redirect-loop-and-disp &middot; aloha &middot; 0:19</span></span>
+      </div>
+      <div class="row" style="grid-template-columns:16px 1fr">
+        <span></span>
+        <span><span class="nm">Direct test</span><span class="mt m">cash-forecast &middot; aloha &middot; 0:19</span></span>
+      </div>
+      <div class="lg" style="padding-top:9px">103 more rows, none of which say why they failed</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cap prop">Proposed</div>
+    <div class="ui">
+      <div class="inc">
+        <div class="t">Login fails at global setup &mdash; nothing has run for 9 days</div>
+        <div class="d"><b>5 cases &middot; 40 runs &middot; since 8 Sep</b> &middot; stored credential rejected
+          (<span class="mono">AADSTS50126</span>). No test step has executed in any of these runs.</div>
+        <div style="margin-top:7px">
+          <span class="btn pri">Fix credential</span>
+          <span class="btn">Label all 5 &middot; Test script</span>
+          <span class="btn">Mute until fixed</span>
+        </div>
+      </div>
+      <div class="gh"><span class="chev">&#9660;</span><b>Real test failures</b><span>3 cases</span><span class="sp"></span><span>not explained by the incident above</span></div>
+      <div class="row">
+        <span><input type="checkbox" disabled></span>
+        <span>
+          <span class="nm">Calendar icon is displayed next to Settlement Date</span>
+          <span class="pp">Why: the Details tab rendered but the calendar control never mounted &mdash; the locator resolved to zero nodes after a 30s wait.</span>
+          <span class="mt"><span class="tg">cash-forecast</span><span class="tg">aloha</span></span>
+        </span>
+        <span><span class="sug">Suggested: Test script</span><br><span class="mt">accept &middot; change &middot; note</span></span>
+        <span><span class="pill p-fail">Failed</span><br><span class="mt m"><span class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> 8 nights</span></span>
+      </div>
+      <div class="row">
+        <span><input type="checkbox" disabled></span>
+        <span>
+          <span class="nm">Verify NAV is numeric on Risk dashboard</span>
+          <span class="pp">Why: the Risk tab loaded and the table rendered, but the NAV column contained an empty string for row 1.</span>
+          <span class="mt"><span class="tg">risk-dashboard</span><span class="tg">aloha</span></span>
+        </span>
+        <span><span class="sug">Suggested: App bug</span><br><span class="mt">accept &middot; change &middot; note</span></span>
+        <span><span class="pill p-fail">Failed</span><br><span class="mt m"><span class="strip"><i class="g"></i><i class="g"></i><i></i><i class="g"></i><i></i><i></i><i class="g"></i><i></i></span> flaky</span></span>
+      </div>
+      <div class="anno" style="padding:5px 14px 9px">&uarr; the Why line is the existing failure_summary &middot; the suggestion is the existing agent_guess &middot; the strip is recent_trend once populated</div>
+    </div>
+  </div>
+</div>
+
+<h3>What changed, and why</h3>
+<table>
+<tr><th style="width:26%">Change</th><th>Reason</th></tr>
+<tr><td><b>Five counters &rarr; one incident band</b></td>
+    <td>Three counters read 0 and two are near-duplicates of each other. The band says what the counters were trying
+        to imply, in a sentence, with the action attached.</td></tr>
+<tr><td><b>Failures grouped by signature</b></td>
+    <td>102 of 105 failing cases this week share one cause. Grouping by cause turns a 105-row backlog into
+        <b>one fix plus three real failures</b>.</td></tr>
+<tr><td><b>Why on the row</b></td>
+    <td><span class="mono">failure_summary</span> is populated on every run and currently requires a click and two tab
+        selections to read. Reading a failure list should not require opening each failure.</td></tr>
+<tr><td><b>Suggested reason on the row</b></td>
+    <td><span class="mono">agent_guess</span> is populated on every run and shown nowhere. This is the lever on
+        <b>331 unlabeled</b>: accept-or-override is one click; today's flow is open &rarr; scroll &rarr; select &rarr;
+        type &rarr; <i>Save triage</i>.</td></tr>
+<tr><td><b>Run strip and "8 nights"</b></td>
+    <td>Recency and repetition are the two things a triager needs first, and neither is currently expressible.
+        Needs <span class="mono">recent_trend</span> filled &mdash; it is <span class="mono">[]</span> on all 333 today.</td></tr>
+<tr><td><b>Bulk label on the band</b></td>
+    <td>Labelling five cases with one shared cause should be one action. The row checkbox and <i>Run</i> already exist
+        here, so the selection model does not need inventing.</td></tr>
+</table>
+
+<h2>6 &middot; Tab B &mdash; Catalog <span style="text-transform:none;letter-spacing:0;font-weight:400">(was All cases)</span></h2>
+
+<p>The catalog answers a different question: <b>what do we have, and is it healthy?</b> Today it answers neither
+&mdash; it shows no total, and its two descriptive columns are dead.</p>
+
+<div class="card">
+  <div class="cap prop">Proposed &mdash; catalog</div>
+  <div class="ui">
+    <div class="ui-hd" style="padding-bottom:4px">
+      <h4 style="font-size:13px">333 cases</h4>
+      <span class="sub m">216 passed &middot; 105 failed &middot; 12 never run</span>
+      <span class="sp"></span>
+      <span class="btn">Group by: Feature</span>
+      <span class="btn">Columns</span>
+    </div>
+    <div class="meter">
+      <i style="width:64.9%;background:var(--success)"></i>
+      <i style="width:31.5%;background:var(--danger)"></i>
+      <i style="width:3.6%;background:var(--disabled)"></i>
+    </div>
+    <div class="lg">
+      <span><i class="sw" style="background:var(--success)"></i>216 passed</span>
+      <span><i class="sw" style="background:var(--danger)"></i>105 failed</span>
+      <span><i class="sw" style="background:var(--disabled)"></i>12 never run</span>
+      <span style="margin-left:auto"><b style="color:var(--danger-fg)">331 unlabeled</b> &middot; <b style="color:var(--purple)">32 in 14 near-duplicate groups</b></span>
+    </div>
+
+    <div class="gh" style="background:var(--warn-bg);color:var(--warn)">
+      <span class="chev">&#9654;</span><b style="color:var(--warn)">Needs your attention</b>
+      <span class="sp"></span><span style="color:var(--warn)">12 never run &middot; 32 near-duplicates &middot; 186 features are truncated titles</span>
+    </div>
+
+    <div class="gh"><span class="chev">&#9660;</span><b>auth</b><span>7 cases</span><span class="sp"></span><span>6 passed &middot; 1 failed</span></div>
+    <div class="row">
+      <span><input type="checkbox" disabled></span>
+      <span><span class="nm">Application navigates to authenticated dashboard when valid credentials are entered and Login is clicked</span>
+        <span class="mt"><span class="tg">aloha</span><span class="tg m">auth-0041</span> created by quan@gend.vn</span></span>
+      <span><span class="mt">unlabeled</span></span>
+      <span><span class="pill p-never">Never run</span></span>
+    </div>
+    <div class="row">
+      <span><input type="checkbox" disabled></span>
+      <span><span class="nm">Error message displayed when entering invalid credentials and clicking Login</span>
+        <span class="mt"><span class="tg">aloha</span><span class="tg m">auth-0042</span> created by quan@gend.vn</span></span>
+      <span><span class="mt">unlabeled</span></span>
+      <span><span class="pill p-pass">Passed</span><span class="mt m">2d ago</span></span>
+    </div>
+
+    <div class="gh" style="background:var(--purple-bg);color:var(--purple)">
+      <span class="chev">&#9660;</span><b style="color:var(--purple)">pipeline</b><span style="color:var(--purple)">9 cases</span>
+      <span class="sp"></span><span class="pill p-dup">4 look like one check</span>
+    </div>
+    <div class="row">
+      <span><input type="checkbox" disabled></span>
+      <span>
+        <span class="nm">Verify sub tab 'Overview' is displayed with blue background when clicking tab Pipeline</span>
+        <span class="pp" style="color:var(--purple)">3 near-identical siblings: &ldquo;&hellip;when clicking 'Pipeline' tab&rdquo; &middot; &ldquo;&hellip;tab 'Pipeline'&rdquo; &middot; &ldquo;'Overview' sub tab&hellip;&rdquo;</span>
+        <span class="mt"><span class="tg">aloha</span></span>
+      </span>
+      <span><span class="btn">Keep one</span> <span class="btn">Keep all</span></span>
+      <span><span class="pill p-pass">Passed</span><span class="mt m">1d ago</span></span>
+    </div>
+
+    <div class="gh" style="color:var(--disabled)">
+      <span class="chev">&#9654;</span><b style="color:var(--text2)">Unclassified</b><span>186 cases</span>
+      <span class="sp"></span><span>feature is a truncated case title &mdash; not a grouping value</span>
+    </div>
+    <div class="anno" style="padding:6px 14px 9px">&uarr; the grouping degrades honestly, exactly as the request manifest degrades to one Unclassified group</div>
+  </div>
+</div>
+
+<ul>
+  <li><b>The health strip replaces the missing total.</b> 333 / 216 / 105 / 12 in one line. The "never run" number has
+      no home at all today.</li>
+  <li><b>Near-duplicates get a band and two verbs.</b> <i>Use existing case</i> and <i>Keep as new case</i> already
+      exist in the codebase on the review path &mdash; this reuses them rather than inventing a merge.</li>
+  <li><b>186 truncated-title features collapse into one honest group</b> instead of 186 groups of one. The group header
+      states the cause, so the reader is not left thinking the catalog is simply very diverse.</li>
+  <li><b>The row shows <span class="mono">created_by</span> and <span class="mono">case_id</span></b>, both already in
+      the API and both currently hidden behind <i>Configure columns</i>.</li>
+  <li><b>Triage stays visible but honest.</b> It reads <span class="mono">unlabeled</span> on 331 rows; the aggregate
+      belongs in the strip, not repeated 331 times down a column.</li>
+</ul>
+
+<h2>7 &middot; Tab C &mdash; Runs <span style="text-transform:none;letter-spacing:0;font-weight:400">(was Executed history)</span></h2>
+
+<p>A run log should answer <b>did anything change, and what broke</b>. Today it answers <i>here are 50 UUIDs</i>.</p>
+
+<div class="two">
+  <div class="card">
+    <div class="cap now">As built &mdash; 16 Sep</div>
+    <div class="ui">
+      <div class="gh"><b>Run</b><span>Case</span><span class="sp"></span><span>Status &middot; AI &middot; Auto</span></div>
+      <div class="row" style="grid-template-columns:1fr 92px">
+        <span><span class="nm m">b4dd6169-6af&hellip;</span><span class="mt m">calendar-icon-is-displayed-next-to-settlement-date-when-n-aaa015</span></span>
+        <span><span class="pill p-fail">failed</span><span class="mt m">0 &middot; 0</span></span>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 92px">
+        <span><span class="nm m">2aca22dd-dbe&hellip;</span><span class="mt m">application-loads-without-redirect-loop-and-displays-main-5bf6bd</span></span>
+        <span><span class="pill p-fail">failed</span><span class="mt m">0 &middot; 0</span></span>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 92px">
+        <span><span class="nm m">a22e1f23-7d5&hellip;</span><span class="mt m">a353de7f-e40b-44dd-bc50-f059e102fe7d</span></span>
+        <span><span class="pill p-fail">failed</span><span class="mt m">0 &middot; 0</span></span>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 92px">
+        <span><span class="nm m">bd4515db-1fa&hellip;</span><span class="mt m">calendar-icon-is-displayed-next-to-settlement-date-when-n-aaa015</span></span>
+        <span><span class="pill p-fail">failed</span><span class="mt m">0 &middot; 0</span></span>
+      </div>
+      <div class="lg" style="padding-top:9px">46 more, all <span class="mono">failed &middot; 0 &middot; 0</span>.
+        The Case column is a raw UUID when the case no longer resolves. The AI and Auto zeros are not measurements &mdash;
+        <span class="mono">telemetry_complete</span> is false on all 50.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cap prop">Proposed</div>
+    <div class="ui">
+      <div class="inc">
+        <div class="t">9 consecutive nights, 0 test signal</div>
+        <div class="d">Every run since <b>8 Sep</b> stopped at global setup. <b>No step has executed.</b>
+          Pass rate for the period is not 0% &mdash; it is <b>unmeasured</b>.</div>
+      </div>
+      <div class="gh"><span class="chev">&#9660;</span><b>Nightly &middot; aloha</b><span>8 Sep &ndash; 16 Sep</span><span class="sp"></span><span>5 cases &middot; 40 runs</span></div>
+      <div class="row" style="grid-template-columns:1fr 160px 104px">
+        <span>
+          <span class="nm">Calendar icon is displayed next to Settlement Date</span>
+          <span class="pp">Why: global setup could not authenticate &mdash; invalid username or password (AADSTS50126).</span>
+          <span class="mt">from <b class="m">REQ-1042</b> &middot; spec <span class="m">cash-forecast/calendar-icon&hellip;.spec.ts</span></span>
+        </span>
+        <span><span class="sug">Suggested: Test script</span></span>
+        <span><span class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="mt m">8 fails &middot; 8 nights</span>
+          <span class="mt">expand runs</span></span>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 160px 104px">
+        <span>
+          <span class="nm">Application loads without redirect loop and displays main fund navigation</span>
+          <span class="pp">Why: global setup could not authenticate &mdash; invalid username or password (AADSTS50126).</span>
+          <span class="mt">from <b class="m">REQ-1039</b></span>
+        </span>
+        <span><span class="sug">Suggested: Test script</span></span>
+        <span><span class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="mt m">8 fails &middot; 8 nights</span></span>
+      </div>
+      <div class="lg" style="padding-top:9px;border-top:1px solid var(--border)">
+        <span>Not collected this period: <b>screenshots</b> &middot; <b>failed step</b> &middot; <b>AI / automation counts</b> &middot; <b>Allure</b></span>
+      </div>
+      <div class="anno" style="padding:4px 14px 9px">&uarr; empty fields stated once as Not collected, rather than rendered as &mdash; and 0 on 50 rows</div>
+    </div>
+  </div>
+</div>
+
+<ul>
+  <li><b>Runs collapse by case.</b> One row per case per streak, with a strip. "8 fails, 8 nights" is the fact;
+      50 rows is the raw material.</li>
+  <li><b>The run UUID leaves the front of the row.</b> Nobody recognises <span class="mono">b4dd6169</span>. The case
+      name is the identity; the UUID belongs in the detail panel where it already is.</li>
+  <li><b>Back-link to the request.</b> <span class="mono">quest_id</span> is populated on 50/50 runs. This closes the
+      "which request produced this?" gap the UX review called the most repeated confusion &mdash; and matches the
+      round-trip contract in QG-176 / QG-177.</li>
+  <li><b>Never show a pass rate computed from setup failures.</b> Nine days of no signal is not a 0% pass rate, and
+      a dashboard that reports it as one will be wrong in the most damaging direction.</li>
+</ul>
+
+<h2>8 &middot; The consistency contract with the Request page</h2>
+
+<p>This is the part that has to hold, whichever visual direction is chosen. Each row below is a pattern the Request
+work already settled; the Test cases page should not re-answer any of them differently.</p>
+
+<table>
+<tr><th style="width:20%">Pattern</th><th style="width:34%">Request page (as specified)</th><th>Test cases page (proposed)</th></tr>
+<tr><td><b>Route &amp; deep link</b></td>
+    <td><span class="mono">/requests/{key}?tab=cases|info|execution|history</span> &mdash; QG-165, QG-172</td>
+    <td><span class="mono">/cases?view=triage|all|history</span> for the list;
+        <span class="mono">/cases/{case_id}?tab=info|steps|history|groups</span> for a case.
+        <b>Moves Executed history off <span class="mono">/runs</span></b></td></tr>
+<tr><td><b>Derived outcome</b></td>
+    <td><span class="mono">outcome</span> computed on read; raw <span class="mono">status</span> never displayed &mdash; QG-141</td>
+    <td>Same vocabulary and the same rule: <b>Passed &middot; Failed &middot; Never run &middot; Flaky</b></td></tr>
+<tr><td><b>Header strip</b></td>
+    <td>The request collapses to a strip above the content &mdash; QG-173</td>
+    <td>The incident band and the health strip occupy exactly that slot</td></tr>
+<tr><td><b>Grouped manifest</b></td>
+    <td>Cases grouped by <span class="mono">category</span>, collapsible headers, degrades to one
+        <i>Unclassified</i> group &mdash; QG-174</td>
+    <td>Grouped by <span class="mono">feature</span>, collapsible headers, degrades to one <i>Unclassified</i> group
+        &mdash; <b>and it will degrade, on 186 of 333 cases</b></td></tr>
+<tr><td><b>One-line purpose</b></td>
+    <td>A sentence saying what the case checks &mdash; QG-168</td>
+    <td>Same slot on the row. On a failing case it carries the <b>Why</b> instead, from
+        <span class="mono">failure_summary</span></td></tr>
+<tr><td><b>Gaps made visible</b></td>
+    <td>Coverage gaps shown in the manifest &mdash; QG-175</td>
+    <td>Never run &middot; unlabeled &middot; near-duplicate &middot; unclassified, in the health strip</td></tr>
+<tr><td><b>Round trip</b></td>
+    <td>Opening a case and coming back lands where you left &mdash; QG-176, QG-177</td>
+    <td>Same contract, and the case page links back to its request via <span class="mono">quest_id</span></td></tr>
+<tr><td><b>Keyboard</b></td>
+    <td>j/k, Enter, Esc, Back &mdash; QG-167</td>
+    <td>Same bindings. A triager labelling 100 cases is the strongest case for them in the product</td></tr>
+<tr><td><b>Tokens</b></td>
+    <td>Atlassian set, <span class="mono">--r: 3px</span>, no shadows in dark, OS system font</td>
+    <td>Identical. <b>Nothing is a capsule</b>; depth in dark mode comes from the surface ladder only</td></tr>
+</table>
+
+<div class="q">
+  <b class="h">One divergence worth calling out</b>
+  The Request list <b>deliberately cut</b> the row checkbox and <i>Configure columns</i>, because neither existed on
+  <span class="mono">/requests</span> and no batch endpoint backed them. On <span class="mono">/cases</span> both
+  genuinely ship and a batch route exists. <b>Keep them here.</b> Consistency means the same pattern where the
+  same capability exists &mdash; not removing a working control to match a page that never had one.
+</div>
+
+<h2>9 &middot; Suggested order</h2>
+
+<table>
+<tr><th style="width:6%">#</th><th style="width:30%">Step</th><th style="width:14%">Cost</th><th>Why here</th></tr>
+<tr><td><b>1</b></td><td><b>Fix the credential</b></td><td>Not a UI change</td>
+    <td>Nine days of nightly runs are producing nothing. Every number on every screen is currently a measure of one
+        expired secret. Nothing else on this list can be validated until it is fixed.</td></tr>
+<tr><td><b>2</b></td><td><b>Surface <span class="mono">agent_guess</span> as a suggested reason</b></td><td>Low &mdash; field exists</td>
+    <td>Highest value per unit of work on the page. It is the only realistic route from 331 unlabeled to a labelled
+        catalog, and it needs no new data.</td></tr>
+<tr><td><b>3</b></td><td><b>Why line on the row</b></td><td>Low &mdash; field exists</td>
+    <td>Turns a failure list into something readable without opening every row. Also the shared row grammar that
+        items 5&ndash;7 depend on.</td></tr>
+<tr><td><b>4</b></td><td><b>Label or hide never-collected fields</b></td><td>Low</td>
+    <td>Stops the UI asserting things that are not true. Cheap, and it removes a standing source of wrong conclusions
+        on the Dashboard as well.</td></tr>
+<tr><td><b>5</b></td><td><b>Incident band on Failed</b></td><td>Medium</td>
+    <td>Needs a signature-grouping rule. Start with the error line from <span class="mono">failure_summary</span> &mdash;
+        it already clusters cleanly this week.</td></tr>
+<tr><td><b>6</b></td><td><b>Collapse repeat runs + request back-link</b></td><td>Medium</td>
+    <td><span class="mono">quest_id</span> is populated; the grouping is a read-side transform.</td></tr>
+<tr><td><b>7</b></td><td><b>Catalog health strip + duplicate band</b></td><td>Medium</td>
+    <td>Near-duplicate detection is the only genuinely new computation, and the dedupe agent already exists.</td></tr>
+<tr><td><b>8</b></td><td><b>Feature grouping</b></td><td>Blocked</td>
+    <td><b>Do not build this until classification lands.</b> With 186 of 220 values being truncated titles, the tree
+        would have 186 branches of one. Ship the honest <i>Unclassified</i> group instead and let it shrink.</td></tr>
+</table>
+
+<h2>10 &middot; Open questions</h2>
+
+<div class="q" style="border-left-color:var(--success)"><b class="h">Closed &mdash; 16 September</b>
+<b>Tab names:</b> renamed <b>Triage &middot; Catalog &middot; Runs</b>.
+<b>Route:</b> all three move to <span class="mono">/cases?view=</span>; Runs leaves <span class="mono">/runs</span>,
+with a redirect so existing bookmarks keep working.
+<b>Cause-grouping:</b> demoted to a secondary affordance &mdash; the credential outage is a known platform bug being
+handled separately, so the redesign is not built around it.
+<b>Output:</b> proposal plus visual mockup, nothing filed.</div>
+
+<div class="q"><b class="h">Q1 &mdash; Do nightly failures usually cluster?</b>
+Still worth knowing, now for sizing rather than for the page's shape. If clusters are common the cause-band earns a
+place; if failures are normally independent it stays collapsed and costs nothing.
+<b>Needed:</b> a fortnight of run history once the credential is fixed.</div>
+
+<div class="q"><b class="h">Q4 &mdash; Who owns a triage label, and when is it applied?</b>
+331 unlabeled is a workflow fact before it is a UI fact. If nobody is expected to triage, a faster triage control
+will not get used. <b>Needed:</b> is triage somebody's job today?</div>
+
+<div class="q"><b class="h">Q5 &mdash; What do we do about the 32 near-duplicates?</b>
+Surface them for a human to resolve (proposed above), block them at generation, or leave them. The dedupe agent
+exists, so this is a policy question rather than a build one.</div>
+
+<div class="q"><b class="h">Q6 &mdash; Does the accept/override triage control need an audit trail?</b>
+If a reader accepts an AI suggestion in one click, the label carries no evidence that a human read it. Record
+<i>who accepted, when, and whether they changed it</i> &mdash; or treat an accepted suggestion as indistinguishable
+from a hand-typed one? This matters before, not after, 331 labels are applied.</div>
+
+<div class="q"><b class="h">Q7 &mdash; How far does "one row everywhere" go?</b>
+The proposed row also fits a request's Cases tab (QG-174) and Test groups membership. Adopting it in all four places
+means one component to build and fix; it also means a change to the row is a change to four screens.
+Worth committing to now, or prove it on Triage first?</div>
+
+<div class="ft">
+  Drawn by the Business Analyst, <b>16 September 2026</b>. Measurements taken the same day against
+  <span class="mono">qops-harness.lab.gend.vn</span> via the live UI and the read-only platform API.
+  Mockup content is illustrative; every count, field name and population figure is observed.
+  Tokens follow <span class="mono">Harness_UI_Tokens_Shipped_2026-08-20.md</span> &mdash; 3px radius, no shadows in
+  dark mode, OS system font. Companions:
+  <span class="mono">03_Mockups/Harness_TestCase_UI_Three_Directions.html</span> (18 Aug, superseded by this file's
+  diagnosis) and <span class="mono">00_Active/Harness_TestCase_Workbench_Plan.md</span>.
+</div>
+
+</div>
+</body>
+</html>

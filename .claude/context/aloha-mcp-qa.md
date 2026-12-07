@@ -65,3 +65,29 @@ further briefing.
 Known weakness to avoid repeating: cycle 1 started with **no written answer recorded** for the plan's §9
 Q1 and Q2, which were meant to be blocking. If a story depends on an unanswered question, say so at the
 top of the draft.
+
+## 6. Comment discipline
+
+Comment genres, budgets and shapes: `_ticket-style.md` §11. This pack adds what MCP verification
+specifically must carry, and what it must never carry.
+
+**Always in the metadata line — a comment without these cannot be re-run:**
+
+- **Server build.** Behaviour changed across `0.9.5` → `0.9.7`; a result without a build is unusable.
+- **Client and version, and the transport.** `Claude Code CLI 2.1.228, native HTTP`. The
+  `claude.ai conceptia-aloha` connector and the native `conceptia-aloha` server share one URL — a
+  result that does not name the path it used cannot be trusted.
+- **UTC timestamp.**
+
+**Always verbatim, never paraphrased:** the tool name, the exact arguments, and the exact response
+string. Paraphrasing an error message destroys the finding.
+
+**Never pasted into Jira:** any token, secret or claim *value*. Field names and claim names are fine —
+`aud`, `scp`, `upn` — values are not. This is the redaction stance the cycle reports already take;
+keep it.
+
+**Finding IDs:** a comment that mentions `NEW-nn` or `AM-nn` states once that these are QA finding
+references, **not** Jira keys — `browse/NEW-5` does not resolve. Never link them as issues.
+
+**Deferred items go to the Findings Register, not into the comment.** A list of things for a later QA
+to investigate, left inside a comment, is lost. File it, then carry the links.

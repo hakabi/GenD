@@ -1,0 +1,30 @@
+/* Risk Model mockup styles, extracted from KS-1269_risk-model_target.html */
+.mtabs{display:flex;gap:20px;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:600;color:var(--t3);margin-top:10px}
+.mtabs span{padding-bottom:8px}.mtabs .on{color:var(--blue);border-bottom:2px solid var(--blue)}
+.sec{margin-top:16px}
+.sec h2{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sec h2 small{font-weight:500;color:var(--t4);font-size:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.pc .ph{background:rgba(0,0,0,.15);padding:9px 12px;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center}
+.pc .ph .meta{margin-left:auto}
+.pc .pb{padding:10px 12px}
+.pc table td,.pc table th{padding:6px 9px;font-size:12.5px}
+.pc table th{font-size:10.5px}
+.hbar{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.hbar i{display:block;height:10px;border-radius:3px;background:var(--blue)}
+.vbars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:6px 8px 0;border-bottom:1px solid var(--border)}
+.vbars div{flex:1;text-align:center;font-size:11px;color:var(--t3)}
+.vbars div i{display:block;background:var(--blue);border-radius:3px 3px 0 0;margin:0 auto 4px;width:60%}
+.vlab{display:flex;gap:14px;padding:4px 8px 0}.vlab span{flex:1;text-align:center;font-size:10.5px;color:var(--t3)}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.kp4 div{padding:10px 12px;border-right:1px solid var(--border2)}.kp4 div:last-child{border-right:0}
+.kp4 small{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--t3)}.kp4 b{display:block;font-size:20px;margin-top:2px}
+.field{display:inline-flex;flex-direction:column;gap:4px;margin-right:14px;font-size:11px;font-weight:600;color:var(--t3);letter-spacing:.04em}
+.field .in{border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:13px;font-weight:500;color:var(--t1);background:var(--bg2);min-width:140px;letter-spacing:0}
+.ok{color:var(--up);font-weight:600}
+.dd2{border:1px solid var(--border);border-radius:7px;margin-top:3px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.1);font-size:12.5px}
+.dd2 div{padding:6px 10px}.dd2 div.sel{background:var(--blue-lt);color:var(--blue)}
+.box .pb{padding:10px 12px}
+.chip{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:var(--bg3);border:1px solid var(--border);color:var(--t2);border-radius:6px;padding:5px 8px;margin-left:4px}

@@ -1,0 +1,4 @@
+- generic [ref=e4]:
+  - link [ref=e9] [cursor=pointer]:
+    - /url: "#/endowment"
+  - button "Login with Microsoft Account" [ref=e13]

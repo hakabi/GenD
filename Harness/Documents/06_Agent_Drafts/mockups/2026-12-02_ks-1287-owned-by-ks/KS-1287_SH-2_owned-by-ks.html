@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite. Light theme measured on aloha-v2, same sheet as the KS-1241 series. -->
+<html lang="en"><head><meta charset="utf-8"><title>KS-1287 SH-2 Owned by KS</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css">
+<style>
+  body { width: 980px; }
+  .bar { background: #111827; display: flex; justify-content: flex-end; align-items: flex-start; gap: 10px; padding: 10px 18px; }
+  .searchbox { width: 360px; height: 28px; background: #fff; border-radius: 6px; font-size: 12.5px; color: #9ca3af; padding: 6px 10px; }
+  .who { color: #fff; font-size: 12.5px; font-weight: 600; padding-top: 5px; }
+  .own { display: flex; align-items: center; gap: 8px; margin-top: 6px; background: #fff; border-radius: 6px; padding: 4px 8px; width: fit-content; color: #111; font-size: 13px; font-weight: 500; }
+  label.own.hl { background: #fff !important; color: #111; }
+  .own i { width: 14px; height: 14px; border: 1.5px solid #1e3248; border-radius: 3px; display: inline-grid; place-items: center; background: #fff; color: #111; font-size: 11px; font-weight: 700; }
+  .own.on i { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .stack { display: flex; flex-direction: column; }
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1287 · SH-2 — Top bar: Owned by KS filter missing · BA, 2026-12-02</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Top bar · Search</h1>
+  <div class="sub">v1 shows <b>Owned by KS</b> under Search on every page. v2's Search has no such control. KS on 24 Aug (A5): "Yes please still include."</div>
+
+  <div class="ba" style="grid-template-columns:1fr">
+    <div class="now"><div class="lbl">V2 TODAY · SEARCH ONLY</div><div class="box">
+      <div class="bar"><div class="searchbox">Search</div><span class="who">BA</span><span class="btn primary">⬆ Upload</span><span class="btn primary">+ Fund Setup</span></div>
+    </div></div>
+
+    <div class="fix"><div class="lbl">EXPECTED · UNDER SEARCH, EVERY PAGE</div><div class="box">
+      <div class="bar">
+        <div class="stack">
+          <div class="searchbox">Search</div>
+          <label class="own hl"><span class="pin">1</span><i></i> Owned by KS</label>
+        </div>
+        <span class="who">BA</span><span class="btn primary">⬆ Upload</span><span class="btn primary">+ Fund Setup</span>
+      </div>
+      <div style="padding:12px 18px 14px; display:flex; align-items:center; gap:10px; border-top:1px solid var(--border2)">
+        <span class="pin">2</span>
+        <label class="own on" style="margin-top:0"><i>✓</i> Owned by KS</label>
+        <span style="font-size:13px; color:var(--t2)">ticked — search results limited to funds owned by KS, as in v1</span>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected (as v1; KS A5)</h3>
+    <ol>
+      <li><span class="pin">1</span> <b>Owned by KS</b> sits directly under Search, on every page. It is unchecked until the user ticks it. KS-1117: the search service already defaults this flag to false, so an unticked box matches today's service.</li>
+      <li><span class="pin">2</span> Ticking it limits the search results the way v1 does. The result list was not opened on the 2026-11-30 check, so no sample hits are drawn.</li>
+    </ol>
+    <p class="src">This is not the My Ratings checkbox on the fund lists. Placement under the search field follows v1. The label is black.</p>
+  </div>
+</div>
+</body></html>
