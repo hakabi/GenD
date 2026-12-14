@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KS-1311 — Scenario list at scale (mockup)</title>
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b27;--bg3:#1e2536;--bg4:#252e42;
+  --t1:#f6f9ff;--t2:#e4ecf7;--t3:#c0cede;--t4:#90a4bc;
+  --border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.07);
+  --up:#10b981;--up-lt:rgba(16,185,129,.13);
+  --dn:#f43f5e;--dn-lt:rgba(244,63,94,.13);
+  --blue:#3b82f6;--blue-lt:rgba(59,130,246,.14);
+  --amber:#f59e0b;--amber-lt:rgba(245,158,11,.14);
+  --purple:#8b5cf6;--purple-lt:rgba(139,92,246,.14);
+  --top:#0b0f16;--mark:rgba(245,158,11,.35);
+}
+[data-theme="light"]{
+  --bg:#eef2f7;--bg2:#fff;--bg3:#e2e8f0;--bg4:#d4dce8;
+  --t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#4a627a;
+  --border:rgba(0,0,0,.14);--border2:rgba(0,0,0,.08);
+  --up:#047857;--up-lt:rgba(4,120,87,.10);
+  --dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+  --blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);
+  --amber:#b45309;--amber-lt:rgba(180,83,9,.11);
+  --purple:#6d28d9;--purple-lt:rgba(109,40,217,.10);
+  --top:#111827;--mark:rgba(245,158,11,.30);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--t1);font-size:13.5px}
+button,input,select{font-family:inherit;color:inherit;font-size:inherit}
+.num{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.banner{background:var(--top);color:#c5d0de;font-size:12px;padding:7px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.banner b{color:var(--amber);letter-spacing:.06em}
+.banner .grow{flex:1}
+.banner button{background:none;border:1px solid rgba(255,255,255,.2);color:#c5d0de;border-radius:6px;padding:3px 9px;cursor:pointer;font-size:12px}
+.page{padding:18px 22px 40px;max-width:1280px}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--t4)}
+h1{font-size:21px;font-weight:600;margin:4px 0 4px}
+.sub{color:var(--t3);font-size:13px;max-width:820px;line-height:1.5}
+.notes{margin:12px 0 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg2)}
+.notes summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:13px}
+.notes .nb{padding:0 14px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px;font-size:12.5px;color:var(--t3);line-height:1.5}
+.notes .nb b{color:var(--t1)}
+.lib{display:grid;grid-template-columns:360px 1fr;gap:14px;align-items:start}
+@media (max-width:860px){.lib{grid-template-columns:1fr}}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px}
+
+/* ---- the list panel ---- */
+.lp{display:flex;flex-direction:column;max-height:calc(100vh - 150px);min-height:520px}
+.lp-head{padding:12px 12px 8px;border-bottom:1px solid var(--border2);display:flex;flex-direction:column;gap:8px}
+.quota{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--t3)}
+.quota .bar{flex:1;height:5px;border-radius:9px;background:var(--bg3);overflow:hidden}
+.quota .bar i{display:block;height:100%;background:var(--blue)}
+.quota .bar i.hi{background:var(--amber)}
+.sbox{position:relative}
+.sbox input{width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg);padding:0 30px 0 32px;outline:none}
+.sbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-lt)}
+.sbox .ic{position:absolute;left:10px;top:8px;color:var(--t4);font-size:14px;pointer-events:none}
+.sbox .x{position:absolute;right:6px;top:6px;border:0;background:none;color:var(--t4);cursor:pointer;width:22px;height:22px;border-radius:5px}
+.sbox .x:hover{background:var(--bg3)}
+.kbd{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--t3)}
+.hint{font-size:11.5px;color:var(--t4);line-height:1.6}
+.hint code{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:var(--bg3);color:var(--t2);border-radius:4px;padding:0 4px;cursor:pointer}
+.hint code:hover{background:var(--blue-lt);color:var(--blue)}
+.seg{display:flex;background:var(--bg3);border-radius:8px;padding:2px;gap:2px}
+.seg button{flex:1;height:28px;border:0;background:none;border-radius:6px;cursor:pointer;color:var(--t3);font-size:12.5px;font-weight:500;white-space:nowrap}
+.seg button.on{background:var(--bg2);color:var(--t1);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.seg button b{font-weight:600;color:var(--t4);margin-left:4px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{height:28px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);padding:0 10px;cursor:pointer;font-size:12.5px;font-weight:500;color:var(--t2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--t4)}
+.btn.on{border-color:var(--blue);color:var(--blue);background:var(--blue-lt)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn .ct{background:var(--blue);color:#fff;border-radius:99px;font-size:10.5px;padding:0 6px;font-weight:700}
+select.sel{height:28px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);padding:0 6px;font-size:12.5px;color:var(--t2);cursor:pointer}
+.grow{flex:1}
+.fchips{display:flex;gap:5px;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:4px;height:24px;border-radius:99px;padding:0 4px 0 9px;background:var(--blue-lt);color:var(--blue);font-size:11.5px;font-weight:600;border:0;cursor:pointer}
+.fchip span{display:grid;place-items:center;width:16px;height:16px;border-radius:99px}
+.fchip:hover span{background:var(--blue);color:#fff}
+.linkb{border:0;background:none;color:var(--blue);cursor:pointer;font-size:11.5px;padding:0}
+.linkb:hover{text-decoration:underline}
+
+/* filter popover */
+.fp{border:1px solid var(--border);border-radius:10px;background:var(--bg);padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.fp h4{font-size:10.5px;letter-spacing:.08em;color:var(--t4);font-weight:600;margin-bottom:5px}
+.opts{display:flex;flex-wrap:wrap;gap:5px}
+.opt{height:26px;border-radius:99px;border:1px solid var(--border);background:var(--bg2);padding:0 10px;cursor:pointer;font-size:12px;color:var(--t2);display:inline-flex;align-items:center;gap:5px}
+.opt.on{border-color:var(--blue);background:var(--blue-lt);color:var(--blue);font-weight:600}
+.opt small{color:var(--t4);font-weight:500}
+.fp .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border2);padding-top:8px}
+
+/* list */
+.lp-list{overflow:auto;flex:1;padding:4px 0 8px}
+.grp{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;cursor:pointer;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--t4);padding:12px 14px 4px;text-align:left;position:sticky;top:0;background:var(--bg2);z-index:1}
+.grp .car{display:inline-block;transition:transform .15s;width:10px}
+.grp.shut .car{transform:rotate(-90deg)}
+.grp .n{font-weight:600}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px 8px 14px;margin:1px 6px;border-radius:8px;cursor:pointer;border:1px solid transparent;position:relative}
+.it:hover{background:var(--bg3)}
+.it.on{background:var(--blue-lt);border-color:color-mix(in srgb,var(--blue) 40%,transparent)}
+.it.kb{outline:2px solid var(--blue);outline-offset:-2px}
+.it.hid{opacity:.55}
+.it .nm{font-weight:600;font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .meta{grid-column:1;font-size:11.5px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .rd{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.it .acts{display:flex;gap:2px;opacity:0}
+.it:hover .acts,.it.on .acts,.it .acts .pinned{opacity:1}
+.ib{width:22px;height:22px;border:0;background:none;border-radius:5px;cursor:pointer;color:var(--t4);font-size:13px;display:grid;place-items:center}
+.ib:hover{background:var(--bg4);color:var(--t1)}
+.ib.pinned{color:var(--amber)}
+.dots{display:flex;gap:3px}
+.dot{font-size:10px;font-weight:700;border-radius:4px;padding:1px 4px;line-height:1.3}
+.dot.ok{background:var(--up-lt);color:var(--up)}
+.dot.no{background:var(--amber-lt);color:var(--amber)}
+.it .fm{grid-column:1/3;font-size:11.5px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .fm i{font-style:normal;color:var(--t4)}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.more{margin:4px 14px 2px;border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px;padding:3px 0}
+.more:hover{text-decoration:underline}
+.empty{padding:30px 18px;text-align:center;color:var(--t4);font-size:12.5px;line-height:1.6}
+.lp-foot{border-top:1px solid var(--border2);padding:8px 14px;font-size:11.5px;color:var(--t4);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;font-size:10.5px;font-weight:600;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.chip.priv{background:var(--bg3);color:var(--t3)}
+.chip.sh{background:var(--blue-lt);color:var(--blue)}
+.chip.man{background:var(--purple-lt);color:var(--purple)}
+
+/* preview */
+.pv{padding:16px 18px}
+.pv .hd{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pv h2{font-size:17px;font-weight:600}
+.pv .who{font-size:12px;color:var(--t4);margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--bg);border:1px solid var(--border2);border-radius:9px;padding:9px 11px}
+.stat b{display:block;font-size:18px;font-weight:600}
+.stat span{font-size:11.5px;color:var(--t4)}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mdl{border:1px solid var(--border2);border-radius:9px;padding:10px 12px;font-size:12.5px;line-height:1.45}
+.mdl .t{font-weight:600;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
+.mdl .ok{color:var(--up)} .mdl .no{color:var(--amber)}
+.mdl .r{color:var(--t3)}
+.pv .ft{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pv table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+.pv th{font-size:11px;color:var(--t4);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.pv td{padding:6px 8px;border-bottom:1px solid var(--border2)}
+.pv td.r,.pv th.r{text-align:right}
+.pv .stub{margin-top:12px;font-size:11.5px;color:var(--t4)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--t1);color:var(--bg);padding:9px 14px;border-radius:9px;font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b> KS-1311 · Scenarios library, left list only · 40 fake scenarios · pins, hidden and recent stay in this browser
+  <span class="grow"></span><button id="theme" type="button">Light / dark</button><button id="reset" type="button">Reset</button></div>
+<div class="page">
+  <div class="eyebrow">LIBRARY</div>
+  <h1>Scenarios</h1>
+  <p class="sub">Suggested redesign of the scenario list for when it grows. Everything else in the library stays as in the KS-1311 simulator; the right side here is only a short preview so you can see what is selected.</p>
+  <details class="notes"><summary>What changed and why (8 ideas)</summary><div class="nb">
+    <div><b>1. Search inside scenarios.</b> Matches the scenario name, the owner and the funds in it. A fund match shows the fund under the name.</div>
+    <div><b>2. Search tokens.</b> <code>fund:</code> <code>owner:</code> <code>needs:risk</code> <code>is:pinned</code>… for a precise search without opening the filter panel.</div>
+    <div><b>3. Mine / Shared with me.</b> One click for the split people use most. Only "shared with me" grows without limit: you own at most 10.</div>
+    <div><b>4. Filters.</b> Can run in a model, needs attention, has manual funds. Active filters show as chips you can remove.</div>
+    <div><b>5. Pinned at the top.</b> ☆ keeps the 2–3 scenarios you use every day above everything else.</div>
+    <div><b>6. Hide a shared scenario.</b> You can't delete what others own. Hide takes it out of your list only; the owner keeps it.</div>
+    <div><b>7. Sort and group.</b> Last edited (default), name, owner or size; group by ownership, owner, edited date or none. Long groups show 6 and "Show N more".</div>
+    <div><b>8. Compact readiness.</b> C B R badges replace three wide chips: green = ready, amber + number = things needed. Keyboard: <span class="kbd">/</span> search, <span class="kbd">↑</span><span class="kbd">↓</span> move, <span class="kbd">Enter</span> open.</div>
+  </div></details>
+  <div class="lib">
+    <div class="card lp" id="lp"></div>
+    <div class="card pv" id="pv"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+/* ============ fake data ============ */
+const TODAY = new Date('2026-12-14T09:00:00');
+const KEY = 'ks1311-scenario-list-2026-12-14';
+let seed = 1311;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const PLACES = ['Kona','Mauna','Hilo','Manoa','Pali','Waimea','Koa','Makai','Lanai','Kailua','Haleiwa','Kohala','Hana','Kapalua','Puna','Nuuanu','Aina','Kaneohe'];
+const KINDS = [['Ridge Global Macro Fund','Absolute Return'],['Credit Opportunities','Fixed Income'],['Treasury Ladder','Fixed Income'],['Multi-Strategy LP','Absolute Return'],['Long/Short Equity','Global Equity'],['Real Assets II','Real Assets'],['Venture Partners IV','Private Equity'],['Yield Fund','Fixed Income'],['Growth Equity III','Private Equity'],['Structured Credit','Fixed Income'],['Emerging Markets','Global Equity'],['Infrastructure I','Real Assets']];
+const POOL = [];
+PLACES.forEach((p, i) => KINDS.forEach((k, j) => { if ((i * 7 + j * 3) % 3 === 0) POOL.push({name: p + ' ' + k[0], ac: k[1], sol: true}); }));
+const MANUAL = ['Bridge loan A','Side pocket 2','New PE commitment','Co-invest Alpha','Seed account','Transition sleeve','Overlay test','Tuan','Bi'];
+const OWNERS = ['Analyst A','Analyst B','Analyst C','Analyst D','Analyst E','PM A','PM B','Risk lead'];
+const NAMES = ['Redemption stress','FY27 pacing plan','JPY hedge test','Year-end cash','Q1 rebalance','PE capital calls 2027','Liquidity crunch −20%','Credit drawdown','Rate shock +200bp','Team base case','Manager exit – Pali','Board deck base','Equity −30% stress','Spending rule 5%','Pacing slow case','Pacing fast case','Hedge fund trim','Real assets top-up','Q2 rebalance draft','Tax-loss harvest','Commitment sweep','Cash buffer 3%','Distribution delay','Treasury roll-down','Beta neutral test','Risk budget v2','Gift inflow 2027','Annual review base','Duration extend','FX shock USD +10%','Infra ramp','Venture slowdown','Secondary sale','Overlay removal','Q3 forecast','Q4 forecast','Ops reserve','Recall stress','Rebalance to policy','Exit Mauna credit'];
+function mkScenario(i){
+  const name = NAMES[i];
+  let own = i < 4 ? 'private' : i < 7 ? 'sharedByMe' : 'sharedWithMe';
+  const owner = own === 'sharedWithMe' ? OWNERS[i % OWNERS.length] : 'You';
+  const size = i % 9 === 0 ? 45 + Math.floor(rnd() * 20) : i % 4 === 0 ? 14 + Math.floor(rnd() * 16) : 2 + Math.floor(rnd() * 10);
+  const funds = [], used = new Set(), cap = Math.min(size, POOL.length);
+  while (funds.length < cap){ const f = pick(POOL); if (!used.has(f.name)){ used.add(f.name); funds.push({name: f.name, ac: f.ac, sol: true, flows: 1 + (rnd() < .3 ? 1 : 0) + (rnd() < .1 ? 1 : 0), amt: Math.round((rnd() * 900 - 250) * 10) / 10}); } }
+  const nMan = rnd() < .35 ? 1 + Math.floor(rnd() * 2) : 0;
+  for (let k = 0; k < nMan; k++){ const m = MANUAL[(i + k * 3) % MANUAL.length]; if (!used.has(m)){ used.add(m); funds.push({name: m, ac: rnd() < .5 ? 'Private Equity' : '', sol: false, flows: 1, amt: Math.round(rnd() * 3000) / 10}); } }
+  const flows = funds.reduce((s, f) => s + f.flows, 0);
+  const need = () => rnd() < .62 ? 0 : 1 + Math.floor(rnd() * 3);
+  const ready = {cash: need(), beta: need(), risk: need()};
+  if (i === 0 || i === 8) ready.cash = ready.beta = ready.risk = 0;
+  const days = i === 0 ? 0 : i === 4 ? 0 : i < 10 ? Math.floor(rnd() * 8) : Math.floor(rnd() * 160);
+  const edited = new Date(TODAY.getTime() - days * 864e5 - Math.floor(rnd() * 8) * 36e5);
+  return {id: 's' + i, name, own, owner, funds, flows, ready, edited, rev: 1 + Math.floor(rnd() * 14), sharedWith: own === 'sharedByMe' ? 2 + (i % 3) : 0};
+}
+const SC = NAMES.map((_, i) => mkScenario(i));
+const MODEL = {cash: 'Cash Forecast', beta: 'Equity Beta', risk: 'Risk'};
+const MODEL_ABBR = {cash: 'C', beta: 'B', risk: 'R'};
+const REASON = {cash: ['settlement date', 'effective date', 'transaction type'], beta: ['asset class', 'beta'], risk: ['tracking error', 'benchmark', 'short/alpha']};
+
+/* ============ state ============ */
+const DEF = () => ({q: '', tab: 'all', sort: 'edited', group: 'own', fopen: false, f: {runs: [], attention: false, manual: false}, pins: ['s4', 's9'], hidden: ['s37', 's38'], showHidden: false, open: {}, more: {}, sel: 's4', kb: null});
+let U = DEF();
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) U = Object.assign(DEF(), s); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({pins: U.pins, hidden: U.hidden, sel: U.sel, sort: U.sort, group: U.group})); } catch (e) {} };
+
+/* ============ helpers ============ */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const ago = d => { const h = (TODAY - d) / 36e5; if (h < 1) return 'just now'; if (h < 24) return Math.round(h) + 'h ago'; const dd = Math.floor(h / 24); if (dd < 7) return dd + 'd ago'; if (dd < 31) return Math.floor(dd / 7) + 'w ago'; return d.toLocaleDateString('en-GB', {day: '2-digit', month: 'short'}); };
+const days = d => (TODAY - d) / 864e5;
+const issues = s => s.ready.cash + s.ready.beta + s.ready.risk;
+const manualCount = s => s.funds.filter(f => !f.sol).length;
+const OWN_LABEL = {private: 'Private', sharedByMe: 'Shared by me', sharedWithMe: 'Shared with me'};
+function hl(text, terms){
+  let out = esc(text);
+  terms.filter(t => t.length > 1).forEach(t => { const re = new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'); out = out.replace(re, '<mark>$1</mark>'); });
+  return out;
+}
+
+/* ============ search tokens ============ */
+function parseQ(q){
+  const t = {text: [], fund: [], owner: [], needs: [], is: [], runs: []};
+  (q.match(/(\w+:"[^"]*"|\w+:\S+|"[^"]*"|\S+)/g) || []).forEach(p => {
+    const m = p.match(/^(\w+):"?([^"]*)"?$/);
+    if (m && t[m[1].toLowerCase()] && m[1].toLowerCase() !== 'text') t[m[1].toLowerCase()].push(m[2].toLowerCase().replace(/-/g, ' '));
+    else t.text.push(p.replace(/"/g, '').toLowerCase());
+  });
+  return t;
+}
+const modelKey = v => ({cash: 'cash', c: 'cash', beta: 'beta', equity: 'beta', b: 'beta', risk: 'risk', r: 'risk'})[v];
+function matchScenario(s, T){
+  const hits = new Set();
+  for (const w of T.text){
+    const inName = s.name.toLowerCase().includes(w) || s.owner.toLowerCase().includes(w);
+    const fh = s.funds.filter(f => f.name.toLowerCase().includes(w));
+    if (!inName && !fh.length) return null;
+    if (!inName) fh.forEach(f => hits.add(f.name));
+  }
+  for (const w of T.fund){ const fh = s.funds.filter(f => f.name.toLowerCase().includes(w)); if (!fh.length) return null; fh.forEach(f => hits.add(f.name)); }
+  for (const w of T.owner) if (!s.owner.toLowerCase().includes(w)) return null;
+  for (const w of T.needs){ const k = modelKey(w); if (w === 'any' ? !issues(s) : !(k && s.ready[k])) return null; }
+  for (const w of T.runs){ const k = modelKey(w); if (!k || s.ready[k]) return null; }
+  for (const w of T.is){
+    if (w === 'pinned' && !U.pins.includes(s.id)) return null;
+    if (w === 'mine' && s.own === 'sharedWithMe') return null;
+    if (w === 'shared' && s.own === 'private') return null;
+    if (w === 'private' && s.own !== 'private') return null;
+    if (w === 'manual' && !manualCount(s)) return null;
+    if (w === 'hidden' && !U.hidden.includes(s.id)) return null;
+  }
+  return [...hits];
+}
+
+/* ============ filtering ============ */
+function filtered(){
+  const T = parseQ(U.q), F = U.f, out = [];
+  const askHidden = T.is.includes('hidden');
+  for (const s of SC){
+    if (U.hidden.includes(s.id) && !U.showHidden && !askHidden) continue;
+    if (U.tab === 'mine' && s.own === 'sharedWithMe') continue;
+    if (U.tab === 'shared' && s.own !== 'sharedWithMe') continue;
+    if (F.runs.some(k => s.ready[k])) continue;
+    if (F.attention && !issues(s)) continue;
+    if (F.manual && !manualCount(s)) continue;
+    const hits = matchScenario(s, T);
+    if (!hits) continue;
+    out.push({s, hits});
+  }
+  const cmp = {edited: (a, b) => b.s.edited - a.s.edited, name: (a, b) => a.s.name.localeCompare(b.s.name), owner: (a, b) => a.s.owner.localeCompare(b.s.owner) || b.s.edited - a.s.edited, size: (a, b) => b.s.flows - a.s.flows}[U.sort];
+  return out.sort(cmp);
+}
+function activeFilters(){
+  const F = U.f, a = [];
+  F.runs.forEach(k => a.push(['runs', k, 'Can run in ' + MODEL[k]]));
+  if (F.attention) a.push(['attention', null, 'Needs attention']);
+  if (F.manual) a.push(['manual', null, 'Has manual funds']);
+  return a;
+}
+
+/* ============ render: list panel ============ */
+const searchFocused = () => document.activeElement && document.activeElement.id === 'q';
+function groupsOf(list){
+  const pinned = list.filter(x => U.pins.includes(x.s.id));
+  const rest = list.filter(x => !U.pins.includes(x.s.id));
+  const G = [];
+  if (pinned.length) G.push({k: 'pinned', label: '★ PINNED', items: pinned, nolimit: true});
+  if (U.group === 'none') G.push({k: 'all', label: 'ALL SCENARIOS', items: rest});
+  else if (U.group === 'own') ['private', 'sharedByMe', 'sharedWithMe'].forEach(o => { const it = rest.filter(x => x.s.own === o); if (it.length) G.push({k: o, label: OWN_LABEL[o].toUpperCase(), items: it}); });
+  else if (U.group === 'owner'){ const os = [...new Set(rest.map(x => x.s.owner))].sort((a, b) => a === 'You' ? -1 : b === 'You' ? 1 : a.localeCompare(b)); os.forEach(o => G.push({k: 'o-' + o, label: o.toUpperCase(), items: rest.filter(x => x.s.owner === o)})); }
+  else if (U.group === 'edited'){
+    [['today', 'TODAY', d => d < 1], ['week', 'THIS WEEK', d => d >= 1 && d <= 7], ['month', 'THIS MONTH', d => d > 7 && d <= 30], ['older', 'OLDER', d => d > 30]]
+      .forEach(([k, l, fn]) => { const it = rest.filter(x => fn(days(x.s.edited))); if (it.length) G.push({k: 'e-' + k, label: l, items: it}); });
+  }
+  return G;
+}
+function itemHtml(x, terms){
+  const s = x.s, on = U.sel === s.id, pin = U.pins.includes(s.id), hid = U.hidden.includes(s.id);
+  const dots = ['cash', 'beta', 'risk'].map(k => s.ready[k]
+    ? `<span class="dot no" title="${MODEL[k]}: ${s.ready[k]} thing${s.ready[k] > 1 ? 's' : ''} needed">${MODEL_ABBR[k]} ${s.ready[k]}</span>`
+    : `<span class="dot ok" title="${MODEL[k]}: ready to run">${MODEL_ABBR[k]} ✓</span>`).join('');
+  const who = s.own === 'sharedWithMe' ? hl(s.owner, terms) : s.own === 'sharedByMe' ? 'you · shared with ' + s.sharedWith : 'you · private';
+  const man = manualCount(s);
+  const fm = x.hits.length ? `<div class="fm"><i>Contains</i> ${hl(x.hits[0], terms)}${x.hits.length > 1 ? ` <i>+${x.hits.length - 1} more</i>` : ''}</div>` : '';
+  return `<div class="it ${on ? 'on' : ''} ${U.kb === s.id ? 'kb' : ''} ${hid ? 'hid' : ''}" data-act="sel" data-id="${s.id}" role="option" aria-selected="${on}">
+    <div class="nm" title="${esc(s.name)}">${hl(s.name, terms)}</div>
+    <div class="rd"><div class="acts">
+      <button class="ib ${pin ? 'pinned' : ''}" data-act="pin" data-id="${s.id}" title="${pin ? 'Unpin' : 'Pin to the top'}" aria-label="${pin ? 'Unpin' : 'Pin'} ${esc(s.name)}">${pin ? '★' : '☆'}</button>
+      ${s.own === 'sharedWithMe' ? `<button class="ib" data-act="hide" data-id="${s.id}" title="${hid ? 'Show in my list again' : 'Hide from my list (the owner keeps it)'}" aria-label="${hid ? 'Unhide' : 'Hide'} ${esc(s.name)}">${hid ? '◉' : '⊘'}</button>` : ''}
+    </div><div class="dots">${dots}</div></div>
+    <div class="meta"><span class="num">${s.flows}</span> flows · ${who} · ${ago(s.edited)}${man ? ` · <span class="chip man">${man} manual</span>` : ''}</div>
+    ${fm}</div>`;
+}
+function renderList(){
+  const list = filtered(), T = parseQ(U.q), terms = [...T.text, ...T.fund, ...T.owner];
+  const narrowed = U.q.trim() || activeFilters().length;
+  const mine = SC.filter(s => s.own !== 'sharedWithMe').length;
+  const cnt = k => SC.filter(s => (!U.hidden.includes(s.id) || U.showHidden) && (k === 'all' || (k === 'mine' ? s.own !== 'sharedWithMe' : s.own === 'sharedWithMe'))).length;
+  const af = activeFilters();
+  const optB = (grp, val, label, on, extra = '') => `<button class="opt ${on ? 'on' : ''}" data-act="f" data-g="${grp}" data-v="${esc(val)}" aria-pressed="${on}">${label}${extra}</button>`;
+  const fp = U.fopen ? `<div class="fp" id="fp">
+      <div><h4>CAN RUN IN (READY)</h4><div class="opts">${['cash', 'beta', 'risk'].map(k => optB('runs', k, MODEL[k], U.f.runs.includes(k), ` <small>${SC.filter(s => !s.ready[k]).length}</small>`)).join('')}</div></div>
+      <div><h4>STATUS</h4><div class="opts">${optB('attention', '', '⚠ Needs attention', U.f.attention, ` <small>${SC.filter(issues).length}</small>`)}${optB('manual', '', 'Has manual funds', U.f.manual, ` <small>${SC.filter(manualCount).length}</small>`)}</div></div>
+      <div class="foot"><button class="linkb" data-act="clearF">Clear filters</button><button class="btn primary" data-act="fopen">Show ${list.length} scenario${list.length === 1 ? '' : 's'}</button></div>
+    </div>` : '';
+  const G = groupsOf(list);
+  const body = !list.length
+    ? `<div class="empty">No scenario matches${U.q ? ` “${esc(U.q)}”` : ''}${af.length ? ' with these filters' : ''}.<br><button class="linkb" data-act="clearAll">Clear search and filters</button></div>`
+    : G.map(g => {
+        const shut = U.open[g.k] === false;
+        const lim = narrowed || g.nolimit || U.more[g.k] ? g.items.length : 6;
+        const its = shut ? '' : g.items.slice(0, lim).map(x => itemHtml(x, terms)).join('') + (g.items.length > lim ? `<button class="more" data-act="more" data-g="${g.k}">Show ${g.items.length - lim} more</button>` : '');
+        return `<button class="grp ${shut ? 'shut' : ''}" data-act="tog" data-g="${g.k}" aria-expanded="${!shut}"><span class="car">▾</span>${g.label} <span class="n">· ${g.items.length}</span></button>${its}`;
+      }).join('');
+  const nh = U.hidden.length;
+  document.getElementById('lp').innerHTML = `
+    <div class="lp-head">
+      <div class="row"><button class="btn" data-act="new">+ New scenario</button><span class="grow"></span>
+        <div class="quota" title="KS-963: up to 10 scenarios per user. Shared-with-me scenarios do not count." style="width:150px"><span>You own ${mine}/10</span><span class="bar"><i class="${mine >= 8 ? 'hi' : ''}" style="width:${mine * 10}%"></i></span></div></div>
+      <div class="sbox"><span class="ic">⌕</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search scenarios, owners or funds" aria-label="Search scenarios, owners or funds" value="${esc(U.q)}">${U.q ? '<button class="x" data-act="clearQ" aria-label="Clear search">✕</button>' : ''}</div>
+      ${U.hint ? `<div class="hint">Try <code data-act="tok" data-t="fund:kona">fund:kona</code> <code data-act="tok" data-t="owner:pm-a">owner:pm-a</code> <code data-act="tok" data-t="needs:risk">needs:risk</code> <code data-act="tok" data-t="runs:beta">runs:beta</code> <code data-act="tok" data-t="is:pinned">is:pinned</code> <code data-act="tok" data-t="is:manual">is:manual</code> · <span class="kbd">↑</span><span class="kbd">↓</span> move, <span class="kbd">Enter</span> open</div>` : ''}
+      <div class="seg" role="tablist">${[['all', 'All'], ['mine', 'Mine'], ['shared', 'Shared with me']].map(([k, l]) => `<button class="${U.tab === k ? 'on' : ''}" data-act="tab" data-k="${k}" role="tab" aria-selected="${U.tab === k}">${l}<b>${cnt(k)}</b></button>`).join('')}</div>
+      <div class="row">
+        <button class="btn ${U.fopen || af.length ? 'on' : ''}" data-act="fopen" aria-expanded="${U.fopen}">⚲ Filters${af.length ? ` <span class="ct">${af.length}</span>` : ''}</button>
+        <span class="grow"></span>
+        <label class="sr" for="sort">Sort</label><select class="sel" id="sort" data-chg="sort" title="Sort">${[['edited', 'Last edited'], ['name', 'Name A–Z'], ['owner', 'Owner'], ['size', 'Most flows']].map(([v, l]) => `<option value="${v}" ${U.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <label class="sr" for="grp">Group</label><select class="sel" id="grp" data-chg="group" title="Group by">${[['own', 'Group: ownership'], ['owner', 'Group: owner'], ['edited', 'Group: edited'], ['none', 'No groups']].map(([v, l]) => `<option value="${v}" ${U.group === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      </div>
+      ${af.length ? `<div class="fchips">${af.map(([g, v, l]) => `<button class="fchip" data-act="rmF" data-g="${g}" data-v="${esc(v || '')}" title="Remove filter">${esc(l)}<span>✕</span></button>`).join('')}<button class="linkb" data-act="clearF">Clear</button></div>` : ''}
+      ${fp}
+    </div>
+    <div class="lp-list" id="list" role="listbox" aria-label="Scenarios" tabindex="-1">${body}</div>
+    <div class="lp-foot"><span>${list.length} of ${SC.length - (U.showHidden ? 0 : nh)} shown</span><span class="grow"></span>${nh ? `<button class="linkb" data-act="showHidden">${U.showHidden ? 'Hide' : 'Show'} ${nh} hidden</button>` : ''}</div>`;
+}
+
+/* ============ render: preview ============ */
+function renderPreview(){
+  const s = SC.find(x => x.id === U.sel), el = document.getElementById('pv');
+  if (!s){ el.innerHTML = '<div class="empty">Pick a scenario on the left.</div>'; return; }
+  const T = parseQ(U.q), hits = matchScenario(s, T) || [];
+  const mdl = k => `<div class="mdl"><div class="t">${MODEL[k]} ${s.ready[k] ? `<span class="no">⚠ ${s.ready[k]}</span>` : '<span class="ok">✓ Ready</span>'}</div><div class="r">${s.ready[k] ? s.ready[k] + ' flow' + (s.ready[k] > 1 ? 's' : '') + ' missing ' + REASON[k].slice(0, 2).join(' or ') : 'All flows have what this model needs.'}</div></div>`;
+  const rows = (hits.length ? s.funds.filter(f => hits.includes(f.name)) : s.funds).slice(0, 6);
+  el.innerHTML = `<div class="hd"><div><div class="eyebrow">${OWN_LABEL[s.own].toUpperCase()}</div><h2>${esc(s.name)}</h2>
+      <div class="who">${s.own === 'sharedWithMe' ? 'Owner ' + esc(s.owner) + ' · read-only until you duplicate it' : 'Owner you' + (s.sharedWith ? ' · shared with ' + s.sharedWith + ' people' : '')} · rev ${s.rev} · edited ${ago(s.edited)}</div></div></div>
+    <div class="stats"><div class="stat"><b class="num">${s.flows}</b><span>flows</span></div><div class="stat"><b class="num">${s.funds.length}</b><span>funds</span></div><div class="stat"><b class="num">${manualCount(s)}</b><span>manual funds</span></div><div class="stat"><b class="num">${issues(s)}</b><span>things needed</span></div></div>
+    <div class="models">${['cash', 'beta', 'risk'].map(mdl).join('')}</div>
+    <table><tr><th>${hits.length ? 'Funds matching your search' : 'Funds (first 6)'}</th><th>Asset class</th><th class="r">Flow ($M)</th></tr>
+      ${rows.map(f => `<tr><td>${esc(f.name)}${f.sol ? '' : ' <span class="chip man">manual</span>'}</td><td>${esc(f.ac || '—')}</td><td class="r num">${(f.amt >= 0 ? '+' : '') + f.amt.toFixed(3)}</td></tr>`).join('')}</table>
+    <div class="ft"><span class="hint">Open in</span>${['cash', 'beta', 'risk'].map(k => `<button class="btn" data-act="openIn" data-k="${k}">${MODEL[k]} ▸</button>`).join('')}</div>
+    <div class="stub">The full fund-by-model table from the KS-1311 simulator goes here; it is not part of this mockup.</div>`;
+}
+function render(){
+  const focus = searchFocused(), pos = focus ? document.getElementById('q').selectionStart : null;
+  const sc = document.getElementById('list') ? document.getElementById('list').scrollTop : 0;
+  renderList(); renderPreview();
+  document.getElementById('list').scrollTop = sc;
+  if (focus){ const q = document.getElementById('q'); q.focus(); q.setSelectionRange(pos, pos); }
+  persist();
+}
+
+/* ============ events ============ */
+let tT = null;
+function toast(m){ const el = document.getElementById('toast'); el.innerHTML = `<div class="toast" role="status">${esc(m)}</div>`; clearTimeout(tT); tT = setTimeout(() => el.innerHTML = '', 3200); }
+function visibleIds(){ return [...document.querySelectorAll('#list .it')].map(e => e.dataset.id); }
+function act(a, d){
+  const F = U.f;
+  switch (a){
+    case 'sel': U.sel = d.id; U.kb = null; return render();
+    case 'pin': { const i = U.pins.indexOf(d.id); if (i >= 0) U.pins.splice(i, 1); else U.pins.push(d.id); toast(i >= 0 ? 'Unpinned.' : 'Pinned to the top of your list.'); return render(); }
+    case 'hide': { const i = U.hidden.indexOf(d.id), s = SC.find(x => x.id === d.id); if (i >= 0) U.hidden.splice(i, 1); else U.hidden.push(d.id); toast(i >= 0 ? s.name + ' is back in your list.' : s.name + ' is hidden from your list. ' + s.owner + ' still has it.'); return render(); }
+    case 'tab': U.tab = d.k; return render();
+    case 'fopen': U.fopen = !U.fopen; return render();
+    case 'f': {
+      if (d.g === 'runs'){ const arr = F[d.g], i = arr.indexOf(d.v); if (i >= 0) arr.splice(i, 1); else arr.push(d.v); }
+      else F[d.g] = !F[d.g];
+      return render();
+    }
+    case 'rmF': {
+      if (d.g === 'runs') F.runs = F.runs.filter(v => v !== d.v); else F[d.g] = false;
+      return render();
+    }
+    case 'clearF': U.f = DEF().f; return render();
+    case 'clearQ': U.q = ''; render(); document.getElementById('q').focus(); return;
+    case 'clearAll': U.q = ''; U.f = DEF().f; U.tab = 'all'; return render();
+    case 'tog': U.open[d.g] = U.open[d.g] === false; return render();
+    case 'more': U.more[d.g] = true; return render();
+    case 'showHidden': U.showHidden = !U.showHidden; return render();
+    case 'tok': { U.q = (U.q.trim() + ' ' + d.t).trim() + ' '; render(); const q = document.getElementById('q'); q.focus(); q.setSelectionRange(U.q.length, U.q.length); return; }
+    case 'openIn': { const s = SC.find(x => x.id === U.sel); return toast('Would open “' + s.name + '” in ' + MODEL[d.k] + '.'); }
+    case 'new': return toast('New scenario: same dialog as in the KS-1311 simulator.');
+  }
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  if (el.closest('.acts') && el.dataset.act === 'sel') return;
+  e.stopPropagation(); act(el.dataset.act, el.dataset);
+});
+document.addEventListener('change', e => { const el = e.target; if (el.dataset.chg){ U[el.dataset.chg] = el.value; render(); } });
+document.addEventListener('input', e => { if (e.target.id === 'q'){ U.q = e.target.value; U.kb = null; render(); } });
+document.addEventListener('focusin', e => { if (e.target.id === 'q' && !U.hint){ U.hint = true; render(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)){ e.preventDefault(); document.getElementById('q').focus(); return; }
+  if (e.key === 'Escape'){ if (U.fopen){ U.fopen = false; return render(); } if (searchFocused() && U.q){ U.q = ''; return render(); } }
+  const inList = searchFocused() || (document.activeElement && document.activeElement.closest && document.activeElement.closest('#lp'));
+  if (!inList || document.activeElement.tagName === 'SELECT') return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    const ids = visibleIds(); if (!ids.length) return; e.preventDefault();
+    const cur = ids.indexOf(U.kb || U.sel); const nx = e.key === 'ArrowDown' ? Math.min(ids.length - 1, cur + 1) : Math.max(0, cur - 1);
+    U.kb = ids[cur < 0 ? 0 : nx]; U.sel = U.kb; render();
+    const it = document.querySelector('#list .it.kb'); if (it) it.scrollIntoView({block: 'nearest'});
+  }
+  if (e.key === 'Enter' && searchFocused()){ const s = SC.find(x => x.id === U.sel); if (s && visibleIds().includes(s.id)){ e.preventDefault(); toast('Would open “' + s.name + '” in the model you came from.'); } }
+});
+document.getElementById('theme').onclick = () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark'; };
+document.getElementById('reset').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} U = DEF(); render(); toast('Reset to the sample state.'); };
+render();
+</script>
+</body>
+</html>

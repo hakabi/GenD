@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix a badge: fill in or leave out</title>
+<meta name="claude:search" content="Walkthrough 4 of a step-by-step guide to a clickable simulator of a shared investment scenario: Fix a badge: fill in or leave out. Numbered steps with annotated screens show what to click and what should happen. Dark dashboard-style tutorial pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--bg2:#161b27;--bg3:#1e2536;--bg4:#252e42;
+  --t1:#f6f9ff;--t2:#e4ecf7;--t3:#c0cede;--t4:#90a4bc;
+  --border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.07);
+  --up:#10b981;--up-lt:rgba(16,185,129,.13);
+  --dn:#f43f5e;--dn-lt:rgba(244,63,94,.13);
+  --blue:#3b82f6;--blue-lt:rgba(59,130,246,.14);
+  --amber:#f59e0b;--amber-lt:rgba(245,158,11,.14);
+  --purple:#8b5cf6;--purple-lt:rgba(139,92,246,.14);
+  --teal:#06b6d4;--teal-lt:rgba(6,182,212,.13);
+  --top:#0b0f16;;--pin:#ff2e88;--pin-lt:rgba(255,46,136,.22);--wrap:1240px}
+:root[data-theme=light]{color-scheme:light;--bg:#eef2f7;--bg2:#fff;--bg3:#e2e8f0;--bg4:#d4dce8;
+  --t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#4a627a;
+  --border:rgba(0,0,0,.14);--border2:rgba(0,0,0,.08);
+  --up:#047857;--up-lt:rgba(4,120,87,.10);
+  --dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+  --blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);
+  --amber:#b45309;--amber-lt:rgba(180,83,9,.11);
+  --purple:#6d28d9;--purple-lt:rgba(109,40,217,.10);
+  --teal:#0e7490;--teal-lt:rgba(14,116,144,.10);
+  --top:#111827;;--pin:#d6006f;--pin-lt:rgba(214,0,111,.16)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#eef2f7;--bg2:#fff;--bg3:#e2e8f0;--bg4:#d4dce8;
+  --t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#4a627a;
+  --border:rgba(0,0,0,.14);--border2:rgba(0,0,0,.08);
+  --up:#047857;--up-lt:rgba(4,120,87,.10);
+  --dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+  --blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);
+  --amber:#b45309;--amber-lt:rgba(180,83,9,.11);
+  --purple:#6d28d9;--purple-lt:rgba(109,40,217,.10);
+  --teal:#0e7490;--teal-lt:rgba(14,116,144,.10);
+  --top:#111827;;--pin:#d6006f;--pin-lt:rgba(214,0,111,.16)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrapc{max-width:var(--wrap);margin:0 auto}
+header.top{background:var(--top);color:#e4ecf7;z-index:20}
+@media (min-width:900px){header.top{position:sticky;top:0}}
+header.top .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:10px}
+header.top .home{color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+header.top .tag{color:#90a4bc;font-size:13px}
+.grow{flex:1}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:9px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--blue)}
+.go.alt{background:transparent;color:inherit;border-color:rgba(255,255,255,.25)}
+.go:focus-visible,.nav a:focus-visible,.strip a:focus-visible,.pn a:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-block:0 10px;scrollbar-width:thin}
+.nav a{flex:none;color:#c0cede;text-decoration:none;font-size:13.5px;padding:7px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.nav a b{color:#fff;margin-right:5px}
+.nav a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.hero{background:var(--bg2);border-bottom:1px solid var(--border);padding-block:28px 22px}
+.kick{color:var(--t4);font-size:14px;font-weight:600;margin:0 0 4px}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.08;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:17px;color:var(--t2);max-width:72ch;margin:0 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 16px;font-size:15px}
+.facts div{display:flex;gap:8px}.facts dt{color:var(--t4);font-weight:600}.facts dd{margin:0;color:var(--t2)}
+.strip{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.strip a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--t2);background:var(--bg3);border-radius:99px;padding:6px 12px 6px 6px;font-size:14px;min-height:36px}
+.strip a span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px}
+main{padding-block:10px 40px}
+.step{padding-block:26px;border-bottom:1px solid var(--border2)}
+.sh{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.sno{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+h2{font-size:22px;line-height:1.2;margin:4px 0 6px}
+.do{margin:0;font-size:17px;color:var(--t2);max-width:75ch}
+.shot{margin:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.shot.m{background:color-mix(in srgb,var(--bg) 55%,#000);padding-block:18px}
+.vp{position:relative;overflow:hidden;height:calc(var(--h) * var(--s,1) * 1px)}
+.cv{position:absolute;top:0;left:var(--l,0px);width:calc(var(--w) * 1px);transform-origin:0 0;transform:scale(var(--s,1)) translateY(calc(var(--top) * -1px));pointer-events:none;user-select:none}
+.shot.m .cv{background:transparent}
+.hl{position:absolute;border:calc(2.5px / var(--s,1)) solid var(--pin);border-radius:calc(7px / var(--s,1));box-shadow:0 0 0 calc(4px / var(--s,1)) var(--pin-lt);z-index:30}
+.pn{position:absolute;z-index:31;width:calc(26px / var(--s,1));height:calc(26px / var(--s,1));margin:calc(-13px / var(--s,1)) 0 0 calc(-13px / var(--s,1));border-radius:50%;background:var(--pin);color:#fff;display:grid;place-items:center;font:700 calc(13.5px / var(--s,1))/1 Inter,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;margin-top:14px}
+@media (max-width:760px){.after{grid-template-columns:minmax(0,1fr)}}
+.keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.keys li{display:flex;gap:10px;align-items:flex-start}
+.keys i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--pin);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:1px}
+.see{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:15.5px;color:var(--t2)}
+.see h3{margin:0 0 4px;font-size:14px;color:var(--up)}
+.see p{margin:0}
+.msg{margin-top:10px;background:var(--t1);color:var(--bg);border-radius:9px;padding:9px 12px;font-size:14px}
+.msg b{display:block;font-size:12.5px;opacity:.7;font-weight:600}
+.msg.bad{background:var(--dn);color:#fff}
+.pn-nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;padding-block:26px}
+.pn-nav a{display:flex;flex-direction:column;text-decoration:none;color:var(--t1);background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;min-width:220px;flex:1;max-width:480px}
+.pn-nav a small{color:var(--t4);font-size:13px}
+.pn-nav a.nx{text-align:right;margin-left:auto}
+section.x{padding-block:26px;border-bottom:1px solid var(--border2)}
+section.x h2{margin-bottom:12px}
+section.x p{max-width:75ch;color:var(--t2);margin:0 0 12px}
+.tw2{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--bg2)}
+table.g{width:100%;border-collapse:collapse;font-size:15px}
+table.g th{text-align:left;font-size:13px;color:var(--t4);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--border)}
+table.g td{padding:10px 12px;border-bottom:1px solid var(--border2);vertical-align:top;color:var(--t2)}
+table.g tr:last-child td{border-bottom:0}
+table.g td:first-child{color:var(--t1);font-weight:600}
+.ideas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:560px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.ideas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ideas li{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.ideas b{display:block;font-size:17px;margin-bottom:4px;color:var(--t1)}
+.ideas span{color:var(--t2);font-size:15px}
+.walks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.walks a{display:flex;gap:14px;text-decoration:none;color:var(--t1);background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;height:100%}
+.walks a:hover{border-color:var(--blue)}
+.walks .sno{display:grid;color:#fff;margin:0;width:36px;height:36px;font-size:16px}
+.walks b{display:block;font-size:17px}
+.walks span{display:block;color:var(--t3);font-size:14.5px;margin-top:2px}
+.walks em{display:block;color:var(--t4);font-size:13px;font-style:normal;margin-top:6px}
+.legend .sim{background:transparent}
+.legend td:first-child{white-space:nowrap}
+.small-note{color:var(--t4);font-size:13.5px;margin-top:8px}
+@media(max-width:600px){table.g{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--border2)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;color:var(--t4);font-weight:600}.stack td:empty{display:none}}
+.sim{line-height:normal;text-align:left}.sim *{min-width:auto}.sim h1,.sim h2,.sim h3{line-height:normal;letter-spacing:normal}.sim .app{min-height:0}.sim .modal{max-height:none;overflow:visible;box-shadow:0 20px 60px rgba(0,0,0,.45)}.sim .mh,.sim .mf{position:static}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.sim *{box-sizing:border-box;margin:0;padding:0}
+.sim{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--t1);font-size:13.5px}
+.sim button,.sim input,.sim select{font-family:inherit;color:inherit;font-size:inherit}
+.sim a{color:var(--blue);cursor:pointer;text-decoration:none}
+.sim a:hover{text-decoration:underline}
+.sim .num{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.sim .banner{background:var(--top);color:#c5d0de;font-size:12px;padding:7px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sim .banner b{color:var(--amber);letter-spacing:.06em}
+.sim .app{display:grid;grid-template-columns:232px 1fr;min-height:calc(100% - 31px)}
+.sim .side{background:var(--bg2);border-right:1px solid var(--border2);padding:14px 10px 20px;display:flex;flex-direction:column}
+.sim .brand{display:flex;gap:10px;align-items:center;padding:2px 8px 14px;border-bottom:1px solid var(--border2)}
+.sim .logo{width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600}
+.sim .brand b{display:block;font-size:13.5px;font-weight:600}
+.sim .brand small{color:var(--t4);font-size:11px}
+.sim .grp{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--t4);padding:14px 8px 4px}
+.sim .item{width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:8px 10px;color:var(--t2);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.sim .item:hover{background:var(--bg3)}
+.sim .item.on{background:var(--blue-lt);color:var(--blue);font-weight:500}
+.sim .try{margin:14px 6px 0;padding:10px;border:1px dashed var(--border);border-radius:8px;color:var(--t3);font-size:11.8px;line-height:1.5}
+.sim .try b{color:var(--t1);font-weight:600}
+.sim .try ol{padding-left:16px}
+.sim .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:12px 4px 0}
+.sim .main{padding:16px 22px 60px;min-width:0}
+.sim .kicker{color:var(--t4);font-size:11px;letter-spacing:.08em;font-weight:600;text-transform:uppercase}
+.sim h1{font-size:21px;font-weight:600;margin:3px 0 2px}
+.sim h2{font-size:15px;font-weight:600}
+.sim .sub{color:var(--t3);font-size:12.8px;margin-bottom:12px;max-width:980px;line-height:1.45}
+.sim .btn{height:30px;border-radius:7px;padding:0 11px;font-size:12.5px;font-weight:500;border:1px solid var(--border);background:var(--bg3);color:var(--t1);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.sim .btn:hover:not(:disabled){border-color:var(--t4)}
+.sim .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.sim .btn.danger{background:var(--dn-lt);border-color:transparent;color:var(--dn)}
+.sim .btn.ghost{background:transparent}
+.sim .btn.sm{height:26px;padding:0 8px;font-size:12px}
+.sim .btn:disabled{opacity:.42;cursor:not-allowed}
+.sim .icon{width:28px;height:28px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--t3);cursor:pointer;display:inline-grid;place-items:center;font-size:14px}
+.sim .icon:hover:not(:disabled){background:var(--bg3);color:var(--t1)}
+.sim .icon.red{color:var(--dn)}
+.sim .icon:disabled{opacity:.35;cursor:not-allowed}
+.sim .sbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.sim .sbar .sep{width:1px;height:22px;background:var(--border)}
+.sim select.picker{height:30px;min-width:250px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:0 8px}
+.sim .badge{font-size:11.5px;font-weight:600;border-radius:99px;padding:4px 9px;background:var(--bg3);color:var(--t4);border:0;cursor:pointer;white-space:nowrap}
+.sim .badge.ok{background:var(--up-lt);color:var(--up)}
+.sim .badge.no{background:var(--amber-lt);color:var(--amber)}
+.sim .badge.na{cursor:default}
+.sim .unsaved{font-size:11px;font-weight:600;color:var(--amber);background:var(--amber-lt);border-radius:99px;padding:3px 8px}
+.sim .rev{font-size:11px;color:var(--t4)}
+.sim .grow{flex:1}
+.sim .viewer{background:var(--amber-lt);color:var(--amber);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:12.8px;display:flex;gap:10px;align-items:center}
+.sim .chip{display:inline-block;font-size:10.5px;font-weight:600;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.sim .chip.s{background:var(--up-lt);color:var(--up)}
+.sim .chip.new{background:var(--purple-lt);color:var(--purple)}
+.sim .chip.need{background:var(--amber-lt);color:var(--amber)}
+.sim .chip.src{background:var(--bg3);color:var(--t4)}
+.sim .chip.rule{background:var(--purple-lt);color:var(--purple);cursor:pointer}
+.sim .chip.warn{background:var(--dn-lt);color:var(--dn)}
+.sim .chip.o-cash{background:var(--teal-lt);color:var(--teal)}
+.sim .chip.o-risk{background:var(--purple-lt);color:var(--purple)}
+.sim .chip.o-equity{background:var(--blue-lt);color:var(--blue)}
+.sim .panel{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.sim .phead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border2);flex-wrap:wrap}
+.sim .phead b{font-weight:600}
+.sim .phead .note{color:var(--t4);font-size:12px}
+.sim .tw{overflow:auto}
+.sim table{width:100%;border-collapse:collapse}
+.sim th{font-size:11px;color:var(--t4);font-weight:600;text-align:left;padding:8px 8px;border-bottom:1px solid var(--border2);background:var(--bg2);white-space:nowrap;letter-spacing:.02em}
+.sim td{padding:5px 8px;border-bottom:1px solid var(--border2);vertical-align:middle}
+.sim th.r,.sim td.r{text-align:right}
+.sim tr.cls td{background:var(--bg3);font-weight:600}
+.sim tr.off td{opacity:.45}
+.sim tr.manual td{background:color-mix(in srgb,var(--purple) 9%,transparent)}
+.sim tr.manual td.fund{box-shadow:inset 3px 0 0 var(--purple)}
+.sim tr.unplaced td{background:var(--amber-lt)}
+.sim .in.chg{border-color:var(--purple);border-width:2px;box-shadow:0 0 0 3px var(--purple-lt)}
+.sim a.chg{outline:2px solid var(--purple);outline-offset:2px;border-radius:4px}
+.sim .picked.manual{border-color:var(--purple);background:color-mix(in srgb,var(--purple) 9%,var(--bg))}
+.sim td.fund{min-width:230px}
+.sim .in{background:var(--bg);border:1px solid var(--border);border-radius:6px;height:28px;padding:0 7px;width:100%}
+.sim .in.n{width:96px;text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.sim .in.d{width:138px}
+.sim .in.sel{width:auto;min-width:110px}
+.sim .in.need{border-color:var(--amber);background:var(--amber-lt)}
+.sim .in:disabled{opacity:.6}
+.sim .lock{color:var(--t4);font-size:11px;margin-left:4px}
+.sim .muted{color:var(--t4)}
+.sim .small{font-size:11.5px}
+.sim .dflt{font-style:italic;color:var(--t4)}
+.sim .sumlink{font-size:11.5px;display:block;margin-top:2px}
+.sim .foot{display:flex;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap}
+.sim .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.sim .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.sim .card .k{font-size:11px;color:var(--t4);font-weight:600;letter-spacing:.04em}
+.sim .card .v{font-size:19px;font-weight:600;margin-top:3px}
+.sim .card .d{font-size:12px;color:var(--t3);margin-top:2px}
+.sim .up{color:var(--up)}
+.sim .dn{color:var(--dn)}
+.sim .rowtools{display:flex;gap:2px;justify-content:flex-end}
+.sim .result{border:1px solid var(--blue);background:var(--blue-lt);border-radius:10px;padding:12px;margin-bottom:12px}
+.sim .result h2{margin-bottom:6px}
+.sim .lib{display:grid;grid-template-columns:320px 1fr;gap:12px;align-items:start}
+.sim .lgrp{font-size:10.5px;color:var(--t4);font-weight:600;letter-spacing:.08em;padding:10px 12px 4px;text-transform:uppercase}
+.sim .litem{padding:8px 12px;cursor:pointer;border-left:3px solid transparent}
+.sim .litem:hover{background:var(--bg3)}
+.sim .litem.on{background:var(--blue-lt);border-left-color:var(--blue)}
+.sim .litem .nm{font-weight:500}
+.sim .litem .meta{font-size:11.5px;color:var(--t4);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sim .mini{font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 7px}
+.sim .mini.ok{background:var(--up-lt);color:var(--up)}
+.sim .mini.no{background:var(--amber-lt);color:var(--amber)}
+.sim .cellok{color:var(--up);font-weight:600}
+.sim .cellno{color:var(--amber);font-weight:600}
+.sim .ov{position:fixed;inset:0;background:rgba(3,6,12,.62);display:grid;place-items:center;z-index:50;padding:20px}
+.sim .modal{background:var(--bg2);border:1px solid var(--border);border-radius:12px;width:min(720px,100%);max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.sim .modal.wide{width:min(860px,100%)}
+.sim .mh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:2}
+.sim .mh h2{flex:1}
+.sim .mb{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.sim .mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--border2);position:sticky;bottom:0;background:var(--bg2)}
+.sim .fld{display:flex;flex-direction:column;gap:4px}
+.sim .fld label{font-size:11.5px;color:var(--t3);font-weight:600}
+.sim .fld label .req{color:var(--dn)}
+.sim .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sim .sec{border:1px solid var(--border);border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.sim .sec.own{border-color:var(--blue)}
+.sim .sec .st{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--t4);text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.sim .sec.own .st{color:var(--blue)}
+.sim .later{display:grid;grid-template-columns:130px 1fr auto;gap:6px 10px;font-size:12.5px;align-items:center}
+.sim .later .m{color:var(--t3);font-weight:600}
+.sim .sugg{border:1px solid var(--border);border-radius:8px;max-height:220px;overflow:auto}
+.sim .sg{padding:7px 10px;cursor:pointer;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--border2)}
+.sim .sg:last-child{border-bottom:0}
+.sim .sg:hover{background:var(--bg3)}
+.sim .sg .ac{margin-left:auto;font-size:11.5px;color:var(--t4)}
+.sim .picked{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.sim .info{font-size:12px;border-radius:8px;padding:8px 10px;background:var(--bg3);color:var(--t2);line-height:1.45}
+.sim .info.warn{background:var(--amber-lt);color:var(--amber)}
+.sim .info.bad{background:var(--dn-lt);color:var(--dn)}
+.sim .err{color:var(--dn);font-size:12px}
+.sim .radios{display:flex;flex-direction:column;gap:6px}
+.sim .radios label{display:flex;gap:8px;align-items:flex-start;font-size:12.8px;cursor:pointer;line-height:1.35}
+.sim .rule-q{font-weight:600;font-size:13px}
+.sim .rule-q small{font-weight:500;color:var(--t4);margin-left:6px}
+.sim ul.miss{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sim ul.miss li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 10px;background:var(--bg3);border-radius:8px;font-size:12.8px}
+.sim .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--t1);color:var(--bg);padding:10px 16px;border-radius:9px;font-size:13px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.35);max-width:min(680px,90vw)}
+.sim .toast.bad{background:var(--dn);color:#fff}
+.sim .empty{padding:28px;text-align:center;color:var(--t4)}
+.sim .incs{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--t3)}
+.sim .incs label{display:flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}
+.sim .cmp td,.sim .cmp th{vertical-align:top;font-size:12.5px;line-height:1.4}
+.sim .cmp td:first-child{white-space:nowrap;font-weight:700}
+.sim .modal.xl{width:min(1400px,100%)}
+.sim .rv th,.sim .rv td{white-space:nowrap}
+.sim .rv td.what{white-space:normal;min-width:190px;max-width:260px;font-size:12px;color:var(--t3);line-height:1.45}
+.sim .rv td.fund{min-width:150px;max-width:200px;white-space:normal}
+.sim .rv .whys{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.sim .rv .whys .chip{margin:0!important}
+.sim .rv select.in{max-width:150px}
+.sim .rv td.sm select.in{min-width:0;width:96px}
+.sim .rv td.flowc{white-space:normal;max-width:150px}
+.sim .rv td.rdy{text-align:center}
+.sim .rv a[data-act="bench"]{max-width:150px!important}
+.sim .rv td.what b{color:var(--t1);font-weight:600}
+.sim .rv tr.gone td{opacity:.6}
+.sim .rv tr.gone td.fund{text-decoration:line-through}
+.sim .rv .in.n{width:84px}
+.sim .rv .in.sel{min-width:96px}
+.sim .rv a[data-act="bench"]{display:inline-block;max-width:190px;white-space:normal;font-size:12px}
+.sim .chip.man{background:color-mix(in srgb,var(--purple) 16%,transparent);color:var(--purple)}
+.sim .chip.chgd{background:var(--purple-lt);color:var(--purple);outline:1px solid var(--purple)}
+.sim .tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sim .tabs button{height:30px;border-radius:99px;padding:0 12px;border:1px solid var(--border);background:var(--bg3);color:var(--t2);cursor:pointer;font-size:12.5px;font-weight:500}
+.sim .tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.sim .tabs button b{margin-left:6px;font-weight:700}
+.sim .btn .mini{margin-left:2px}
+.sim tr.flash td{animation:flash 1.8s ease-out}
+.sim from{background:var(--purple-lt)}
+.sim tr.flash td{animation:none;background:var(--purple-lt)}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body><header class="top band"><div class="wrapc">
+<div class="bar"><a class="home" href="guide_00_start.html">KS-1311 simulator guide</a><span class="tag">Shared scenario · suggested UI · fake data</span><span class="grow"></span>
+<a class="go" href="KS-1311_suggested-ui.html">Open the simulator</a></div>
+<nav class="nav" aria-label="Walkthroughs"><a href="guide_00_start.html" class="">Start here</a><a href="guide_01_library.html" class=""><b>1</b>Find and open a scenario</a><a href="guide_02_add-flow-cash.html" class=""><b>2</b>Add a flow in Cash Forecast</a><a href="guide_03_new-fund-risk.html" class=""><b>3</b>Add a new fund from Risk</a><a href="guide_04_badges.html" class="on"><b>4</b>Fix a badge: fill in or leave out</a><a href="guide_05_run.html" class=""><b>5</b>Run Cash Forecast and Risk</a><a href="guide_06_sum-clone-remove.html" class=""><b>6</b>Sums, clones and removals</a><a href="guide_07_save-switch-conflict.html" class=""><b>7</b>Save, switch and conflicts</a><a href="guide_08_create-share.html" class=""><b>8</b>Create, share and duplicate</a><a href="guide_09_po-decisions.html" class=""><b>9</b>PO decisions and live v2</a><a href="guide_10_review.html" class=""><b>10</b>Review manual and changed funds</a></nav></div></header>
+<section class="hero band"><div class="wrapc">
+<p class="kick">Walkthrough 4 of 10 · 6 steps</p>
+<h1>Fix a badge: fill in or leave out</h1>
+<p class="lead">Use the readiness badges to find what a model is missing, then either fill it in or leave that flow out of that one model.</p>
+<dl class="facts"><div><dt>Start from</dt><dd>Reset sample data. Cash Forecast, Q1 rebalance.</dd></div><div><dt>Shows</dt><dd>Readiness rules, Leave out, per-row model boxes</dd></div></dl>
+<ol class="strip"><li><a href="#s1"><span>1</span>Read the three badges</a></li><li><a href="#s2"><span>2</span>Open the Risk badge</a></li><li><a href="#s3"><span>3</span>Leave it out of Risk</a></li><li><a href="#s4"><span>4</span>See it on Risk</a></li><li><a href="#s5"><span>5</span>Fill in the Beta gap instead</a></li><li><a href="#s6"><span>6</span>Result</a></li></ol></div></section>
+<main class="band"><div class="wrapc"><section class="step" id="s1"><div class="sh"><span class="sno">1</span><div><h2>Read the three badges</h2><p class="do">Look at <b>Cash</b>, <b>Beta</b> and <b>Risk</b> in the scenario bar.</p></div></div>
+<figure class="shot"><div class="vp" data-w="1048" style="--w:1048;--h:240;--top:36"><div class="cv sim" inert aria-hidden="true"><main class="main"><div class="kicker">Model · Cash Forecast</div><h1>IMG Cash Forecast</h1>
+  <p class="sub">Edits the scenario's <b>flow rows</b>: fund, amount, two dates and a type. Beta is typed only for a name that is not in Solovis. Tracking error, benchmark, short and alpha are not on this screen; the <b>Risk</b> badge says whether Risk still needs them.</p>
+  <div class="sbar">
+    <select class="picker" data-chg="pick" title="Scenario (shared by Cash Forecast, Equity Beta and Risk)"><option value="" disabled="">Select a scenario…</option>
+    <optgroup label="Private"><option value="sc2">Redemption stress</option></optgroup>
+    <optgroup label="Shared by me"><option value="sc1" selected="">Q1 rebalance</option></optgroup>
+    <optgroup label="Shared with me"><option value="sc3">Team base case — Analyst B</option></optgroup></select>
+    <button class="btn sm" data-act="new">+ New scenario</button>
+    
+      <button class="icon" data-act="rename" title="Rename">✎</button>
+      <button class="icon" data-act="share" title="Make private">🔗</button>
+      <button class="icon" data-act="copy" title="Copy">⧉</button>
+      <button class="icon red" data-act="delete" title="Delete scenario">🗑</button>
+    <span class="sep"></span>
+    <button class="badge no" data-act="missing" data-kind="cash" title="Click to see what is missing">Cash ⚠ 1</button> <button class="badge no" data-act="missing" data-kind="beta" title="Click to see what is missing">Beta ⚠ 1</button> <button class="badge no" data-act="missing" data-kind="risk" title="Click to see what is missing">Risk ⚠ 1</button>
+    <span class="grow"></span>
+    <span class="rev">rev 3 · shared</span>
+    
+    <button class="btn sm primary" data-act="save" disabled="">Save to scenario</button>
+  </div>
+  
+    <div class="panel">
+      <div class="phead"><b>Hypothetical Flows</b><span class="note">One row = one cash transaction. A fund may have many rows, even on the same day.</span>
+        <span class="grow"></span>
+        
+        <button class="btn sm primary" data-act="addflow" data-model="cash" title="">+ Add flow</button></div>
+      <div class="tw"><table>
+        <tbody><tr><th title="Which models use this row. Same idea as live v2.">In model</th><th>Fund</th><th class="r">Beta</th><th class="r">Amount ($M) <span title="Positive adds capital to a fund. Negative redeems.">ⓘ</span></th><th>Cash settlement</th><th>Effective</th><th>Transaction type</th><th></th></tr>
+        <tr class="">
+            <td><div class="incs"><label title="Use this row in Cash Forecast"><input type="checkbox" data-f="row.inc" data-rid="r1" checked="">Cash</label><label title="Use this row in Equity Beta"><input type="checkbox" data-f="row.incB" data-rid="r1" checked="">Beta</label><label title="Use this row in Risk"><input type="checkbox" data-f="row.incR" data-rid="r1" checked="">Risk</label></div></td>
+            <td class="fund">Kona Ridge Global Macro Fund<span class="chip s">S</span>
+               <span class="chip src">2 rows</span>
+               
+               </td>
+            <td class="r"><span class="num">0.31</span><span class="lock" title="From Solovis. Locked.">🔒</span></td>
+            <td class="r"><input class="in n " type="number" step="0.001" data-f="row.amt" data-rid="r1" data-k="a-r1" value="10"></td>
+            <td><input class="in d " type="date" data-f="row.settle" data-rid="r1" data-k="s-r1" value="2027-01-15"></td>
+            <td><input class="in d " type="date" data-f="row.eff" data-rid="r1" data-k="e-r1" value="2027-01-15"></td>
+            <td><select class="in sel " data-f="row.type" data-rid="r1"><option value="">— Needed —</option><option>Trade Order</option><option selected="">Capital Call</option><option>Distribution</option><option>Trust Draw</option></select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="r1" title="Clone this row">⧉</button><button class="icon red" data-act="removeRow" data-rid="r1" title="Remove this row">🗑</button></div></td>
+          </tr><tr class="">
+            <td><div class="incs"><label title="Use this row in Cash Forecast"><input type="checkbox" data-f="row.inc" data-rid="r2" checked="">Cash</label><label title="Use this row in Equity Beta"><input type="checkbox" data-f="row.incB" data-rid="r2" checked="">Beta</label><label title="Use this row in Risk"><input type="checkbox" data-f="row.incR" data-rid="r2" checked="">Risk</label></div></td>
+            <td class="fund">Kona Ridge Global Macro Fund<span class="chip s">S</span>
+               <span class="chip src">2 rows</span>
+               
+               </td>
+            <td class="r"><span class="num">0.31</span><span class="lock" title="From Solovis. Locked.">🔒</span></td>
+            <td class="r"><input class="in n " type="number" step="0.001" data-f="row.amt" data-rid="r2" data-k="a-r2" value="-4"></td>
+            <td><input class="in d " type="date" data-f="row.settle" data-rid="r2" data-k="s-r2" value="2027-01-15"></td>
+            <td><input class="in d " type="date" data-f="row.eff" data-rid="r2" data-k="e-r2" value="2027-01-15"></td>
+            <td><select class="in sel " data-f="row.type" data-rid="r2"><option value="">— Needed —</option><option selected="">Trade Order</option><option>Capital Call</option><option>Distribution</option><option>Trust Draw</option></select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="r2" title="Clone this row">⧉</button><button class="icon red" data-act="removeRow" data-rid="r2" title="Remove this row">🗑</button></div></td>
+          </tr><tr class=" manual">
+            <td><div class="incs"><label title="Use this row in Cash Forecast"><input type="checkbox" data-f="row.inc" data-rid="r3" checked="">Cash</label><label title="Use this row in Equity Beta"><input type="checkbox" data-f="row.incB" data-rid="r3" checked="">Beta</label><label title="Use this row in Risk"><input type="checkbox" data-f="row.incR" data-rid="r3" checked="">Risk</label></div></td>
+            <td class="fund">Bihaka 1a
+               
+               
+               </td>
+            <td class="r"><input class="in n " type="number" step="0.01" data-f="fund.beta" data-fid="f2" data-k="b-r3" value="0.01" placeholder="Needed" title="Typed name: beta is entered once per fund"></td>
+            <td class="r"><input class="in n " type="number" step="0.001" data-f="row.amt" data-rid="r3" data-k="a-r3" value="51"></td>
+            <td><input class="in d " type="date" data-f="row.settle" data-rid="r3" data-k="s-r3" value="2027-02-21"></td>
+            <td><input class="in d " type="date" data-f="row.eff" data-rid="r3" data-k="e-r3" value="2027-02-21"></td>
+            <td><select class="in sel " data-f="row.type" data-rid="r3"><option value="">— Needed —</option><option selected="">Trade Order</option><option>Capital Call</option><option>Distribution</option><option>Trust Draw</option></select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="r3" title="Clone this row">⧉</button><button class="icon red" data-act="removeRow" data-rid="r3" title="Remove this row">🗑</button></div></td>
+          </tr><tr class="">
+            <td><div class="incs"><label title="Use this row in Cash Forecast"><input type="checkbox" data-f="row.inc" data-rid="r4" checked="">Cash</label><label title="Use this row in Equity Beta"><input type="checkbox" data-f="row.incB" data-rid="r4" checked="">Beta</label><label title="Use this row in Risk"><input type="checkbox" data-f="row.incR" data-rid="r4" checked="">Risk</label></div></td>
+            <td class="fund">Mauna Credit Opportunities<span class="chip s">S</span>
+               
+               
+               </td>
+            <td class="r"><span class="num">0.12</span><span class="lock" title="From Solovis. Locked.">🔒</span></td>
+            <td class="r"><input class="in n " type="number" step="0.001" data-f="row.amt" data-rid="r4" data-k="a-r4" value="5"></td>
+            <td><input class="in d need" type="date" data-f="row.settle" data-rid="r4" data-k="s-r4" value="" title="Added on Risk, which does not ask for dates or a transaction type. Fill it in here."></td>
+            <td><input class="in d need" type="date" data-f="row.eff" data-rid="r4" data-k="e-r4" value="" title="Added on Risk, which does not ask for dates or a transaction type. Fill it in here."></td>
+            <td><select class="in sel need" data-f="row.type" data-rid="r4" title="Added on Risk, which does not ask for dates or a transaction type. Fill it in here."><option value="">— Needed —</option><option>Trade Order</option><option>Capital Call</option><option>Distribution</option><option>Trust Draw</option></select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="r4" title="Clone this row">⧉</button><button class="icon red" data-act="removeRow" data-rid="r4" title="Remove this row">🗑</button></div></td>
+          </tr>
+      </tbody></table></div>
+      <div class="foot">
+        <button class="btn primary" data-act="calcCash" disabled="">▷ Calculate Impact</button>
+        <span class="small muted">Calculate needs every included row to have amount, both dates and a type. 1 row is not ready. Rows added in Risk or Equity Beta come without dates.</span>
+      </div>
+    </div>
+    </main><div class="hl" style="left:552px;top:123px;width:70px;height:29px"></div><span class="pn" style="left:621px;top:122px">1</span><div class="hl" style="left:623px;top:123px;width:68px;height:29px"></div><span class="pn" style="left:690px;top:122px">2</span><div class="hl" style="left:694px;top:123px;width:66px;height:29px"></div><span class="pn" style="left:759px;top:122px">3</span></div></div></figure>
+<div class="after"><ol class="keys"><li><i>1</i><span>Mauna: no dates or type</span></li><li><i>2</i><span>Bihaka 1a: no asset class</span></li><li><i>3</i><span>Bihaka 1a: no risk inputs</span></li></ol><div class="see"><h3>You should see</h3><p>Each badge checks one model's rule (table below). Here each model is missing one thing.</p></div></div></section><section class="step" id="s2"><div class="sh"><span class="sno">2</span><div><h2>Open the Risk badge</h2><p class="do">Click <b>Risk ⚠ 1</b>.</p></div></div>
+<figure class="shot m"><div class="vp" data-w="720" style="--w:720;--h:251;--top:0"><div class="cv sim" inert aria-hidden="true"><div class="modal " data-stop="1"><div class="mh"><h2>Risk-ready — 1 to fill</h2><button class="icon" data-act="close">✕</button></div><div class="mb"><div class="small muted">Every fund has tracking error, a benchmark, short and alpha (a held fund gets them from the book). A scenario can be saved before it is ready.</div>
+      <ul class="miss"><li><span><b>Bihaka 1a</b> — tracking error, benchmark, short, alpha</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm ghost" data-act="leaveOut" data-kind="risk" data-fid="f2">Leave this flow out of this model</button><button class="btn sm" data-act="goView" data-v="risk">Fill in Risk ▸</button></span></li></ul>
+      <div class="small muted">Leaving a flow out unticks it for this model only (the Cash / Beta / Risk boxes in Cash Forecast). The other models still use it.</div></div><div class="mf"><button class="btn" data-act="close">Close</button></div></div><div class="hl" style="left:14px;top:111px;width:692px;height:46px"></div><span class="pn" style="left:705px;top:110px">1</span><div class="hl" style="left:403px;top:118px;width:202px;height:32px"></div><span class="pn" style="left:604px;top:117px">2</span><div class="hl" style="left:604px;top:118px;width:92px;height:32px"></div><span class="pn" style="left:695px;top:117px">3</span></div></div></figure>
+<div class="after"><ol class="keys"><li><i>1</i><span>What is missing</span></li><li><i>2</i><span>Leave this flow out of this model</span></li><li><i>3</i><span>Fill in Risk ▸</span></li></ol><div class="see"><h3>You should see</h3><p>Bihaka 1a is a typed name that is not on the risk book, so it has no tracking error, benchmark, short or alpha.</p></div></div></section><section class="step" id="s3"><div class="sh"><span class="sno">3</span><div><h2>Leave it out of Risk</h2><p class="do">Click <b>Leave this flow out of this model</b>, then <b>Close</b>.</p></div></div>
+<figure class="shot"><div class="vp" data-w="1048" style="--w:1048;--h:515;--top:36"><div class="cv sim" inert aria-hidden="true"><main class="main"><div class="kicker">Model · Cash Forecast</div><h1>IMG Cash Forecast</h1>
+  <p class="sub">Edits the scenario's <b>flow rows</b>: fund, amount, two dates and a type. Beta is typed only for a name that is not in Solovis. Tracking error, benchmark, short and alpha are not on this screen; the <b>Risk</b> badge says whether Risk still needs them.</p>
+  <div class="sbar">
+    <select class="picker" data-chg="pick" title="Scenario (shared by Cash Forecast, Equity Beta and Risk)"><option value="" disabled="">Select a scenario…</option>
+    <optgroup label="Private"><option value="sc2">Redemption stress</option></optgroup>
+    <optgroup label="Shared by me"><option value="sc1" selected="">Q1 rebalance</option></optgroup>
+    <optgroup label="Shared with me"><option value="sc3">Team base case — Analyst B</option></optgroup></select>
+    <button class="btn sm" data-act="new">+ New scenario</button>
+    
+      <button class="icon" data-act="rename" title="Rename">✎</button>
+      <button class="icon" data-act="share" title="Make private">🔗</button>
+      <button class="icon" data-act="copy" title="Copy">⧉</button>
+      <button class="icon red" data-act="delete" title="Delete scenario">🗑</button>
+    <span class="sep"></span>
+    <button class="badge no" data-act="missing" data-kind="cash" title="Click to see what is missing">Cash ⚠ 1</button> <button class="badge no" data-act="missing" data-kind="beta" title="Click to see what is missing">Beta ⚠ 1</button> <button class="badge ok" data-act="missing" data-kind="risk">Risk ✓</button>
+    <span class="grow"></span>
+    <span class="rev">rev 3 · shared</span>
+    <span class="unsaved">Unsaved</span><button class="btn sm ghost" data-act="discard">Discard</button>
+    <button class="btn sm primary" data-act="save">Save to scenario</button>
+  </div>
+  
+    <div class="panel">
+      <div class="phead"><b>Hypothetical Flows</b><span class="note">One row = one cash transaction. A fund may have many rows, even on the same day.</span>
+        <span class="grow"></span>
+        
+        <button class="btn sm primary" data-act="addflow" data-model="cash" title="">+ Add flow</button></div>
+      <div class="tw"><table>
+        <tbody><tr><th title="Which models use this row. Same idea as live v2.">In model</th><th>Fund</th><th class="r">Beta</th><th class="r">Amount ($M) <span title="Positive adds capital to a fund. Negative redeems.">ⓘ</span></th><th>Cash settlement</th><th>Effective</th><th>Transaction type</th><th></th></tr>
+        <tr class="">
+            <td><div class="incs"><label title="Use this row in Cash Forecast"><input type="checkbox" data-f="row.inc" data-rid="r1" checked="">Cash</label><label title="Use this row in Equity Beta"><input type="checkbox" data-f="row.incB" data-rid="r1" checked="">Beta</label><label title="Use this row in Risk"><input type="checkbox" data-f="row.incR" data-rid="r1" checked="">Risk</label></div></td>
+            <td class="fund">Kona Ridge Global Macro Fund<span class="chip s">S</span>
+               <span class="chip src">2 rows</span>
+               
+               </td>
+            <td class="r"><span class="num">0.31</span><span class="lock" title="From Solovis. Locked.">🔒</span></td>
+            <td class="r"><input class="in n " type="number" step="0.001" data-f="row.amt" data-rid="r1" data-k="a-r1" value="10"></td>
+            <td><input class="in d " type="date" data-f="row.settle" data-rid="r1" data-k="s-r1" value="2027-01-15"></td>
+            <td><input class="in d " type="date" data-f="row.eff" data-rid="r1" data-k="e-r1" value="2027-01-15"></td>
+            <td><select class="in sel " data-f="row.type" data-rid="r1"><option value="">— Needed —</option><option>Trade Order</option><option selected="">Capital Call</option><option>Distribution</option><option>Trust Draw</option></select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="r1" title="Clone this row">⧉</button><button class="icon red" data-act="removeRow" data-rid="r1" title="Remove this row">🗑</button></div></td>
+          </tr><tr class="">
+            <td><div class="incs"><label title="Use this row in Cash Forecast"><input type="checkbox" data-f="row.inc" data-rid="r2" checked="">Cash</label><label title="Use this row in Equity Beta"><input type="checkbox" data-f="row.incB" data-rid="r2" checked="">Beta</label><label title="Use this row in Risk"><input type="checkbox" data-f="row.incR" data-rid="r2" checked="">Risk</label></div></td>
+            <td class="fund">Kona Ridge Global Macro Fund<span class="chip s">S</span>
+               <span class="chip src">2 rows</span>
+               
+               </td>
+            <td class="r"><span class="num">0.31</span><span class="lock" title="From Solovis. Locked.">🔒</span></td>
+            <td class="r"><input class="in n " type="number" step="0.001" data-f="row.amt" data-rid="r2" data-k="a-r2" value="-4"></td>
+            <td><input class="in d " type="date" data-f="row.settle" data-rid="r2" data-k="s-r2" value="2027-01-15"></td>
+            <td><input class="in d " type="date" data-f="row.eff" data-rid="r2" data-k="e-r2" value="2027-01-15"></td>
+            <td><select class="in sel " data-f="row.type" data-rid="r2"><option value="">— Needed —</option><option selected="">Trade Order</option><option>Capital Call</option><option>Distribution</option><option>Trust Draw</option></select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="r2" title="Clone this row">⧉</button><button class="icon red" data-act="removeRow" data-rid="r2" title="Remove this row">🗑</button></div></td>
+          </tr><tr class=" manual">
+            <td><div class="incs"><label title="Use this row in Cash Forecast"><input type="checkbox" data-f="row.inc" data-rid="r3" checked="">Cash</label><label title="Use this row in Equity Beta"><input type="checkbox" data-f="row.incB" data-rid="r3" checked="">Beta</label><label title="Use this row in Risk"><input type="checkbox" data-f="row.incR" data-rid="r3">Risk</label></div></td>
+            <td class="fund">Bihaka 1a
+               
+               
+               </td>
+            <td class="r"><input class="in n " type="number" step="0.01" data-f="fund.beta" data-fid="f2" data-k="b-r3" value="0.01" placeholder="Needed" title="Typed name: beta is entered once per fund"></td>
+            <td class="r"><input class="in n " type="number" step="0.001" data-f="row.amt" data-rid="r3" data-k="a-r3" value="51"></td>
+            <td><input class="in d " type="date" data-f="row.settle" data-rid="r3" data-k="s-r3" value="2027-02-21"></td>
+            <td><input class="in d " type="date" data-f="row.eff" data-rid="r3" data-k="e-r3" value="2027-02-21"></td>
+            <td><select class="in sel " data-f="row.type" data-rid="r3"><option value="">— Needed —</option><option selected="">Trade Order</option><option>Capital Call</option><option>Distribution</option><option>Trust Draw</option></select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="r3" title="Clone this row">⧉</button><button class="icon red" data-act="removeRow" data-rid="r3" title="Remove this row">🗑</button></div></td>
+          </tr><tr class="">
+            <td><div class="incs"><label title="Use this row in Cash Forecast"><input type="checkbox" data-f="row.inc" data-rid="r4" checked="">Cash</label><label title="Use this row in Equity Beta"><input type="checkbox" data-f="row.incB" data-rid="r4" checked="">Beta</label><label title="Use this row in Risk"><input type="checkbox" data-f="row.incR" data-rid="r4" checked="">Risk</label></div></td>
+            <td class="fund">Mauna Credit Opportunities<span class="chip s">S</span>
+               
+               
+               </td>
+            <td class="r"><span class="num">0.12</span><span class="lock" title="From Solovis. Locked.">🔒</span></td>
+            <td class="r"><input class="in n " type="number" step="0.001" data-f="row.amt" data-rid="r4" data-k="a-r4" value="5"></td>
+            <td><input class="in d need" type="date" data-f="row.settle" data-rid="r4" data-k="s-r4" value="" title="Added on Risk, which does not ask for dates or a transaction type. Fill it in here."></td>
+            <td><input class="in d need" type="date" data-f="row.eff" data-rid="r4" data-k="e-r4" value="" title="Added on Risk, which does not ask for dates or a transaction type. Fill it in here."></td>
+            <td><select class="in sel need" data-f="row.type" data-rid="r4" title="Added on Risk, which does not ask for dates or a transaction type. Fill it in here."><option value="">— Needed —</option><option>Trade Order</option><option>Capital Call</option><option>Distribution</option><option>Trust Draw</option></select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="r4" title="Clone this row">⧉</button><button class="icon red" data-act="removeRow" data-rid="r4" title="Remove this row">🗑</button></div></td>
+          </tr>
+      </tbody></table></div>
+      <div class="foot">
+        <button class="btn primary" data-act="calcCash" disabled="">▷ Calculate Impact</button>
+        <span class="small muted">Calculate needs every included row to have amount, both dates and a type. 1 row is not ready. Rows added in Risk or Equity Beta come without dates.</span>
+      </div>
+    </div>
+    </main><div class="hl" style="left:28px;top:443px;width:52px;height:21px"></div><span class="pn" style="left:79px;top:442px">1</span><div class="hl" style="left:694px;top:123px;width:57px;height:29px"></div><span class="pn" style="left:750px;top:122px">2</span><div class="hl" style="left:887px;top:124px;width:65px;height:27px"></div><span class="pn" style="left:951px;top:123px">3</span></div></div></figure>
+<div class="after"><ol class="keys"><li><i>1</i><span>Risk box unticked</span></li><li><i>2</i><span>Risk ✓</span></li><li><i>3</i><span>Unsaved: Save to keep it</span></li></ol><div class="see"><h3>You should see</h3><p>Risk turns ✓. On the Bihaka 1a row the <b>Risk</b> box is now unticked. Cash Forecast and Equity Beta still use the row.</p><div class="msg"><b>Message on screen</b>Bihaka 1a is left out of Risk. Tick its box in Cash Forecast to bring it back.</div></div></div></section><section class="step" id="s4"><div class="sh"><span class="sno">4</span><div><h2>See it on Risk</h2><p class="do">Open <b>Risk</b>.</p></div></div>
+<figure class="shot"><div class="vp" data-w="1048" style="--w:1048;--h:240;--top:1075"><div class="cv sim" inert aria-hidden="true"><main class="main"><div class="kicker">Model · Risk → Scenario Testing</div><h1>Risk Model</h1>
+  <p class="sub">The risk book shows with or without a scenario. Held funds bring tracking error, benchmark, short and alpha from the book. A <b>new</b> fund needs them before a run. Cash dates and transaction type are not asked here.</p>
+  <div class="sbar">
+    <select class="picker" data-chg="pick" title="Scenario (shared by Cash Forecast, Equity Beta and Risk)"><option value="">— No scenario (book only) —</option>
+    <optgroup label="Private"><option value="sc2">Redemption stress</option></optgroup>
+    <optgroup label="Shared by me"><option value="sc1" selected="">Q1 rebalance</option></optgroup>
+    <optgroup label="Shared with me"><option value="sc3">Team base case — Analyst B</option></optgroup></select>
+    <button class="btn sm" data-act="new">+ New scenario</button>
+    
+      <button class="icon" data-act="rename" title="Rename">✎</button>
+      <button class="icon" data-act="share" title="Make private">🔗</button>
+      <button class="icon" data-act="copy" title="Copy">⧉</button>
+      <button class="icon red" data-act="delete" title="Delete scenario">🗑</button>
+    <span class="sep"></span>
+    <button class="badge no" data-act="missing" data-kind="cash" title="Click to see what is missing">Cash ⚠ 1</button> <button class="badge no" data-act="missing" data-kind="beta" title="Click to see what is missing">Beta ⚠ 1</button> <button class="badge ok" data-act="missing" data-kind="risk">Risk ✓</button>
+    <span class="grow"></span>
+    <span class="rev">rev 3 · shared</span>
+    <span class="unsaved">Unsaved</span><button class="btn sm ghost" data-act="discard">Discard</button>
+    <button class="btn sm primary" data-act="save">Save to scenario</button>
+  </div>
+  
+  <div class="panel"><div class="phead" style="gap:14px">
+    <div class="fld" style="flex-direction:row;align-items:center;gap:8px"><label style="margin:0">As of Date <span class="req" style="color:var(--dn)">*</span></label><input class="in d" type="date" data-f="asof" value="2026-12-11"></div>
+    <label class="small" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-f="filter"> Filter to as-of date (only flows settling on or before it)</label>
+    
+    <span class="grow"></span>
+    <button class="btn sm" data-act="review" data-model="risk" title="Manual funds and funds whose Risk inputs changed, in one table">Manual &amp; changed funds <span class="mini no">1</span></button><button class="btn sm primary" data-act="addflow" data-model="risk">+ Add flow</button>
+    <button class="btn sm" data-act="draft" title="The Risk tab's own dated draft (KS-1207). Separate from the shared scenario.">💾 Save risk draft</button>
+    <button class="btn sm primary" data-act="runRisk">▷ Run</button>
+  </div>
+  <div class="tw"><table>
+    <tbody><tr><th>Asset</th><th class="r">Current NAV ($M)</th><th class="r">Scenario flow ($M)</th><th class="r">Tracking error</th><th>Benchmark</th><th>Short</th><th>Alpha corr.</th><th></th></tr>
+    <tr class="cls"><td>Absolute Return</td><td class="r num">1,030.70</td><td class="r num">6.000</td><td colspan="4"></td>
+       <td class="r"><button class="icon" data-act="addflow" data-model="risk" data-ac="Absolute Return" title="Add flow in Absolute Return">＋</button></td></tr><tr class="" data-fid="f1"><td class="fund" style="padding-left:22px">Kona Ridge Global Macro Fund<span class="chip src" title="Rows in this scenario">2 flows</span></td><td class="r num">420.50</td><td class="r"><span class="num" title="+10.000 · 01/15/2027 · Capital Call
+-4.000 · 01/15/2027 · Trade Order">6.000</span> <span class="lock">🔒</span><a class="sumlink" data-act="goCash" title="+10.000 · 01/15/2027 · Capital Call
+-4.000 · 01/15/2027 · Trade Order">2 cash rows · edit in Cash Forecast ▸</a></td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-fid="f1" data-k="te-f1" value="0.140" placeholder="Needed" title="From the book. Typing here overrides it in this scenario only."><span class="chip src">book</span></td><td><a data-act="bench" data-fid="f1" class="">70% FTSE 3 Month T-Bill, 30% Russell Midcap</a></td><td><select class="in sel " data-f="risk.short" data-fid="f1"><option value="">— Needed —</option><option selected="">No</option><option>Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-fid="f1"><option value="">— Needed —</option><option selected="">Low</option><option>High</option></select></td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f1" data-model="risk" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f1" data-model="risk" title="Remove this fund's scenario flows (the fund stays on the book)">🗑</button></div></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Manoa Multi-Strategy LP</td><td class="r num">610.20</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="risk" data-sid="S102" data-k="fl-risk-S102" value="" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-sid="S102" data-k="te-S102" value="0.090" placeholder="Needed" title="From the book. Typing here overrides it in this scenario only."><span class="chip src">book</span></td><td><a data-act="bench" data-sid="S102" class="">100% HFRI FoF Composite</a></td><td><select class="in sel " data-f="risk.short" data-sid="S102"><option value="">— Needed —</option><option selected="">No</option><option>Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-sid="S102"><option value="">— Needed —</option><option selected="">Low</option><option>High</option></select></td><td></td></tr><tr class="cls"><td>Global Equity</td><td class="r num">355.00</td><td class="r num">0.000</td><td colspan="4"></td>
+       <td class="r"><span class="muted small" title="v1 allows a manual fund only under Absolute Return, Fixed Income and Total Cash. A Solovis fund from this class can still be added with + Add flow.">—</span></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Pali Long/Short Equity</td><td class="r num">355.00</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="risk" data-sid="S103" data-k="fl-risk-S103" value="" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-sid="S103" data-k="te-S103" value="0.060" placeholder="Needed" title="From the book. Typing here overrides it in this scenario only."><span class="chip src">book</span></td><td><a data-act="bench" data-sid="S103" class="">100% MSCI ACWI</a></td><td><select class="in sel " data-f="risk.short" data-sid="S103"><option value="">— Needed —</option><option>No</option><option selected="">Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-sid="S103"><option value="">— Needed —</option><option>Low</option><option selected="">High</option></select></td><td></td></tr><tr class="cls"><td>Emerging Markets Equity</td><td class="r num">280.40</td><td class="r num">0.000</td><td colspan="4"></td>
+       <td class="r"><span class="muted small" title="v1 allows a manual fund only under Absolute Return, Fixed Income and Total Cash. A Solovis fund from this class can still be added with + Add flow.">—</span></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Lanai Emerging Markets Fund</td><td class="r num">280.40</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="risk" data-sid="S104" data-k="fl-risk-S104" value="" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-sid="S104" data-k="te-S104" value="0.050" placeholder="Needed" title="From the book. Typing here overrides it in this scenario only."><span class="chip src">book</span></td><td><a data-act="bench" data-sid="S104" class="">100% MSCI EM</a></td><td><select class="in sel " data-f="risk.short" data-sid="S104"><option value="">— Needed —</option><option selected="">No</option><option>Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-sid="S104"><option value="">— Needed —</option><option selected="">Low</option><option>High</option></select></td><td></td></tr><tr class="cls"><td>Fixed Income</td><td class="r num">762.82</td><td class="r num">5.000</td><td colspan="4"></td>
+       <td class="r"><button class="icon" data-act="addflow" data-model="risk" data-ac="Fixed Income" title="Add flow in Fixed Income">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Hilo Treasury Ladder</td><td class="r num">762.82</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="risk" data-sid="S105" data-k="fl-risk-S105" value="" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-sid="S105" data-k="te-S105" value="0.010" placeholder="Needed" title="From the book. Typing here overrides it in this scenario only."><span class="chip src">book</span></td><td><a data-act="bench" data-sid="S105" class="">100% Bloomberg US Agg</a></td><td><select class="in sel " data-f="risk.short" data-sid="S105"><option value="">— Needed —</option><option selected="">No</option><option>Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-sid="S105"><option value="">— Needed —</option><option selected="">Low</option><option>High</option></select></td><td></td></tr><tr class="" data-fid="f3"><td class="fund" style="padding-left:22px">Mauna Credit Opportunities<span class="chip s">S</span><span class="chip src" title="Rows in this scenario">1 flow</span></td><td class="r num">0.00</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="risk" data-fid="f3" data-k="fl-risk-f3" value="5" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-fid="f3" data-k="te-f3" value="0.050" placeholder="Needed" title=""></td><td><a data-act="bench" data-fid="f3" class="">100% Bloomberg US Agg</a></td><td><select class="in sel " data-f="risk.short" data-fid="f3"><option value="">— Needed —</option><option selected="">No</option><option>Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-fid="f3"><option value="">— Needed —</option><option selected="">Low</option><option>High</option></select></td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f3" data-model="risk" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f3" data-model="risk" title="Remove fund from the scenario">🗑</button></div></td></tr><tr class="cls"><td>Private Equity</td><td class="r num">512.30</td><td class="r num">0.000</td><td colspan="4"></td>
+       <td class="r"><span class="muted small" title="v1 allows a manual fund only under Absolute Return, Fixed Income and Total Cash. A Solovis fund from this class can still be added with + Add flow.">—</span></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Koa Venture Partners IV</td><td class="r num">512.30</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="risk" data-sid="S106" data-k="fl-risk-S106" value="" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-sid="S106" data-k="te-S106" value="0.200" placeholder="Needed" title="From the book. Typing here overrides it in this scenario only."><span class="chip src">book</span></td><td><a data-act="bench" data-sid="S106" class="">100% Russell 2000</a></td><td><select class="in sel " data-f="risk.short" data-sid="S106"><option value="">— Needed —</option><option selected="">No</option><option>Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-sid="S106"><option value="">— Needed —</option><option>Low</option><option selected="">High</option></select></td><td></td></tr><tr class="cls"><td>Real Assets</td><td class="r num">298.10</td><td class="r num">0.000</td><td colspan="4"></td>
+       <td class="r"><span class="muted small" title="v1 allows a manual fund only under Absolute Return, Fixed Income and Total Cash. A Solovis fund from this class can still be added with + Add flow.">—</span></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Waimea Real Assets II</td><td class="r num">298.10</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="risk" data-sid="S107" data-k="fl-risk-S107" value="" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-sid="S107" data-k="te-S107" value="0.110" placeholder="Needed" title="From the book. Typing here overrides it in this scenario only."><span class="chip src">book</span></td><td><a data-act="bench" data-sid="S107" class="">100% NCREIF ODCE</a></td><td><select class="in sel " data-f="risk.short" data-sid="S107"><option value="">— Needed —</option><option selected="">No</option><option>Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-sid="S107"><option value="">— Needed —</option><option selected="">Low</option><option>High</option></select></td><td></td></tr><tr class="cls"><td>Total Cash</td><td class="r num">468.97</td><td class="r num">0.000</td><td colspan="4"></td>
+       <td class="r"><button class="icon" data-act="addflow" data-model="risk" data-ac="Total Cash" title="Add flow in Total Cash">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Operating Cash Sweep</td><td class="r num">468.97</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="risk" data-sid="S108" data-k="fl-risk-S108" value="" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n " type="number" step="0.001" data-f="risk.te" data-sid="S108" data-k="te-S108" value="0.000" placeholder="Needed" title="From the book. Typing here overrides it in this scenario only."><span class="chip src">book</span></td><td><a data-act="bench" data-sid="S108" class="">100% FTSE 3 Month T-Bill</a></td><td><select class="in sel " data-f="risk.short" data-sid="S108"><option value="">— Needed —</option><option selected="">No</option><option>Yes</option></select></td><td><select class="in sel " data-f="risk.alpha" data-sid="S108"><option value="">— Needed —</option><option selected="">Low</option><option>High</option></select></td><td></td></tr>
+    <tr class="cls unplaced"><td colspan="8">⚠ Not placed — asset class needed (set it in Equity Beta or the Add flow dialog)</td></tr><tr class="manual" data-fid="f2"><td class="fund" style="padding-left:22px">Bihaka 1a<span class="chip src" title="Rows in this scenario">1 flow</span><span class="chip warn" title="Every row of this fund is unticked for this model in Cash Forecast">left out of Risk</span></td><td class="r num">0.00</td><td class="r"><input class="in n chg" type="number" step="0.001" title="Changed from 51. Not saved yet." data-f="flow" data-model="risk" data-fid="f2" data-k="fl-risk-f2" value="" placeholder="0.000">
+     </td>
+     <td class="r" style="white-space:nowrap"><input class="in n need" type="number" step="0.001" data-f="risk.te" data-fid="f2" data-k="te-f2" value="" placeholder="Needed" title=""></td><td><a data-act="bench" data-fid="f2" class=""><span class="chip need">Needed</span> pick benchmark</a></td><td><select class="in sel need" data-f="risk.short" data-fid="f2"><option value="">— Needed —</option><option>No</option><option>Yes</option></select></td><td><select class="in sel need" data-f="risk.alpha" data-fid="f2"><option value="">— Needed —</option><option>Low</option><option>High</option></select></td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f2" data-model="risk" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f2" data-model="risk" title="Remove fund from the scenario">🗑</button></div></td></tr>
+  </tbody></table></div></div>
+  </main><div class="hl" style="left:151px;top:1216px;width:88px;height:22px"></div><span class="pn" style="left:238px;top:1215px">1</span><div class="hl" style="left:20px;top:1162px;width:1038px;height:35px"></div><span class="pn" style="left:1034px;top:1161px">2</span></div></div></figure>
+<div class="after"><ol class="keys"><li><i>1</i><span>left out of Risk</span></li><li><i>2</i><span>Not placed: no asset class yet</span></li></ol><div class="see"><h3>You should see</h3><p>Bihaka 1a is still listed, marked <b>left out of Risk</b>, and adds no flow to the run. To bring it back, tick its Risk box in Cash Forecast.</p></div></div></section><section class="step" id="s5"><div class="sh"><span class="sno">5</span><div><h2>Fill in the Beta gap instead</h2><p class="do">Open <b>Equity Beta</b>. On Bihaka 1a, choose asset class <b>Absolute Return</b>.</p></div></div>
+<figure class="shot"><div class="vp" data-w="1048" style="--w:1048;--h:240;--top:944"><div class="cv sim" inert aria-hidden="true"><main class="main"><div class="kicker">Model · Equity Beta → Scenario Test</div><h1>Equity Beta</h1>
+  <p class="sub">The book shows with or without a scenario. The scenario adds its flows on top. Class and book betas are calculated. A beta is typed only for a fund name that is not in Solovis, and that one number is shared with Cash Forecast.</p>
+  <div class="sbar">
+    <select class="picker" data-chg="pick" title="Scenario (shared by Cash Forecast, Equity Beta and Risk)"><option value="">— No scenario (book only) —</option>
+    <optgroup label="Private"><option value="sc2">Redemption stress</option></optgroup>
+    <optgroup label="Shared by me"><option value="sc1" selected="">Q1 rebalance</option></optgroup>
+    <optgroup label="Shared with me"><option value="sc3">Team base case — Analyst B</option></optgroup></select>
+    <button class="btn sm" data-act="new">+ New scenario</button>
+    
+      <button class="icon" data-act="rename" title="Rename">✎</button>
+      <button class="icon" data-act="share" title="Make private">🔗</button>
+      <button class="icon" data-act="copy" title="Copy">⧉</button>
+      <button class="icon red" data-act="delete" title="Delete scenario">🗑</button>
+    <span class="sep"></span>
+    <button class="badge no" data-act="missing" data-kind="cash" title="Click to see what is missing">Cash ⚠ 1</button> <button class="badge no" data-act="missing" data-kind="beta" title="Click to see what is missing">Beta ⚠ 1</button> <button class="badge ok" data-act="missing" data-kind="risk">Risk ✓</button>
+    <span class="grow"></span>
+    <span class="rev">rev 3 · shared</span>
+    <span class="unsaved">Unsaved</span><button class="btn sm ghost" data-act="discard">Discard</button>
+    <button class="btn sm primary" data-act="save">Save to scenario</button>
+  </div>
+  
+  <div class="cards">
+    <div class="card"><div class="k">ENDOWMENT BETA · BOOK</div><div class="v num">0.384</div><div class="d">as of 12/11/2026 16:01 HST</div></div>
+    <div class="card"><div class="k">ENDOWMENT BETA · SCENARIO</div><div class="v num up">0.378</div><div class="d">-0.006 vs book</div></div>
+    <div class="card"><div class="k">SCENARIO FLOWS</div><div class="v num">+62.000 $M</div><div class="d">4 rows in Equity Beta</div></div>
+    <div class="card"><div class="k">LEFT OUT OF BETA</div><div class="v num ">0</div><div class="d">Every fund has a beta</div></div>
+  </div>
+  <div class="panel"><div class="phead"><b>Test Scenario Input</b><span class="note">Scenario: Q1 rebalance</span><span class="grow"></span>
+    <button class="btn sm" data-act="review" data-model="equity" title="Manual funds and funds whose Equity Beta inputs changed, in one table">Manual &amp; changed funds <span class="mini ok">1</span></button><button class="btn sm primary" data-act="addflow" data-model="equity">+ Add flow</button></div>
+  <div class="tw"><table>
+    <tbody><tr><th>Asset</th><th class="r">Beta</th><th class="r">Current NAV ($M)</th><th class="r">Scenario flows ($M)</th><th class="r">Scenario NAV ($M)</th><th class="r">% endowment (scenario)</th><th></th></tr>
+    <tr class="cls"><td>Absolute Return</td><td class="r num">0.257</td><td class="r num">1,030.70</td><td class="r num">+6.000</td><td class="r num">1,036.70</td><td class="r num">27.50%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Absolute Return" title="Add flow in Absolute Return">＋</button></td></tr><tr class="" data-fid="f1"><td class="fund" style="padding-left:22px">Kona Ridge Global Macro Fund<span class="chip src" title="Rows in this scenario">2 flows</span></td><td class="r"><span class="num">0.310</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">420.50</td><td class="r"><span class="num" title="+10.000 · 01/15/2027 · Capital Call
+-4.000 · 01/15/2027 · Trade Order">6.000</span> <span class="lock">🔒</span><a class="sumlink" data-act="goCash" title="+10.000 · 01/15/2027 · Capital Call
+-4.000 · 01/15/2027 · Trade Order">2 cash rows · edit in Cash Forecast ▸</a></td><td class="r num">426.50</td><td class="r num">11.31%</td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f1" data-model="equity" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f1" data-model="equity" title="Remove this fund's scenario flows (the fund stays on the book)">🗑</button></div></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Manoa Multi-Strategy LP</td><td class="r"><span class="num">0.220</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">610.20</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S102" data-k="fl-equity-S102" value="" placeholder="0.000">
+     </td><td class="r num">610.20</td><td class="r num">16.18%</td><td></td></tr><tr class="cls"><td>Global Equity</td><td class="r num">0.680</td><td class="r num">355.00</td><td class="r num">0</td><td class="r num">355.00</td><td class="r num">9.42%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Global Equity" title="Add flow in Global Equity">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Pali Long/Short Equity</td><td class="r"><span class="num">0.680</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">355.00</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S103" data-k="fl-equity-S103" value="" placeholder="0.000">
+     </td><td class="r num">355.00</td><td class="r num">9.42%</td><td></td></tr><tr class="cls"><td>Emerging Markets Equity</td><td class="r num">0.920</td><td class="r num">280.40</td><td class="r num">0</td><td class="r num">280.40</td><td class="r num">7.44%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Emerging Markets Equity" title="Add flow in Emerging Markets Equity">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Lanai Emerging Markets Fund</td><td class="r"><span class="num">0.920</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">280.40</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S104" data-k="fl-equity-S104" value="" placeholder="0.000">
+     </td><td class="r num">280.40</td><td class="r num">7.44%</td><td></td></tr><tr class="cls"><td>Fixed Income</td><td class="r num">-0.050</td><td class="r num">762.82</td><td class="r num">+5.000</td><td class="r num">767.82</td><td class="r num">20.37%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Fixed Income" title="Add flow in Fixed Income">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Hilo Treasury Ladder</td><td class="r"><span class="num">-0.050</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">762.82</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S105" data-k="fl-equity-S105" value="" placeholder="0.000">
+     </td><td class="r num">762.82</td><td class="r num">20.23%</td><td></td></tr><tr class="" data-fid="f3"><td class="fund" style="padding-left:22px">Mauna Credit Opportunities<span class="chip s">S</span><span class="chip src" title="Rows in this scenario">1 flow</span></td><td class="r"><span class="num">0.120</span><span class="lock" title="From Solovis">🔒</span></td><td class="r num">0.00</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-fid="f3" data-k="fl-equity-f3" value="5" placeholder="0.000">
+     </td><td class="r num">5.00</td><td class="r num">0.13%</td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f3" data-model="equity" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f3" data-model="equity" title="Remove fund from the scenario">🗑</button></div></td></tr><tr class="cls"><td>Private Equity</td><td class="r num">1.100</td><td class="r num">512.30</td><td class="r num">0</td><td class="r num">512.30</td><td class="r num">13.59%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Private Equity" title="Add flow in Private Equity">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Koa Venture Partners IV</td><td class="r"><span class="num">1.100</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">512.30</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S106" data-k="fl-equity-S106" value="" placeholder="0.000">
+     </td><td class="r num">512.30</td><td class="r num">13.59%</td><td></td></tr><tr class="cls"><td>Real Assets</td><td class="r num">0.450</td><td class="r num">298.10</td><td class="r num">0</td><td class="r num">298.10</td><td class="r num">7.91%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Real Assets" title="Add flow in Real Assets">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Waimea Real Assets II</td><td class="r"><span class="num">0.450</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">298.10</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S107" data-k="fl-equity-S107" value="" placeholder="0.000">
+     </td><td class="r num">298.10</td><td class="r num">7.91%</td><td></td></tr><tr class="cls"><td>Total Cash</td><td class="r num">0.000</td><td class="r num">468.97</td><td class="r num">0</td><td class="r num">468.97</td><td class="r num">12.44%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Total Cash" title="Add flow in Total Cash">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Operating Cash Sweep</td><td class="r"><span class="num">0.000</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">468.97</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S108" data-k="fl-equity-S108" value="" placeholder="0.000">
+     </td><td class="r num">468.97</td><td class="r num">12.44%</td><td></td></tr>
+    <tr class="cls unplaced"><td colspan="7">⚠ Not placed — asset class needed <span class="muted small" style="font-weight:400">(added in Cash Forecast or Risk with a typed name)</span></td></tr><tr class="unplaced manual" data-fid="f2"><td class="fund" style="padding-left:22px">Bihaka 1a<span class="chip src" title="Rows in this scenario">1 flow</span>
+        <div style="margin-top:4px"><select class="in sel need" data-f="fund.ac" data-fid="f2"><option value="">Choose asset class…</option><option>Absolute Return</option><option>Global Equity</option><option>Emerging Markets Equity</option><option>Fixed Income</option><option>Private Equity</option><option>Real Assets</option><option>Total Cash</option></select></div></td>
+        <td class="r"><input class="in n " type="number" step="0.01" data-f="fund.beta" data-fid="f2" data-k="eb-f2" value="0.01" placeholder="Needed"></td>
+        <td class="r num">0.00</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-fid="f2" data-k="fl-equity-f2" value="51" placeholder="0.000">
+     </td><td class="r num">51.00</td><td class="r num">—</td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f2" data-model="equity" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f2" data-model="equity" title="Remove fund from the scenario">🗑</button></div></td></tr>
+  </tbody></table></div></div></main><div class="hl" style="left:42px;top:1087px;width:191px;height:34px"></div><span class="pn" style="left:232px;top:1086px">1</span><div class="hl" style="left:20px;top:1031px;width:1008px;height:35px"></div><span class="pn" style="left:1027px;top:1030px">2</span></div></div></figure>
+<div class="after"><ol class="keys"><li><i>1</i><span>Choose asset class…</span></li><li><i>2</i><span>Not placed: asset class needed</span></li></ol><div class="see"><h3>You should see</h3><p>Bihaka 1a moves from "Not placed" into Absolute Return and Beta turns ✓.</p></div></div></section><section class="step" id="s6"><div class="sh"><span class="sno">6</span><div><h2>Result</h2><p class="do">Check the bar and the Absolute Return group.</p></div></div>
+<figure class="shot"><div class="vp" data-w="1048" style="--w:1048;--h:612;--top:36"><div class="cv sim" inert aria-hidden="true"><main class="main"><div class="kicker">Model · Equity Beta → Scenario Test</div><h1>Equity Beta</h1>
+  <p class="sub">The book shows with or without a scenario. The scenario adds its flows on top. Class and book betas are calculated. A beta is typed only for a fund name that is not in Solovis, and that one number is shared with Cash Forecast.</p>
+  <div class="sbar">
+    <select class="picker" data-chg="pick" title="Scenario (shared by Cash Forecast, Equity Beta and Risk)"><option value="">— No scenario (book only) —</option>
+    <optgroup label="Private"><option value="sc2">Redemption stress</option></optgroup>
+    <optgroup label="Shared by me"><option value="sc1" selected="">Q1 rebalance</option></optgroup>
+    <optgroup label="Shared with me"><option value="sc3">Team base case — Analyst B</option></optgroup></select>
+    <button class="btn sm" data-act="new">+ New scenario</button>
+    
+      <button class="icon" data-act="rename" title="Rename">✎</button>
+      <button class="icon" data-act="share" title="Make private">🔗</button>
+      <button class="icon" data-act="copy" title="Copy">⧉</button>
+      <button class="icon red" data-act="delete" title="Delete scenario">🗑</button>
+    <span class="sep"></span>
+    <button class="badge no" data-act="missing" data-kind="cash" title="Click to see what is missing">Cash ⚠ 1</button> <button class="badge ok" data-act="missing" data-kind="beta">Beta ✓</button> <button class="badge ok" data-act="missing" data-kind="risk">Risk ✓</button>
+    <span class="grow"></span>
+    <span class="rev">rev 3 · shared</span>
+    <span class="unsaved">Unsaved</span><button class="btn sm ghost" data-act="discard">Discard</button>
+    <button class="btn sm primary" data-act="save">Save to scenario</button>
+  </div>
+  
+  <div class="cards">
+    <div class="card"><div class="k">ENDOWMENT BETA · BOOK</div><div class="v num">0.384</div><div class="d">as of 12/11/2026 16:01 HST</div></div>
+    <div class="card"><div class="k">ENDOWMENT BETA · SCENARIO</div><div class="v num up">0.378</div><div class="d">-0.006 vs book</div></div>
+    <div class="card"><div class="k">SCENARIO FLOWS</div><div class="v num">+62.000 $M</div><div class="d">4 rows in Equity Beta</div></div>
+    <div class="card"><div class="k">LEFT OUT OF BETA</div><div class="v num ">0</div><div class="d">Every fund has a beta</div></div>
+  </div>
+  <div class="panel"><div class="phead"><b>Test Scenario Input</b><span class="note">Scenario: Q1 rebalance</span><span class="grow"></span>
+    <button class="btn sm" data-act="review" data-model="equity" title="Manual funds and funds whose Equity Beta inputs changed, in one table">Manual &amp; changed funds <span class="mini no">1</span></button><button class="btn sm primary" data-act="addflow" data-model="equity">+ Add flow</button></div>
+  <div class="tw"><table>
+    <tbody><tr><th>Asset</th><th class="r">Beta</th><th class="r">Current NAV ($M)</th><th class="r">Scenario flows ($M)</th><th class="r">Scenario NAV ($M)</th><th class="r">% endowment (scenario)</th><th></th></tr>
+    <tr class="cls"><td>Absolute Return</td><td class="r num">0.257</td><td class="r num">1,030.70</td><td class="r num">+57.000</td><td class="r num">1,087.70</td><td class="r num">28.85%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Absolute Return" title="Add flow in Absolute Return">＋</button></td></tr><tr class="" data-fid="f1"><td class="fund" style="padding-left:22px">Kona Ridge Global Macro Fund<span class="chip src" title="Rows in this scenario">2 flows</span></td><td class="r"><span class="num">0.310</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">420.50</td><td class="r"><span class="num" title="+10.000 · 01/15/2027 · Capital Call
+-4.000 · 01/15/2027 · Trade Order">6.000</span> <span class="lock">🔒</span><a class="sumlink" data-act="goCash" title="+10.000 · 01/15/2027 · Capital Call
+-4.000 · 01/15/2027 · Trade Order">2 cash rows · edit in Cash Forecast ▸</a></td><td class="r num">426.50</td><td class="r num">11.31%</td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f1" data-model="equity" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f1" data-model="equity" title="Remove this fund's scenario flows (the fund stays on the book)">🗑</button></div></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Manoa Multi-Strategy LP</td><td class="r"><span class="num">0.220</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">610.20</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S102" data-k="fl-equity-S102" value="" placeholder="0.000">
+     </td><td class="r num">610.20</td><td class="r num">16.18%</td><td></td></tr><tr class="manual" data-fid="f2"><td class="fund" style="padding-left:22px">Bihaka 1a<span class="chip src" title="Rows in this scenario">1 flow</span></td><td class="r"><input class="in n " type="number" step="0.01" data-f="fund.beta" data-fid="f2" data-k="eb-f2" value="0.01" placeholder="Needed"></td><td class="r num">0.00</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-fid="f2" data-k="fl-equity-f2" value="51" placeholder="0.000">
+     </td><td class="r num">51.00</td><td class="r num">1.35%</td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f2" data-model="equity" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f2" data-model="equity" title="Remove fund from the scenario">🗑</button></div></td></tr><tr class="cls"><td>Global Equity</td><td class="r num">0.680</td><td class="r num">355.00</td><td class="r num">0</td><td class="r num">355.00</td><td class="r num">9.42%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Global Equity" title="Add flow in Global Equity">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Pali Long/Short Equity</td><td class="r"><span class="num">0.680</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">355.00</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S103" data-k="fl-equity-S103" value="" placeholder="0.000">
+     </td><td class="r num">355.00</td><td class="r num">9.42%</td><td></td></tr><tr class="cls"><td>Emerging Markets Equity</td><td class="r num">0.920</td><td class="r num">280.40</td><td class="r num">0</td><td class="r num">280.40</td><td class="r num">7.44%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Emerging Markets Equity" title="Add flow in Emerging Markets Equity">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Lanai Emerging Markets Fund</td><td class="r"><span class="num">0.920</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">280.40</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S104" data-k="fl-equity-S104" value="" placeholder="0.000">
+     </td><td class="r num">280.40</td><td class="r num">7.44%</td><td></td></tr><tr class="cls"><td>Fixed Income</td><td class="r num">-0.050</td><td class="r num">762.82</td><td class="r num">+5.000</td><td class="r num">767.82</td><td class="r num">20.37%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Fixed Income" title="Add flow in Fixed Income">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Hilo Treasury Ladder</td><td class="r"><span class="num">-0.050</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">762.82</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S105" data-k="fl-equity-S105" value="" placeholder="0.000">
+     </td><td class="r num">762.82</td><td class="r num">20.23%</td><td></td></tr><tr class="" data-fid="f3"><td class="fund" style="padding-left:22px">Mauna Credit Opportunities<span class="chip s">S</span><span class="chip src" title="Rows in this scenario">1 flow</span></td><td class="r"><span class="num">0.120</span><span class="lock" title="From Solovis">🔒</span></td><td class="r num">0.00</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-fid="f3" data-k="fl-equity-f3" value="5" placeholder="0.000">
+     </td><td class="r num">5.00</td><td class="r num">0.13%</td><td><div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="f3" data-model="equity" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="f3" data-model="equity" title="Remove fund from the scenario">🗑</button></div></td></tr><tr class="cls"><td>Private Equity</td><td class="r num">1.100</td><td class="r num">512.30</td><td class="r num">0</td><td class="r num">512.30</td><td class="r num">13.59%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Private Equity" title="Add flow in Private Equity">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Koa Venture Partners IV</td><td class="r"><span class="num">1.100</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">512.30</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S106" data-k="fl-equity-S106" value="" placeholder="0.000">
+     </td><td class="r num">512.30</td><td class="r num">13.59%</td><td></td></tr><tr class="cls"><td>Real Assets</td><td class="r num">0.450</td><td class="r num">298.10</td><td class="r num">0</td><td class="r num">298.10</td><td class="r num">7.91%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Real Assets" title="Add flow in Real Assets">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Waimea Real Assets II</td><td class="r"><span class="num">0.450</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">298.10</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S107" data-k="fl-equity-S107" value="" placeholder="0.000">
+     </td><td class="r num">298.10</td><td class="r num">7.91%</td><td></td></tr><tr class="cls"><td>Total Cash</td><td class="r num">0.000</td><td class="r num">468.97</td><td class="r num">0</td><td class="r num">468.97</td><td class="r num">12.44%</td>
+      <td class="r"><button class="icon" data-act="addflow" data-model="equity" data-ac="Total Cash" title="Add flow in Total Cash">＋</button></td></tr><tr class="" data-fid=""><td class="fund" style="padding-left:22px">Operating Cash Sweep</td><td class="r"><span class="num">0.000</span><span class="lock" title="Book beta (calculated)">🔒</span></td><td class="r num">468.97</td><td class="r"><input class="in n" type="number" step="0.001" data-f="flow" data-model="equity" data-sid="S108" data-k="fl-equity-S108" value="" placeholder="0.000">
+     </td><td class="r num">468.97</td><td class="r num">12.44%</td><td></td></tr>
+    
+  </tbody></table></div></div></main><div class="hl" style="left:20px;top:516px;width:1008px;height:45px"></div><span class="pn" style="left:1027px;top:515px">1</span><div class="hl" style="left:623px;top:123px;width:59px;height:29px"></div><span class="pn" style="left:681px;top:122px">2</span><div class="hl" style="left:684px;top:123px;width:57px;height:29px"></div><span class="pn" style="left:740px;top:122px">3</span></div></div></figure>
+<div class="after"><ol class="keys"><li><i>1</i><span>Now under Absolute Return</span></li><li><i>2</i><span>Beta ✓</span></li><li><i>3</i><span>Risk ✓</span></li></ol><div class="see"><h3>You should see</h3><p>Beta ✓ and Risk ✓; Cash still ⚠ 1 (Mauna, walkthrough 5). Click <b>Save to scenario</b> to keep both changes.</p></div></div></section><section class="x"><h2>The three readiness rules</h2>
+<p>A scenario can be saved before it is ready. A badge only says whether that model can run.</p>
+<div class="tw2"><table class="g stack"><thead><tr><th>Badge</th><th>Ready when</th><th>Filled in</th><th>Usual gap</th></tr></thead><tbody>
+<tr><td>Cash</td><td>Every included row has an amount, both dates and a transaction type.</td><td>Cash Forecast</td><td>Rows added in Risk or Equity Beta have no dates or type.</td></tr>
+<tr><td>Beta</td><td>Every fund has a beta (from Solovis, or typed once) and an asset class.</td><td>Equity Beta, or Add flow</td><td>Typed fund names.</td></tr>
+<tr><td>Risk</td><td>Every fund has tracking error, a benchmark, short and alpha. A held fund gets them from the book.</td><td>Risk, or Add flow</td><td>Funds that are not on the book.</td></tr>
+</tbody></table></div>
+<p class="small-note">Leave out unticks the row for one model only. To undo it, tick the box again in Cash Forecast's In model column.</p></section>
+<nav class="pn-nav" aria-label="Previous and next"><a href="guide_03_new-fund-risk.html"><small>← Walkthrough 3</small>Add a new fund from Risk</a><a class="nx" href="guide_05_run.html"><small>Walkthrough 5 →</small>Run Cash Forecast and Risk</a></nav></div></main>
+<script>{
+const fit = vp => { const w = +vp.dataset.w, a = vp.clientWidth, s = Math.min(1, a / w);
+  vp.style.setProperty('--s', s.toFixed(4)); vp.style.setProperty('--l', Math.max(0, (a - w * s) / 2) + 'px'); };
+const fitObs = new ResizeObserver(es => es.forEach(e => fit(e.target)));
+document.querySelectorAll('.vp').forEach(vp => { fit(vp); fitObs.observe(vp); });
+}</script>
+</body></html>

@@ -1,0 +1,1339 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite
+     KS-1311 suggested UI, 2026-12-14. Interactive simulation with fake data.
+     Keeps Cash Forecast, Equity Beta and Risk as three screens. They share one scenario bar,
+     one Add flow dialog and the flow rows. Each open PO decision is a switch under "PO decisions".
+     Saves stay in this browser (localStorage). Nothing here talks to a sandbox. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS-1311 — Shared scenario, suggested UI (simulation)</title>
+<meta name="claude:search" content="Interactive simulation of a shared scenario used by three investment models: Cash Forecast, Equity Beta and Risk. The user adds, clones and removes fund flows, sees readiness badges per model, and flips open product decisions to compare behaviour. A panel compares it with the current live screens, and a review popup lists manual funds and changed inputs. Dark dashboard-style prototype with fake funds and numbers; a clickable UI mock-up.">
+
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b27;--bg3:#1e2536;--bg4:#252e42;
+  --t1:#f6f9ff;--t2:#e4ecf7;--t3:#c0cede;--t4:#90a4bc;
+  --border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.07);
+  --up:#10b981;--up-lt:rgba(16,185,129,.13);
+  --dn:#f43f5e;--dn-lt:rgba(244,63,94,.13);
+  --blue:#3b82f6;--blue-lt:rgba(59,130,246,.14);
+  --amber:#f59e0b;--amber-lt:rgba(245,158,11,.14);
+  --purple:#8b5cf6;--purple-lt:rgba(139,92,246,.14);
+  --teal:#06b6d4;--teal-lt:rgba(6,182,212,.13);
+  --top:#0b0f16;
+}
+[data-theme="light"]{
+  --bg:#eef2f7;--bg2:#fff;--bg3:#e2e8f0;--bg4:#d4dce8;
+  --t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#4a627a;
+  --border:rgba(0,0,0,.14);--border2:rgba(0,0,0,.08);
+  --up:#047857;--up-lt:rgba(4,120,87,.10);
+  --dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+  --blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);
+  --amber:#b45309;--amber-lt:rgba(180,83,9,.11);
+  --purple:#6d28d9;--purple-lt:rgba(109,40,217,.10);
+  --teal:#0e7490;--teal-lt:rgba(14,116,144,.10);
+  --top:#111827;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--t1);font-size:13.5px}
+button,input,select{font-family:inherit;color:inherit;font-size:inherit}
+a{color:var(--blue);cursor:pointer;text-decoration:none}
+a:hover{text-decoration:underline}
+.num{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.banner{background:var(--top);color:#c5d0de;font-size:12px;padding:7px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.banner b{color:var(--amber);letter-spacing:.06em}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:calc(100% - 31px)}
+.side{background:var(--bg2);border-right:1px solid var(--border2);padding:14px 10px 20px;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px 14px;border-bottom:1px solid var(--border2)}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600}
+.brand b{display:block;font-size:13.5px;font-weight:600}
+.brand small{color:var(--t4);font-size:11px}
+.grp{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--t4);padding:14px 8px 4px}
+.item{width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:8px 10px;color:var(--t2);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.item:hover{background:var(--bg3)}
+.item.on{background:var(--blue-lt);color:var(--blue);font-weight:500}
+.try{margin:14px 6px 0;padding:10px;border:1px dashed var(--border);border-radius:8px;color:var(--t3);font-size:11.8px;line-height:1.5}
+.try b{color:var(--t1);font-weight:600}
+.try ol{padding-left:16px}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:12px 4px 0}
+.main{padding:16px 22px 60px;min-width:0}
+.kicker{color:var(--t4);font-size:11px;letter-spacing:.08em;font-weight:600;text-transform:uppercase}
+h1{font-size:21px;font-weight:600;margin:3px 0 2px}
+h2{font-size:15px;font-weight:600}
+.sub{color:var(--t3);font-size:12.8px;margin-bottom:12px;max-width:980px;line-height:1.45}
+.btn{height:30px;border-radius:7px;padding:0 11px;font-size:12.5px;font-weight:500;border:1px solid var(--border);background:var(--bg3);color:var(--t1);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover:not(:disabled){border-color:var(--t4)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{background:var(--dn-lt);border-color:transparent;color:var(--dn)}
+.btn.ghost{background:transparent}
+.btn.sm{height:26px;padding:0 8px;font-size:12px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.icon{width:28px;height:28px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--t3);cursor:pointer;display:inline-grid;place-items:center;font-size:14px}
+.icon:hover:not(:disabled){background:var(--bg3);color:var(--t1)}
+.icon.red{color:var(--dn)}
+.icon:disabled{opacity:.35;cursor:not-allowed}
+/* scenario bar */
+.sbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.sbar .sep{width:1px;height:22px;background:var(--border)}
+select.picker{height:30px;min-width:250px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:0 8px}
+.badge{font-size:11.5px;font-weight:600;border-radius:99px;padding:4px 9px;background:var(--bg3);color:var(--t4);border:0;cursor:pointer;white-space:nowrap}
+.badge.ok{background:var(--up-lt);color:var(--up)}
+.badge.no{background:var(--amber-lt);color:var(--amber)}
+.badge.na{cursor:default}
+.unsaved{font-size:11px;font-weight:600;color:var(--amber);background:var(--amber-lt);border-radius:99px;padding:3px 8px}
+.rev{font-size:11px;color:var(--t4)}
+.grow{flex:1}
+.viewer{background:var(--amber-lt);color:var(--amber);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:12.8px;display:flex;gap:10px;align-items:center}
+/* chips */
+.chip{display:inline-block;font-size:10.5px;font-weight:600;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.chip.s{background:var(--up-lt);color:var(--up)}
+.chip.new{background:var(--purple-lt);color:var(--purple)}
+.chip.need{background:var(--amber-lt);color:var(--amber)}
+.chip.src{background:var(--bg3);color:var(--t4)}
+.chip.rule{background:var(--purple-lt);color:var(--purple);cursor:pointer}
+.chip.warn{background:var(--dn-lt);color:var(--dn)}
+.chip.o-cash{background:var(--teal-lt);color:var(--teal)}
+.chip.o-risk{background:var(--purple-lt);color:var(--purple)}
+.chip.o-equity{background:var(--blue-lt);color:var(--blue)}
+/* tables */
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.phead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border2);flex-wrap:wrap}
+.phead b{font-weight:600}
+.phead .note{color:var(--t4);font-size:12px}
+.tw{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;color:var(--t4);font-weight:600;text-align:left;padding:8px 8px;border-bottom:1px solid var(--border2);background:var(--bg2);white-space:nowrap;letter-spacing:.02em}
+td{padding:5px 8px;border-bottom:1px solid var(--border2);vertical-align:middle}
+th.r,td.r{text-align:right}
+tr.cls td{background:var(--bg3);font-weight:600}
+tr.off td{opacity:.45}
+tr.manual td{background:color-mix(in srgb,var(--purple) 9%,transparent)}
+tr.manual td.fund{box-shadow:inset 3px 0 0 var(--purple)}
+tr.unplaced td{background:var(--amber-lt)}
+.in.chg{border-color:var(--purple);border-width:2px;box-shadow:0 0 0 3px var(--purple-lt)}
+a.chg{outline:2px solid var(--purple);outline-offset:2px;border-radius:4px}
+.picked.manual{border-color:var(--purple);background:color-mix(in srgb,var(--purple) 9%,var(--bg))}
+td.fund{min-width:230px}
+.in{background:var(--bg);border:1px solid var(--border);border-radius:6px;height:28px;padding:0 7px;width:100%}
+.in.n{width:96px;text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.in.d{width:138px}
+.in.sel{width:auto;min-width:110px}
+.in.need{border-color:var(--amber);background:var(--amber-lt)}
+.in:disabled{opacity:.6}
+.lock{color:var(--t4);font-size:11px;margin-left:4px}
+.muted{color:var(--t4)}
+.small{font-size:11.5px}
+.dflt{font-style:italic;color:var(--t4)}
+.sumlink{font-size:11.5px;display:block;margin-top:2px}
+.foot{display:flex;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.card .k{font-size:11px;color:var(--t4);font-weight:600;letter-spacing:.04em}
+.card .v{font-size:19px;font-weight:600;margin-top:3px}
+.card .d{font-size:12px;color:var(--t3);margin-top:2px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.rowtools{display:flex;gap:2px;justify-content:flex-end}
+.result{border:1px solid var(--blue);background:var(--blue-lt);border-radius:10px;padding:12px;margin-bottom:12px}
+.result h2{margin-bottom:6px}
+/* library */
+.lib{display:grid;grid-template-columns:320px 1fr;gap:12px;align-items:start}
+.lgrp{font-size:10.5px;color:var(--t4);font-weight:600;letter-spacing:.08em;padding:10px 12px 4px;text-transform:uppercase}
+.litem{padding:8px 12px;cursor:pointer;border-left:3px solid transparent}
+.litem:hover{background:var(--bg3)}
+.litem.on{background:var(--blue-lt);border-left-color:var(--blue)}
+.litem .nm{font-weight:500}
+.litem .meta{font-size:11.5px;color:var(--t4);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mini{font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 7px}
+.mini.ok{background:var(--up-lt);color:var(--up)}
+.mini.no{background:var(--amber-lt);color:var(--amber)}
+.cellok{color:var(--up);font-weight:600}
+.cellno{color:var(--amber);font-weight:600}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(3,6,12,.62);display:grid;place-items:center;z-index:50;padding:20px}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:12px;width:min(720px,100%);max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.modal.wide{width:min(860px,100%)}
+.mh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:2}
+.mh h2{flex:1}
+.mb{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--border2);position:sticky;bottom:0;background:var(--bg2)}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11.5px;color:var(--t3);font-weight:600}
+.fld label .req{color:var(--dn)}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sec{border:1px solid var(--border);border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.sec.own{border-color:var(--blue)}
+.sec .st{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--t4);text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.sec.own .st{color:var(--blue)}
+.later{display:grid;grid-template-columns:130px 1fr auto;gap:6px 10px;font-size:12.5px;align-items:center}
+.later .m{color:var(--t3);font-weight:600}
+.sugg{border:1px solid var(--border);border-radius:8px;max-height:220px;overflow:auto}
+.sg{padding:7px 10px;cursor:pointer;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--border2)}
+.sg:last-child{border-bottom:0}
+.sg:hover{background:var(--bg3)}
+.sg .ac{margin-left:auto;font-size:11.5px;color:var(--t4)}
+.picked{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.info{font-size:12px;border-radius:8px;padding:8px 10px;background:var(--bg3);color:var(--t2);line-height:1.45}
+.info.warn{background:var(--amber-lt);color:var(--amber)}
+.info.bad{background:var(--dn-lt);color:var(--dn)}
+.err{color:var(--dn);font-size:12px}
+.radios{display:flex;flex-direction:column;gap:6px}
+.radios label{display:flex;gap:8px;align-items:flex-start;font-size:12.8px;cursor:pointer;line-height:1.35}
+.rule-q{font-weight:600;font-size:13px}
+.rule-q small{font-weight:500;color:var(--t4);margin-left:6px}
+ul.miss{list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.miss li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 10px;background:var(--bg3);border-radius:8px;font-size:12.8px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--t1);color:var(--bg);padding:10px 16px;border-radius:9px;font-size:13px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.35);max-width:min(680px,90vw)}
+.toast.bad{background:var(--dn);color:#fff}
+.empty{padding:28px;text-align:center;color:var(--t4)}
+.incs{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--t3)}
+.incs label{display:flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}
+.cmp td,.cmp th{vertical-align:top;font-size:12.5px;line-height:1.4}
+.cmp td:first-child{white-space:nowrap;font-weight:700}
+
+/* manual & changed funds review */
+.modal.xl{width:min(1400px,100%)}
+.rv th,.rv td{white-space:nowrap}
+.rv td.what{white-space:normal;min-width:190px;max-width:260px;font-size:12px;color:var(--t3);line-height:1.45}
+.rv td.fund{min-width:150px;max-width:200px;white-space:normal}
+.rv .whys{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.rv .whys .chip{margin:0!important}
+.rv select.in{max-width:150px}
+.rv td.sm select.in{min-width:0;width:96px}
+.rv td.flowc{white-space:normal;max-width:150px}
+.rv td.rdy{text-align:center}
+.rv a[data-act="bench"]{max-width:150px!important}
+.rv td.what b{color:var(--t1);font-weight:600}
+.rv tr.gone td{opacity:.6}
+.rv tr.gone td.fund{text-decoration:line-through}
+.rv .in.n{width:84px}
+.rv .in.sel{min-width:96px}
+.rv a[data-act="bench"]{display:inline-block;max-width:190px;white-space:normal;font-size:12px}
+.chip.man{background:color-mix(in srgb,var(--purple) 16%,transparent);color:var(--purple)}
+.chip.chgd{background:var(--purple-lt);color:var(--purple);outline:1px solid var(--purple)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tabs button{height:30px;border-radius:99px;padding:0 12px;border:1px solid var(--border);background:var(--bg3);color:var(--t2);cursor:pointer;font-size:12.5px;font-weight:500}
+.tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.tabs button b{margin-left:6px;font-weight:700}
+.btn .mini{margin-left:2px}
+tr.flash td{animation:flash 1.8s ease-out}
+@keyframes flash{from{background:var(--purple-lt)}}
+@media (prefers-reduced-motion:reduce){tr.flash td{animation:none;background:var(--purple-lt)}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<script>
+/* ============ constants & fake data ============ */
+const KEY = 'ks1311-suggested-ui-2026-12-14';
+const ME = 'You';
+const CLASSES = ['Absolute Return','Global Equity','Emerging Markets Equity','Fixed Income','Private Equity','Real Assets','Total Cash'];
+const RISK_PLUS = ['Absolute Return','Fixed Income','Total Cash'];
+const TYPES = ['Trade Order','Capital Call','Distribution','Trust Draw'];
+const BENCH = ['FTSE 3 Month T-Bill','Russell Midcap','MSCI ACWI','S&P 500','Bloomberg US Agg','HFRI FoF Composite','MSCI EM','Russell 2000','NCREIF ODCE'];
+const RLABEL = {te:'tracking error', bms:'benchmark', short:'short', alpha:'alpha'};
+const V1DEF = {te:0, bms:[], short:false, alpha:'High'};
+const BASE_RISK = 13.87, BASE_CASH = 468.973, AS_OF_BOOK = '12/11/2026 16:01 HST';
+
+/* Solovis catalog: held funds are on the book (Equity Beta and Risk show them with no scenario open). */
+const CAT = [
+  {id:'S101',name:'Kona Ridge Global Macro Fund',ac:'Absolute Return',beta:0.31,nav:420.50,held:true,risk:{te:0.140,bms:[{name:'FTSE 3 Month T-Bill',coef:0.7,exp:1},{name:'Russell Midcap',coef:0.3,exp:1}],short:false,alpha:'Low'}},
+  {id:'S102',name:'Manoa Multi-Strategy LP',ac:'Absolute Return',beta:0.22,nav:610.20,held:true,risk:{te:0.090,bms:[{name:'HFRI FoF Composite',coef:1,exp:1}],short:false,alpha:'Low'}},
+  {id:'S103',name:'Pali Long/Short Equity',ac:'Global Equity',beta:0.68,nav:355.00,held:true,risk:{te:0.060,bms:[{name:'MSCI ACWI',coef:1,exp:1}],short:true,alpha:'High'}},
+  {id:'S104',name:'Lanai Emerging Markets Fund',ac:'Emerging Markets Equity',beta:0.92,nav:280.40,held:true,risk:{te:0.050,bms:[{name:'MSCI EM',coef:1,exp:1}],short:false,alpha:'Low'}},
+  {id:'S105',name:'Hilo Treasury Ladder',ac:'Fixed Income',beta:-0.05,nav:762.82,held:true,risk:{te:0.010,bms:[{name:'Bloomberg US Agg',coef:1,exp:1}],short:false,alpha:'Low'}},
+  {id:'S106',name:'Koa Venture Partners IV',ac:'Private Equity',beta:1.10,nav:512.30,held:true,risk:{te:0.200,bms:[{name:'Russell 2000',coef:1,exp:1}],short:false,alpha:'High'}},
+  {id:'S107',name:'Waimea Real Assets II',ac:'Real Assets',beta:0.45,nav:298.10,held:true,risk:{te:0.110,bms:[{name:'NCREIF ODCE',coef:1,exp:1}],short:false,alpha:'Low'}},
+  {id:'S108',name:'Operating Cash Sweep',ac:'Total Cash',beta:0.00,nav:468.97,held:true,risk:{te:0.000,bms:[{name:'FTSE 3 Month T-Bill',coef:1,exp:1}],short:false,alpha:'Low'}},
+  {id:'S201',name:'Mauna Credit Opportunities',ac:'Fixed Income',beta:0.12,held:false},
+  {id:'S202',name:'Kahala Healthcare L/S',ac:'Global Equity',beta:0.55,held:false},
+  {id:'S203',name:'Kona Ridge Global Macro Fund II',ac:'Absolute Return',beta:0.29,held:false},
+];
+const BOOK = CAT.filter(c => c.held);
+const BOOK_NAV = BOOK.reduce((a,b) => a + b.nav, 0);
+
+function sample(){
+  return {
+    rules:{sumEdit:'readonly', riskDefaults:'needed', noDate:'asof', remove:'confirm', rowCap:'off', clone:'typed', saveRule:'one'},
+    drafts:{},
+    scenarios:[
+      {id:'sc1',name:'Q1 rebalance',owner:ME,shared:true,rev:3,edited:'2026-12-10',funds:[
+        {id:'f1',solovisId:'S101',beta:null,ac:null,risk:{},rows:[
+          {id:'r1',amt:10,settle:'2027-01-15',eff:'2027-01-15',type:'Capital Call',inc:true,origin:'cash'},
+          {id:'r2',amt:-4,settle:'2027-01-15',eff:'2027-01-15',type:'Trade Order',inc:true,origin:'cash'}]},
+        {id:'f2',solovisId:null,name:'Bihaka 1a',beta:0.01,ac:null,risk:{},rows:[
+          {id:'r3',amt:51,settle:'2027-02-21',eff:'2027-02-21',type:'Trade Order',inc:true,origin:'cash'}]},
+        {id:'f3',solovisId:'S201',beta:null,ac:null,risk:{te:0.05,bms:[{name:'Bloomberg US Agg',coef:1,exp:1}],short:false,alpha:'Low'},rows:[
+          {id:'r4',amt:5,settle:null,eff:null,type:null,inc:true,origin:'risk'}]},
+      ]},
+      {id:'sc2',name:'Redemption stress',owner:ME,shared:false,rev:1,edited:'2026-12-08',funds:[
+        {id:'f4',solovisId:'S102',beta:null,ac:null,risk:{},rows:[{id:'r5',amt:-25,settle:'2027-03-31',eff:'2027-03-31',type:'Distribution',inc:true,origin:'cash'}]},
+        {id:'f5',solovisId:'S104',beta:null,ac:null,risk:{},rows:[{id:'r6',amt:-10,settle:'2027-01-29',eff:'2027-02-01',type:'Trade Order',inc:true,origin:'cash'}]},
+      ]},
+      {id:'sc3',name:'Team base case',owner:'Analyst B',shared:true,rev:7,edited:'2026-12-05',funds:[
+        {id:'f6',solovisId:'S106',beta:null,ac:null,risk:{},rows:[{id:'r7',amt:15,settle:'2027-04-15',eff:'2027-04-15',type:'Capital Call',inc:true,origin:'cash'}]},
+        {id:'f7',solovisId:null,name:'Akau Ridge Partners',beta:null,ac:'Absolute Return',risk:{},rows:[{id:'r8',amt:20,settle:null,eff:null,type:null,inc:true,origin:'equity'}]},
+      ]},
+    ]
+  };
+}
+
+/* ============ state ============ */
+let S = load() || sample();
+S.rules = Object.assign(sample().rules, S.rules || {});
+const U = {view:'cash', scenId:'sc1', work:null, dirty:false, asOf:'2026-12-11', filterAsOf:false,
+           libQ:'', libSel:'sc1', modal:null, cashRun:null, riskRun:null, eqRun:false};
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ============ helpers ============ */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const fmt = (n,d=3) => (n==null || isNaN(n)) ? '' : Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn = (n,d=3) => (n>0?'+':'') + fmt(n,d);
+const nid = p => p + Math.random().toString(36).slice(2,8);
+const today = () => new Date().toISOString().slice(0,10);
+const usDate = s => s ? s.slice(5,7)+'/'+s.slice(8,10)+'/'+s.slice(0,4) : '';
+const cat = id => CAT.find(c => c.id === id);
+const stored = id => S.scenarios.find(s => s.id === id);
+const canEdit = () => !!U.work && U.work.owner === ME;
+const fName = f => f.solovisId ? cat(f.solovisId).name : f.name;
+const fBook = f => f && f.solovisId && cat(f.solovisId).held ? cat(f.solovisId) : null;
+const fBeta = f => f.solovisId ? cat(f.solovisId).beta : f.beta;
+const fAC = f => f.solovisId ? cat(f.solovisId).ac : f.ac;
+const fundById = id => U.work && U.work.funds.find(f => f.id === id);
+const fundBySid = sid => U.work && U.work.funds.find(f => f.solovisId === sid);
+const rowById = id => { for (const f of (U.work?U.work.funds:[])) { const r = f.rows.find(x => x.id === id); if (r) return {f,r}; } return null; };
+const incIn = (r, m) => m==='equity' ? r.incB!==false : m==='risk' ? r.incR!==false : !!r.inc;
+const sumIn = (f, m, rows) => (rows || f.rows).filter(r => incIn(r, m)).reduce((a,r) => a + (r.amt || 0), 0);
+const sumInc = (f, rows) => sumIn(f, 'cash', rows);
+function riskVal(f, k){
+  const own = f && f.risk ? f.risk[k] : undefined;
+  if (k === 'bms' ? (own && own.length) : (own != null)) return {v:own, src:'scenario'};
+  const b = fBook(f);
+  if (b) return {v:b.risk[k], src:'book'};
+  if (S.rules.riskDefaults === 'v1') return {v:V1DEF[k], src:'v1'};
+  return {v:null, src:'none'};
+}
+function riskValBook(b, k){ return {v:b.risk[k], src:'book'}; }
+/* changed-field marking: compare the working copy with the saved scenario */
+function savedFund(f){ const st = U.work && f ? stored(U.scenId) : null; return st ? st.funds.find(x => x.id === f.id) || null : null; }
+function savedRow(r){ const st = U.work ? stored(U.scenId) : null; if (!st) return null; for (const f of st.funds){ const x = f.rows.find(y => y.id === r.id); if (x) return x; } return null; }
+const showv = v => v==null || v==='' ? 'empty' : Array.isArray(v) ? benchText(v) : typeof v==='boolean' ? (v?'Yes':'No') : String(v);
+const norm = v => typeof v === 'number' ? +v.toFixed(6) : (v ?? null);
+function isChg(now, was){ return canEdit() && JSON.stringify(norm(now)) !== JSON.stringify(norm(was)); }
+const chg = (now, was) => isChg(now, was) ? ' chg' : '';
+const chgTip = (now, was) => isChg(now, was) ? ` title="Changed from ${esc(showv(was))}. Not saved yet."` : '';
+function wasRisk(f, k){ const sf = savedFund(f); if (sf) return riskVal(sf, k).v; const b = fBook(f); if (b) return b.risk[k]; return S.rules.riskDefaults==='v1' ? V1DEF[k] : null; }
+const rowWas = (r, k) => { const x = savedRow(r); return x ? x[k] : null; };
+const fundWas = (f, k) => { const x = savedFund(f); return x ? x[k] : null; };
+function benchText(bms){
+  if (!bms || !bms.length) return 'No benchmark specific';
+  const tot = bms.reduce((a,b)=>a+(b.coef||0),0) || 1;
+  return bms.map(b => Math.round((b.coef||0)/tot*100) + '% ' + b.name).join(', ');
+}
+function readiness(w){
+  const cash=[], beta=[], risk=[];
+  if (!w) return {cash,beta,risk};
+  for (const f of w.funds){
+    const n = fName(f);
+    for (const r of f.rows){
+      if (!r.inc) continue;
+      const m=[]; if (r.amt==null) m.push('amount'); if (!r.settle) m.push('settlement date'); if (!r.eff) m.push('effective date'); if (!r.type) m.push('transaction type');
+      if (m.length) cash.push({f, r, text:n, miss:m});
+    }
+    const inB = !f.rows.length || f.rows.some(r => incIn(r,'equity')), inR = !f.rows.length || f.rows.some(r => incIn(r,'risk'));
+    const bm=[]; if (fBeta(f)==null) bm.push('beta'); if (!fAC(f)) bm.push('asset class');
+    if (bm.length && inB) beta.push({f, text:n, miss:bm});
+    const rm=[]; for (const k of ['te','bms','short','alpha']) if (riskVal(f,k).v==null) rm.push(RLABEL[k]);
+    if (rm.length && inR) risk.push({f, text:n, miss:rm});
+  }
+  return {cash,beta,risk};
+}
+function rowCount(w){ return w ? w.funds.reduce((a,f)=>a+f.rows.length,0) : 0; }
+
+/* ============ scenario lifecycle ============ */
+function openScenario(id, silent){
+  U.scenId = id; U.work = id ? clone(stored(id)) : null; U.dirty = false;
+  U.cashRun = null; U.riskRun = null; U.eqRun = false;
+  if (id) U.libSel = id;
+}
+function markDirty(){ U.dirty = true; U.cashRun = null; U.riskRun = null; }
+function trySwitch(id, view){
+  if (U.dirty && id !== U.scenId){ U.modal = {type:'unsaved', next:id, view}; return render(); }
+  if (id !== U.scenId) openScenario(id);
+  if (view) setView(view);
+  render();
+}
+function saveWork(after){
+  const st = stored(U.scenId);
+  if (!st){ toast('This scenario was deleted.', true); return; }
+  if (st.rev !== U.work.rev){ U.modal = {type:'conflict', theirs:st.rev, mine:U.work.rev}; return render(); }
+  U.work.funds = U.work.funds.filter(f => f.rows.length || Object.keys(f.risk||{}).some(k => f.risk[k]!=null));
+  U.work.rev = st.rev + 1; U.work.edited = today();
+  Object.assign(st, clone(U.work)); persist(); U.dirty = false;
+  toast('Saved "' + st.name + '" (revision ' + st.rev + '). Cash Forecast, Equity Beta and Risk all read this version' + (st.shared ? ', and everyone it is shared with sees it now.' : '.'));
+  if (after) after(); else render();
+}
+function instantRisk(){ return S.rules.saveRule === 'instant' && U.view === 'risk' && canEdit(); }
+function commitFund(fid, what){
+  const st = stored(U.scenId); if (!st) return;
+  const wf = U.work.funds.find(f => f.id === fid), i = st.funds.findIndex(f => f.id === fid);
+  if (wf){ if (i >= 0) st.funds[i] = clone(wf); else st.funds.push(clone(wf)); } else if (i >= 0) st.funds.splice(i, 1);
+  st.rev += 1; st.edited = today(); U.work.rev = st.rev; persist();
+  U.dirty = JSON.stringify(U.work.funds) !== JSON.stringify(st.funds);
+  toast(what + ' was saved to "' + st.name + '" at once (revision ' + st.rev + ')' + (st.shared ? '. Everyone it is shared with sees it now.' : '.') + ' No Unsaved flag, no revision check: live v2 today (PO #7).');
+}
+function setView(v){
+  if (S.rules.saveRule === 'instant' && U.dirty && U.view !== v && U.view === 'cash'){
+    openScenario(U.scenId);
+    toast('Your unsaved Cash Forecast rows were dropped without asking: live v2 today (PO #7). With one Save they stay.', true);
+  }
+  U.view = v;
+}
+function mineCount(){ return S.scenarios.filter(s => s.owner === ME).length; }
+
+/* ============ render shell ============ */
+let renderQueued = false;
+function render(){
+  const ae = document.activeElement, key = ae && ae.dataset ? ae.dataset.k : null;
+  const pos = ae && 'selectionStart' in ae ? (()=>{try{return ae.selectionStart}catch(e){return null}})() : null;
+  document.getElementById('root').innerHTML = shell();
+  document.getElementById('modal').innerHTML = U.modal ? modalHtml() : '';
+  if (key){ const el = document.querySelector('[data-k="'+CSS.escape(key)+'"]'); if (el){ el.focus(); try{ if (pos!=null && el.setSelectionRange) el.setSelectionRange(pos,pos); }catch(e){} } }
+}
+function later(){ if (renderQueued) return; renderQueued = true; setTimeout(()=>{ renderQueued=false; render(); }, 0); }
+
+function shell(){
+  const nav = [['library','Scenarios','Library'],['cash','Cash Forecast','Model'],['equity','Equity Beta','Model'],['risk','Risk','Model']];
+  return `
+  <div class="banner"><b>SIMULATION</b><span>KS-1311 suggested UI · fake funds and fake numbers · saves stay in this browser · not the sandbox</span>
+    <span class="grow"></span><span>Signed in as <b style="color:#fff;letter-spacing:0">${ME}</b></span></div>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><div class="logo">α</div><div><b>Aloha v2</b><small>Shared scenario · KS-1311</small></div></div>
+      <div class="grp">LIBRARY</div>
+      <button class="item ${U.view==='library'?'on':''}" data-act="view" data-v="library">Scenarios</button>
+      <div class="grp">MODELS · SAME SCENARIO</div>
+      ${nav.slice(1).map(n => `<button class="item ${U.view===n[0]?'on':''}" data-act="view" data-v="${n[0]}">${n[1]}${sideBadge(n[0])}</button>`).join('')}
+      <div class="try"><b>Things to try</b><ol>
+        <li>Cash Forecast: add a second Kona Ridge row. Equity Beta and Risk show one line with the sum.</li>
+        <li>Risk: type a new flow on Kona Ridge. It has 2 cash rows, so the sum is read-only.</li>
+        <li>Risk: + Add flow with a new name. Cash-ready turns amber because Risk has no dates.</li>
+        <li>Cash Forecast: untick <b>Beta</b> on a row. Equity Beta leaves it out; Cash and Risk still use it.</li>
+        <li>Open <b>PO decisions</b> and flip a rule. #7 shows live v2's save rule.</li>
+        <li>Open "Team base case". It is read-only until you duplicate it.</li>
+        <li>Equity Beta or Risk: click <b>Manual &amp; changed funds</b> to see manual funds and every changed input in one table.</li></ol></div>
+      <div class="side-foot">
+        <button class="btn" data-act="compare">≠ Compared with live v2</button>
+        <button class="btn" data-act="rules">⚖ PO decisions (${countChanged()} changed)</button>
+        <button class="btn ghost" data-act="theme">◐ Light / dark</button>
+        <button class="btn ghost" data-act="reset">↺ Reset sample data</button>
+      </div>
+    </aside>
+    <main class="main">${U.view==='library' ? viewLibrary() : U.view==='cash' ? viewCash() : U.view==='equity' ? viewEquity() : viewRisk()}</main>
+  </div>
+  ${''}`;
+}
+function sideBadge(v){
+  if (!U.work) return '';
+  const r = readiness(U.work), n = v==='cash'?r.cash.length : v==='equity'?r.beta.length : r.risk.length;
+  return n ? `<span class="mini no">${n}</span>` : `<span class="mini ok">✓</span>`;
+}
+function countChanged(){ const d = sample().rules; return Object.keys(d).filter(k => S.rules[k] !== d[k]).length; }
+
+/* ============ shared scenario bar ============ */
+function pickerOptions(allowNone){
+  const mine = S.scenarios.filter(s => s.owner===ME && !s.shared), sbm = S.scenarios.filter(s => s.owner===ME && s.shared), swm = S.scenarios.filter(s => s.owner!==ME && s.shared);
+  const opt = s => `<option value="${s.id}" ${s.id===U.scenId?'selected':''}>${esc(s.name)}${s.owner!==ME?' — '+esc(s.owner):''}</option>`;
+  return `${allowNone?`<option value="" ${!U.scenId?'selected':''}>— No scenario (book only) —</option>`:`<option value="" ${!U.scenId?'selected':''} disabled>Select a scenario…</option>`}
+    ${mine.length?`<optgroup label="Private">${mine.map(opt).join('')}</optgroup>`:''}
+    ${sbm.length?`<optgroup label="Shared by me">${sbm.map(opt).join('')}</optgroup>`:''}
+    ${swm.length?`<optgroup label="Shared with me">${swm.map(opt).join('')}</optgroup>`:''}`;
+}
+function scenarioBar(model){
+  const w = U.work, ed = canEdit();
+  const r = readiness(w);
+  const b = (k,label,list) => !w ? `<span class="badge na">${label} —</span>` :
+     list.length ? `<button class="badge no" data-act="missing" data-kind="${k}" title="Click to see what is missing">${label} ⚠ ${list.length}</button>` :
+                   `<button class="badge ok" data-act="missing" data-kind="${k}">${label} ✓</button>`;
+  return `<div class="sbar">
+    <select class="picker" data-chg="pick" title="Scenario (shared by Cash Forecast, Equity Beta and Risk)">${pickerOptions(model!=='cash')}</select>
+    <button class="btn sm" data-act="new">+ New scenario</button>
+    ${w ? (ed ? `
+      <button class="icon" data-act="rename" title="Rename">✎</button>
+      <button class="icon" data-act="share" title="${w.shared?'Make private':'Share with KS IMG'}">${w.shared?'🔗':'🔒'}</button>
+      <button class="icon" data-act="copy" title="Copy">⧉</button>
+      <button class="icon red" data-act="delete" title="Delete scenario">🗑</button>`
+      : `<button class="btn sm" data-act="copy">⧉ Duplicate to edit</button>`) : ''}
+    <span class="sep"></span>
+    ${b('cash','Cash',r.cash)} ${b('beta','Beta',r.beta)} ${b('risk','Risk',r.risk)}
+    <span class="grow"></span>
+    ${w ? `<span class="rev">rev ${w.rev}${w.shared?' · shared':' · private'}${w.owner!==ME?' · '+esc(w.owner):''}</span>` : ''}
+    ${U.dirty ? `<span class="unsaved">Unsaved</span><button class="btn sm ghost" data-act="discard">Discard</button>` : ''}
+    ${w && ed ? `<button class="btn sm primary" data-act="save" ${U.dirty?'':'disabled'}>Save to scenario</button>` : ''}
+  </div>
+  ${w && !ed ? `<div class="viewer">👁 You are viewing a scenario shared by ${esc(w.owner)}. Every input is read-only. <button class="btn sm" data-act="copy">Duplicate to edit</button></div>` : ''}`;
+}
+function ruleChip(n, text){ return `<span class="chip rule" data-act="rules" title="PO decision ${n} — click to change">PO #${n}: ${esc(text)}</span>`; }
+
+/* ============ CASH FORECAST ============ */
+function viewCash(){
+  const w = U.work, ed = canEdit();
+  let body;
+  if (!w) body = `<div class="panel"><div class="empty">Pick a scenario or create one. Cash Forecast edits the flow rows of the scenario.</div></div>`;
+  else {
+    const rows = w.funds.flatMap(f => f.rows.map(r => ({f,r})));
+    const dupKey = x => (x.f.solovisId||('n:'+fName(x.f).toLowerCase()))+'|'+x.r.settle+'|'+x.r.type;
+    const seen = {}; rows.forEach(x => { if (x.r.settle && x.r.type) seen[dupKey(x)] = (seen[dupKey(x)]||0)+1; });
+    const cap = S.rules.rowCap==='10' && rowCount(w) >= 10;
+    const rd = readiness(w).cash;
+    const canCalc = rows.some(x=>x.r.inc) && !rd.length;
+    body = `
+    <div class="panel">
+      <div class="phead"><b>Hypothetical Flows</b><span class="note">One row = one cash transaction. A fund may have many rows, even on the same day.</span>
+        <span class="grow"></span>
+        ${S.rules.rowCap==='10' ? `<span class="chip src">${rowCount(w)}/10 rows</span>` : ''}
+        <button class="btn sm primary" data-act="addflow" data-model="cash" ${ed && !cap ? '' : 'disabled'} title="${cap?'Row cap reached (PO decision 5)':''}">+ Add flow</button></div>
+      <div class="tw"><table>
+        <tr><th title="Which models use this row. Same idea as live v2.">In model</th><th>Fund</th><th class="r">Beta</th><th class="r">Amount ($M) <span title="Positive adds capital to a fund. Negative redeems.">ⓘ</span></th><th>Cash settlement</th><th>Effective</th><th>Transaction type</th><th></th></tr>
+        ${rows.length ? rows.map(({f,r}) => {
+          const multi = f.rows.length > 1, typed = !f.solovisId, isDup = r.settle && r.type && seen[dupKey({f,r})] > 1;
+          const gap = r.origin !== 'cash' ? ` title="${r.adj ? 'Adjustment row added on ' : 'Added on '}${r.origin==='risk' ? 'Risk' : 'Equity Beta'}, which does not ask for dates or a transaction type. Fill it in here."` : '';
+          const betaCell = typed
+            ? `<input class="in n ${f.beta==null?'need':''}${chg(f.beta, fundWas(f,'beta'))}" type="number" step="0.01" data-f="fund.beta" data-fid="${f.id}" data-k="b-${r.id}" value="${f.beta??''}" placeholder="Needed" ${ed?'':'disabled'} title="Typed name: beta is entered once per fund${multi?' (shared by its '+f.rows.length+' rows)':''}">`
+            : `<span class="num">${fmt(fBeta(f),2)}</span><span class="lock" title="From Solovis. Locked.">🔒</span>`;
+          return `<tr class="${r.inc?'':'off'}${typed?' manual':''}">
+            <td><div class="incs">${[['inc','Cash',r.inc],['incB','Beta',r.incB!==false],['incR','Risk',r.incR!==false]].map(([k,l,on]) => `<label title="Use this row in ${l==='Cash'?'Cash Forecast':l==='Beta'?'Equity Beta':'Risk'}"><input type="checkbox" data-f="row.${k}" data-rid="${r.id}" ${on?'checked':''} ${ed?'':'disabled'}>${l}</label>`).join('')}</div></td>
+            <td class="fund">${esc(fName(f))}${f.solovisId?'<span class="chip s">S</span>':''}
+               ${multi?`<span class="chip src">${f.rows.length} rows</span>`:''}
+               ${isDup?`<span class="chip warn" title="Allowed, as in v1. Check it is not a double entry.">same fund, date &amp; type</span>`:''}
+               ${r.adj?`<span class="chip need">adjustment</span>`:''}</td>
+            <td class="r">${betaCell}</td>
+            <td class="r"><input class="in n ${r.amt==null?'need':''}${chg(r.amt, rowWas(r,'amt'))}" type="number" step="0.001" data-f="row.amt" data-rid="${r.id}" data-k="a-${r.id}" value="${r.amt??''}"${chgTip(r.amt, rowWas(r,'amt'))} ${ed?'':'disabled'}></td>
+            <td><input class="in d ${!r.settle?'need':''}${chg(r.settle, rowWas(r,'settle'))}" type="date"${chgTip(r.settle, rowWas(r,'settle'))} data-f="row.settle" data-rid="${r.id}" data-k="s-${r.id}" value="${r.settle||''}"${r.settle?'':gap} ${ed?'':'disabled'}></td>
+            <td><input class="in d ${!r.eff?'need':''}${chg(r.eff, rowWas(r,'eff'))}" type="date"${chgTip(r.eff, rowWas(r,'eff'))} data-f="row.eff" data-rid="${r.id}" data-k="e-${r.id}" value="${r.eff||''}"${r.eff?'':gap} ${ed?'':'disabled'}></td>
+            <td><select class="in sel ${!r.type?'need':''}${chg(r.type, rowWas(r,'type'))}"${chgTip(r.type, rowWas(r,'type'))} data-f="row.type" data-rid="${r.id}"${r.type?'':gap} ${ed?'':'disabled'}><option value="">— Needed —</option>${TYPES.map(t=>`<option ${r.type===t?'selected':''}>${t}</option>`).join('')}</select></td>
+            <td><div class="rowtools"><button class="icon" data-act="cloneRow" data-rid="${r.id}" title="Clone this row" ${ed && !cap?'':'disabled'}>⧉</button><button class="icon red" data-act="removeRow" data-rid="${r.id}" title="Remove this row" ${ed?'':'disabled'}>🗑</button></div></td>
+          </tr>`;}).join('') : `<tr><td colspan="8"><div class="empty">No flows yet. Use + Add flow.</div></td></tr>`}
+      </table></div>
+      <div class="foot">
+        <button class="btn primary" data-act="calcCash" ${canCalc?'':'disabled'}>▷ Calculate Impact</button>
+        <span class="small muted">${!rows.length ? '' : rd.length ? `Calculate needs every included row to have amount, both dates and a type. ${rd.length} row${rd.length>1?'s are':' is'} not ready. Rows added in Risk or Equity Beta come without dates.` : 'All included rows are Cash-ready.'}</span>
+      </div>
+    </div>
+    ${U.cashRun ? cashResult(w) : ''}`;
+  }
+  return `<div class="kicker">Model · Cash Forecast</div><h1>IMG Cash Forecast</h1>
+  <p class="sub">Edits the scenario's <b>flow rows</b>: fund, amount, two dates and a type. Beta is typed only for a name that is not in Solovis. Tracking error, benchmark, short and alpha are not on this screen; the <b>Risk</b> badge says whether Risk still needs them.</p>
+  ${scenarioBar('cash')}${body}`;
+}
+function cashResult(w){
+  const rows = w.funds.flatMap(f => f.rows.filter(r=>r.inc).map(r => ({f,r}))).sort((a,b)=>a.r.settle.localeCompare(b.r.settle));
+  const by = {}; rows.forEach(x => { const m = x.r.settle.slice(0,7); by[m] = (by[m]||0) + x.r.amt; });
+  let bal = BASE_CASH;
+  return `<div class="result"><h2>Impact on cash (fake numbers)</h2>
+    <div class="small muted" style="margin-bottom:8px">Starting cash $${fmt(BASE_CASH)}M. A positive flow into a fund uses cash. The Details tab would list these ${rows.length} rows under "Hypothetical Flows".</div>
+    <table><tr><th>Month</th><th class="r">Hypothetical flows ($M)</th><th class="r">Cash after ($M)</th></tr>
+    ${Object.keys(by).sort().map(m => { bal -= by[m]; return `<tr><td>${m}</td><td class="r num">${sgn(by[m])}</td><td class="r num ${bal<0?'dn':''}">${fmt(bal)}</td></tr>`; }).join('')}
+    </table></div>`;
+}
+
+/* ============ class/fund lines used by Equity Beta and Risk ============ */
+function lines(){
+  const w = U.work, out = {};
+  CLASSES.forEach(c => out[c] = []);
+  out['__unplaced'] = [];
+  BOOK.forEach(b => out[b.ac].push({book:b, f: w ? fundBySid(b.id) : null}));
+  if (w) w.funds.forEach(f => { if (fBook(f)) return; const ac = fAC(f); (ac && out[ac] ? out[ac] : out['__unplaced']).push({book:null, f}); });
+  return out;
+}
+function flowCell(L, model){
+  const f = L.f, ed = canEdit(), rows = f ? f.rows : [];
+  const sum = f ? sumIn(f, model) : 0;
+  const key = (f?f.id:L.book.id);
+  if (!U.work) return `<span class="num muted">0.000</span>`;
+  if (!ed) return `<span class="num">${fmt(sum)}</span>`;
+  if (rows.length > 1 && S.rules.sumEdit === 'readonly'){
+    const tip = rows.map(r => `${sgn(r.amt)} · ${r.settle?usDate(r.settle):'no date'} · ${r.type||'no type'}${incIn(r,model)?'':' (left out of this model)'}`).join('\n');
+    return `<span class="num" title="${esc(tip)}">${fmt(sum)}</span> <span class="lock">🔒</span><a class="sumlink" data-act="goCash" title="${esc(tip)}">${rows.length} cash rows · edit in Cash Forecast ▸</a>`;
+  }
+  const sf = savedFund(f), was = sf ? sumIn(sf, model) : 0;
+  return `<input class="in n${chg(sum, was)}" type="number" step="0.001"${chgTip(sum, was)} data-f="flow" data-model="${model}" ${f?`data-fid="${f.id}"`:`data-sid="${L.book.id}"`} data-k="fl-${model}-${key}" value="${sum?sum:''}" placeholder="0.000">
+     ${rows.length > 1 ? `<span class="sumlink muted" title="PO decision 1: a change adds an adjustment row with no dates">sum of ${rows.length} rows · change adds an adjustment row</span>` : ''}`;
+}
+function rowActions(L, model){
+  if (!L.f || !canEdit()) return '';
+  return `<div class="rowtools"><button class="icon" data-act="cloneFund" data-fid="${L.f.id}" data-model="${model}" title="Clone fund with its flows">⧉</button>
+    <button class="icon red" data-act="removeFund" data-fid="${L.f.id}" data-model="${model}" title="${L.book?'Remove this fund\'s scenario flows (the fund stays on the book)':'Remove fund from the scenario'}">🗑</button></div>`;
+}
+function nameCell(L, model){
+  const f = L.f;
+  const name = L.book ? L.book.name : fName(f);
+  let tags = L.book ? '' : (f.solovisId ? '<span class="chip s">S</span>' : '');
+  if (f && f.rows.length) tags += `<span class="chip src" title="Rows in this scenario">${f.rows.length} flow${f.rows.length>1?'s':''}</span>`;
+  if (f && model && f.rows.length && !f.rows.some(r => incIn(r, model))) tags += `<span class="chip warn" title="Every row of this fund is unticked for this model in Cash Forecast">left out of ${model==='equity'?'Equity Beta':'Risk'}</span>`;
+  return `${esc(name)}${tags}`;
+}
+
+/* ============ EQUITY BETA ============ */
+function viewEquity(){
+  const w = U.work, ed = canEdit(), L = lines();
+  let cur = 0, scn = 0, curNav = 0, scnNav = 0, noBeta = 0, flowsTot = 0;
+  const calc = l => {
+    const nav = l.book ? l.book.nav : 0, flow = l.f ? sumIn(l.f,'equity') : 0, beta = l.book ? l.book.beta : (l.f ? fBeta(l.f) : null);
+    return {nav, flow, scen:nav+flow, beta};
+  };
+  Object.keys(L).forEach(c => L[c].forEach(l => { const x = calc(l); flowsTot += x.flow;
+    curNav += x.nav; if (x.beta!=null){ cur += x.nav*x.beta; scn += x.scen*x.beta; scnNav += x.scen; } else if (x.flow) noBeta++; }));
+  const curB = cur/curNav, scnB = scnNav ? scn/scnNav : curB, totScen = curNav + flowsTot;
+  const classRow = (c, items) => {
+    let n=0, s=0, cb=0, sb=0, fl=0;
+    items.forEach(l => { const x = calc(l); n+=x.nav; s+=x.scen; fl+=x.flow; if (x.beta!=null){ cb+=x.nav*x.beta; sb+=x.scen*x.beta; } });
+    return `<tr class="cls"><td>${esc(c)}</td><td class="r num">${n?fmt(cb/n,3):'—'}</td><td class="r num">${fmt(n,2)}</td><td class="r num">${fl?sgn(fl):'0'}</td><td class="r num">${fmt(s,2)}</td><td class="r num">${(s/totScen*100).toFixed(2)}%</td>
+      <td class="r">${w && ed ? `<button class="icon" data-act="addflow" data-model="equity" data-ac="${esc(c)}" title="Add flow in ${esc(c)}">＋</button>` : ''}</td></tr>`;
+  };
+  const fundRow = l => { const x = calc(l), f = l.f;
+    let betaCell;
+    if (l.book || (f && f.solovisId)) betaCell = `<span class="num">${fmt(x.beta,3)}</span><span class="lock" title="${l.book?'Book beta (calculated)':'From Solovis'}">🔒</span>`;
+    else betaCell = `<input class="in n ${f.beta==null?'need':''}${chg(f.beta, fundWas(f,'beta'))}" type="number" step="0.01" data-f="fund.beta" data-fid="${f.id}" data-k="eb-${f.id}" value="${f.beta??''}" placeholder="Needed" ${ed?'':'disabled'}${chgTip(f.beta, fundWas(f,'beta'))}>`;
+    return `<tr class="${f && !f.solovisId ? 'manual' : ''}" data-fid="${f ? f.id : ''}"><td class="fund" style="padding-left:22px">${nameCell(l,'equity')}</td><td class="r">${betaCell}</td><td class="r num">${fmt(x.nav,2)}</td><td class="r">${flowCell(l,'equity')}</td><td class="r num">${fmt(x.scen,2)}</td><td class="r num">${(x.scen/totScen*100).toFixed(2)}%</td><td>${rowActions(l,'equity')}</td></tr>`;
+  };
+  const unpl = L['__unplaced'];
+  return `<div class="kicker">Model · Equity Beta → Scenario Test</div><h1>Equity Beta</h1>
+  <p class="sub">The book shows with or without a scenario. The scenario adds its flows on top. Class and book betas are calculated. A beta is typed only for a fund name that is not in Solovis, and that one number is shared with Cash Forecast.</p>
+  ${scenarioBar('equity')}
+  <div class="cards">
+    <div class="card"><div class="k">ENDOWMENT BETA · BOOK</div><div class="v num">${fmt(curB,3)}</div><div class="d">as of ${AS_OF_BOOK}</div></div>
+    <div class="card"><div class="k">ENDOWMENT BETA · SCENARIO</div><div class="v num ${scnB>curB?'dn':scnB<curB?'up':''}">${w?fmt(scnB,3):'—'}</div><div class="d">${w?(sgn(scnB-curB,3)+' vs book'):'No scenario open'}</div></div>
+    <div class="card"><div class="k">SCENARIO FLOWS</div><div class="v num">${w?sgn(flowsTot)+' $M':'—'}</div><div class="d">${w?w.funds.reduce((a,f)=>a+f.rows.filter(r=>incIn(r,'equity')).length,0)+' rows in Equity Beta':''}</div></div>
+    <div class="card"><div class="k">LEFT OUT OF BETA</div><div class="v num ${noBeta?'dn':''}">${noBeta}</div><div class="d">${noBeta?'Fund(s) with flows but no beta yet':'Every fund has a beta'}</div></div>
+  </div>
+  <div class="panel"><div class="phead"><b>Test Scenario Input</b><span class="note">${w?'Scenario: '+esc(w.name):'Book only — pick a scenario to add flows'}</span><span class="grow"></span>
+    ${w ? reviewButton('equity') : ''}${w && ed ? `<button class="btn sm primary" data-act="addflow" data-model="equity">+ Add flow</button>`:''}</div>
+  <div class="tw"><table>
+    <tr><th>Asset</th><th class="r">Beta</th><th class="r">Current NAV ($M)</th><th class="r">Scenario flows ($M)</th><th class="r">Scenario NAV ($M)</th><th class="r">% endowment (scenario)</th><th></th></tr>
+    ${CLASSES.map(c => classRow(c, L[c]) + L[c].map(fundRow).join('')).join('')}
+    ${unpl.length ? `<tr class="cls unplaced"><td colspan="7">⚠ Not placed — asset class needed <span class="muted small" style="font-weight:400">(added in Cash Forecast or Risk with a typed name)</span></td></tr>` +
+      unpl.map(l => { const f = l.f; return `<tr class="unplaced${f.solovisId?'':' manual'}" data-fid="${f.id}"><td class="fund" style="padding-left:22px">${nameCell(l,'equity')}
+        <div style="margin-top:4px"><select class="in sel need" data-f="fund.ac" data-fid="${f.id}" ${ed?'':'disabled'}><option value="">Choose asset class…</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select></div></td>
+        <td class="r">${f.solovisId?fmt(fBeta(f),3)+'<span class="lock">🔒</span>':`<input class="in n ${f.beta==null?'need':''}${chg(f.beta, fundWas(f,'beta'))}" type="number" step="0.01" data-f="fund.beta" data-fid="${f.id}" data-k="eb-${f.id}" value="${f.beta??''}" placeholder="Needed" ${ed?'':'disabled'}${chgTip(f.beta, fundWas(f,'beta'))}>`}</td>
+        <td class="r num">0.00</td><td class="r">${flowCell(l,'equity')}</td><td class="r num">${fmt(sumIn(f,'equity'),2)}</td><td class="r num">—</td><td>${rowActions(l,'equity')}</td></tr>`; }).join('') : ''}
+  </table></div></div>`;
+}
+
+/* ============ RISK ============ */
+function inRun(r){
+  if (!U.filterAsOf) return true;
+  if (!r.settle) return S.rules.noDate === 'asof';
+  return r.settle <= U.asOf;
+}
+function viewRisk(){
+  const w = U.work, ed = canEdit(), L = lines();
+  const teCell = l => {
+    const rv = l.f ? riskVal(l.f,'te') : riskValBook(l.book,'te');
+    const id = l.f ? `data-fid="${l.f.id}"` : `data-sid="${l.book.id}"`;
+    const cls = (rv.v==null ? 'need' : rv.src==='v1' ? 'dflt' : '') + (l.f ? chg(rv.v, wasRisk(l.f,'te')) : '');
+    return `<input class="in n ${cls}" type="number" step="0.001" data-f="risk.te" ${id} data-k="te-${l.f?l.f.id:l.book.id}" value="${rv.v!=null?rv.v.toFixed(3):''}" placeholder="Needed" ${w&&ed?'':'disabled'} title="${rv.src==='book'?'From the book. Typing here overrides it in this scenario only.':rv.src==='v1'?'v1 default — PO decision 2':''}">${rv.src==='book'?'<span class="chip src">book</span>':rv.src==='v1'?'<span class="chip need">v1 default</span>':''}`;
+  };
+  const bmCell = l => {
+    const rv = l.f ? riskVal(l.f,'bms') : riskValBook(l.book,'bms');
+    const id = l.f ? `data-fid="${l.f.id}"` : `data-sid="${l.book.id}"`;
+    const txt = rv.v==null ? '<span class="chip need">Needed</span> pick benchmark' : esc(benchText(rv.v)) + (rv.src==='v1'?' <span class="chip need">v1 default</span>':'');
+    return w && ed ? `<a data-act="bench" ${id} class="${l.f ? chg(rv.v, wasRisk(l.f,'bms')) : ''}"${l.f ? chgTip(rv.v, wasRisk(l.f,'bms')) : ''}>${txt}</a>` : `<span class="${rv.v==null?'':'muted'}">${rv.v==null?'—':esc(benchText(rv.v))}</span>`;
+  };
+  const selCell = (l, k, opts) => {
+    const rv = l.f ? riskVal(l.f,k) : riskValBook(l.book,k);
+    const id = l.f ? `data-fid="${l.f.id}"` : `data-sid="${l.book.id}"`;
+    const val = rv.v==null ? '' : (k==='short' ? (rv.v?'Yes':'No') : rv.v);
+    const was = l.f ? wasRisk(l.f, k) : rv.v;
+    return `<select class="in sel ${rv.v==null?'need':rv.src==='v1'?'dflt':''}${chg(rv.v, was)}"${chgTip(rv.v, was)} data-f="risk.${k}" ${id} ${w&&ed?'':'disabled'}><option value="">— Needed —</option>${opts.map(o=>`<option ${val===o?'selected':''}>${o}</option>`).join('')}</select>`;
+  };
+  const flowRiskCell = l => {
+    const base = flowCell(l,'risk');
+    if (!l.f || !U.filterAsOf) return base;
+    const out = l.f.rows.filter(r => incIn(r,'risk') && !inRun(r));
+    return base + (out.length ? `<span class="sumlink" style="color:var(--amber)">${out.length} row${out.length>1?'s':''} after as-of · left out of this run</span>` : '');
+  };
+  const fundRow = l => `<tr class="${l.f && !l.f.solovisId ? 'manual' : ''}" data-fid="${l.f ? l.f.id : ''}"><td class="fund" style="padding-left:22px">${nameCell(l,'risk')}</td><td class="r num">${fmt(l.book?l.book.nav:0,2)}</td><td class="r">${flowRiskCell(l)}</td>
+     <td class="r" style="white-space:nowrap">${teCell(l)}</td><td>${bmCell(l)}</td><td>${selCell(l,'short',['No','Yes'])}</td><td>${selCell(l,'alpha',['Low','High'])}</td><td>${rowActions(l,'risk')}</td></tr>`;
+  const unpl = L['__unplaced'];
+  const draft = S.drafts[U.asOf];
+  return `<div class="kicker">Model · Risk → Scenario Testing</div><h1>Risk Model</h1>
+  <p class="sub">The risk book shows with or without a scenario. Held funds bring tracking error, benchmark, short and alpha from the book. A <b>new</b> fund needs them before a run. Cash dates and transaction type are not asked here.</p>
+  ${scenarioBar('risk')}
+  <div class="panel"><div class="phead" style="gap:14px">
+    <div class="fld" style="flex-direction:row;align-items:center;gap:8px"><label style="margin:0">As of Date <span class="req" style="color:var(--dn)">*</span></label><input class="in d" type="date" data-f="asof" value="${U.asOf}"></div>
+    <label class="small" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-f="filter" ${U.filterAsOf?'checked':''}> Filter to as-of date (only flows settling on or before it)</label>
+    ${U.filterAsOf ? ruleChip(3, S.rules.noDate==='asof' ? 'no date = on as-of date' : 'Risk asks for a date') : ''}
+    <span class="grow"></span>
+    ${w ? reviewButton('risk') : ''}${w && ed ? `<button class="btn sm primary" data-act="addflow" data-model="risk">+ Add flow</button>` : ''}
+    <button class="btn sm" data-act="draft" title="The Risk tab's own dated draft (KS-1207). Separate from the shared scenario.">💾 Save risk draft${draft?' ✓':''}</button>
+    <button class="btn sm primary" data-act="runRisk">▷ Run</button>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Asset</th><th class="r">Current NAV ($M)</th><th class="r">Scenario flow ($M)</th><th class="r">Tracking error</th><th>Benchmark</th><th>Short</th><th>Alpha corr.</th><th></th></tr>
+    ${CLASSES.map(c => `<tr class="cls"><td>${esc(c)}</td><td class="r num">${fmt(L[c].reduce((a,l)=>a+(l.book?l.book.nav:0),0),2)}</td><td class="r num">${fmt(L[c].reduce((a,l)=>a+(l.f?sumIn(l.f,'risk', l.f.rows.filter(inRun)):0),0))}</td><td colspan="4"></td>
+       <td class="r">${w && ed ? (RISK_PLUS.includes(c) ? `<button class="icon" data-act="addflow" data-model="risk" data-ac="${esc(c)}" title="Add flow in ${esc(c)}">＋</button>` : `<span class="muted small" title="v1 allows a manual fund only under Absolute Return, Fixed Income and Total Cash. A Solovis fund from this class can still be added with + Add flow.">—</span>`) : ''}</td></tr>`
+       + L[c].map(fundRow).join('')).join('')}
+    ${unpl.length ? `<tr class="cls unplaced"><td colspan="8">⚠ Not placed — asset class needed (set it in Equity Beta or the Add flow dialog)</td></tr>` + unpl.map(fundRow).join('') : ''}
+  </table></div></div>
+  ${U.riskRun ? riskResult() : ''}`;
+}
+function riskInputsFor(f){ const o={}; ['te','bms','short','alpha'].forEach(k => o[k] = riskVal(f,k).v); return o; }
+function computeRisk(skipIds){
+  let add = 0, n = 0;
+  (U.work ? U.work.funds : []).forEach(f => {
+    if (skipIds && skipIds.includes(f.id)) return;
+    const flow = sumIn(f,'risk', f.rows.filter(inRun)); if (!flow) return;
+    const r = riskInputsFor(f); n++;
+    add += flow / BOOK_NAV * 100 * ((r.te||0)*6 + (r.alpha==='High'?0.9:0.3) + (r.short?-0.2:0) + (r.bms && r.bms.length ? 0.1 : 0.6));
+  });
+  return {base:BASE_RISK, scen:BASE_RISK + add, n};
+}
+function riskResult(){
+  const x = U.riskRun;
+  return `<div class="result"><h2>Scenario run — ${esc(U.work?U.work.name:'book')} · as of ${usDate(U.asOf)} (fake numbers)</h2>
+    <div class="cards" style="margin:8px 0 0"><div class="card"><div class="k">TOTAL FAD RISK · BOOK</div><div class="v num">${x.base.toFixed(2)}%</div></div>
+    <div class="card"><div class="k">TOTAL FAD RISK · SCENARIO</div><div class="v num">${x.scen.toFixed(2)}%</div><div class="d">${sgn(x.scen-x.base,2)} pts · ${x.n} fund${x.n===1?'':'s'} with flows</div></div>
+    ${x.left && x.left.length ? `<div class="card"><div class="k">LEFT OUT OF THIS RUN</div><div class="v num">${x.left.length}</div><div class="d">${x.left.map(esc).join(', ')}</div></div>` : ''}
+    ${x.defaults ? `<div class="card"><div class="k">RAN ON V1 DEFAULTS</div><div class="v num dn">${x.defaults}</div><div class="d">TE 0 / alpha High were used, not typed (PO #2)</div></div>` : ''}</div></div>`;
+}
+
+/* ============ LIBRARY ============ */
+function viewLibrary(){
+  const q = U.libQ.toLowerCase();
+  const match = s => !q || s.name.toLowerCase().includes(q) || s.owner.toLowerCase().includes(q);
+  const groups = [['Private', s => s.owner===ME && !s.shared], ['Shared by me', s => s.owner===ME && s.shared], ['Shared with me', s => s.owner!==ME && s.shared]];
+  const view = id => (id === U.scenId && U.work) ? U.work : stored(id);
+  const item = s => { const v = view(s.id), r = readiness(v), m = (n,l) => `<span class="mini ${n?'no':'ok'}">${l} ${n?'⚠'+n:'✓'}</span>`;
+    return `<div class="litem ${U.libSel===s.id?'on':''}" data-act="libSel" data-id="${s.id}"><div class="nm">${esc(s.name)}${s.id===U.scenId&&U.dirty?' <span class="unsaved">Unsaved</span>':''}</div>
+      <div class="meta">${v.funds.reduce((a,f)=>a+f.rows.length,0)} flows · ${s.owner===ME?'you':esc(s.owner)} ${m(r.cash.length,'Cash')}${m(r.beta.length,'Beta')}${m(r.risk.length,'Risk')}</div></div>`; };
+  const sel = U.libSel && stored(U.libSel) ? view(U.libSel) : null;
+  let detail = `<div class="panel"><div class="empty">Pick a scenario from the library to see its funds against each model.</div></div>`;
+  if (sel){
+    const r = readiness(sel), mine = sel.owner === ME;
+    const cell = (list, f, okText) => { const it = list.find(x => x.f.id === f.id || (x.f===f));
+      return it ? `<span class="cellno">Needed</span> <span class="small muted">${esc(it.miss.join(', '))}</span>` : `<span class="cellok">✓</span> <span class="small muted">${okText}</span>`; };
+    const cashCell = f => { const bad = r.cash.filter(x => x.f.id === f.id); if (!f.rows.filter(x=>x.inc).length) return '<span class="muted">no included rows</span>';
+      return bad.length ? `<span class="cellno">Needed</span> <span class="small muted">${bad.length} row${bad.length>1?'s':''}: ${esc([...new Set(bad.flatMap(b=>b.miss))].join(', '))}</span>` : `<span class="cellok">✓</span> <span class="small muted">${f.rows.length} row${f.rows.length>1?'s':''}</span>`; };
+    detail = `<div class="panel">
+      <div class="phead"><div><div class="kicker">${mine?(sel.shared?'Shared by me':'Private'):'Shared with me · '+esc(sel.owner)}</div><h2>${esc(sel.name)}</h2></div><span class="grow"></span>
+        <span class="rev">rev ${sel.rev} · edited ${usDate(sel.edited)}</span>
+        ${mine ? `<button class="icon" data-act="rename" data-id="${sel.id}" title="Rename">✎</button><button class="icon" data-act="share" data-id="${sel.id}" title="${sel.shared?'Make private':'Share'}">${sel.shared?'🔗':'🔒'}</button><button class="icon" data-act="copy" data-id="${sel.id}" title="Copy">⧉</button><button class="icon red" data-act="delete" data-id="${sel.id}" title="Delete">🗑</button>`
+               : `<button class="btn sm" data-act="copy" data-id="${sel.id}">⧉ Duplicate to edit</button>`}
+      </div>
+      <div class="tw"><table>
+        <tr><th>Fund</th><th class="r">Flows ($M)</th><th>Cash Forecast</th><th>Equity Beta</th><th>Risk</th></tr>
+        ${sel.funds.map(f => `<tr class="${f.solovisId?'':'manual'}"><td class="fund">${esc(fName(f))}${f.solovisId?'<span class="chip s">S</span>':''}</td>
+          <td class="r num">${sgn(sumInc(f))}</td><td>${cashCell(f)}</td>
+          <td>${cell(r.beta, f, 'beta '+fmt(fBeta(f),2)+(f.solovisId?' (Solovis)':''))}</td>
+          <td>${cell(r.risk, f, fBook(f)&&!Object.keys(f.risk||{}).length?'from book':'set')}</td></tr>`).join('') || `<tr><td colspan="5"><div class="empty">No funds yet.</div></td></tr>`}
+      </table></div>
+      <div class="foot"><span class="small muted">Open in</span>
+        <button class="btn sm" data-act="openIn" data-id="${sel.id}" data-v="cash">Cash Forecast ▸</button>
+        <button class="btn sm" data-act="openIn" data-id="${sel.id}" data-v="equity">Equity Beta ▸</button>
+        <button class="btn sm" data-act="openIn" data-id="${sel.id}" data-v="risk">Risk ▸</button></div>
+    </div>
+    <div class="info">The library has no fund grid and no default book. Funds are added and edited in the model that owns the field. Equity Beta and Risk still show their book with no scenario open.</div>`;
+  }
+  return `<div class="kicker">Library</div><h1>Scenarios</h1>
+  <p class="sub">One shared library for all three models. Rows are funds, columns are models. See which models a scenario can run in, then open it in the one you need. You own ${mineCount()} of 10 allowed scenarios.</p>
+  <div style="margin-bottom:10px"><button class="btn sm" data-act="new">+ New scenario</button></div>
+  <div class="lib"><div class="panel" style="margin:0">
+    <div style="padding:10px"><input class="in" placeholder="Search by name or owner" data-lq="1" data-k="libq" value="${esc(U.libQ)}"></div>
+    ${groups.map(([g,fn]) => { const list = S.scenarios.filter(fn).filter(match); return `<div class="lgrp">${g} · ${list.length}</div>${list.map(item).join('') || '<div class="litem muted small">None</div>'}`; }).join('')}
+  </div><div>${detail}</div></div>`;
+}
+
+/* ============ modals ============ */
+function modalHtml(){
+  const m = U.modal;
+  const wrap = (title, body, foot, wide) => `<div class="ov" data-act="ovclick"><div class="modal ${wide===true?'wide':wide||''}" data-stop="1"><div class="mh"><h2>${title}</h2><button class="icon" data-act="close">✕</button></div><div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div></div>`;
+  if (m.type === 'new'){
+    return wrap('New scenario', `
+      <div class="fld"><label>Name <span class="req">*</span></label><input class="in" id="nm" maxlength="60" value="${esc(m.name||'')}" placeholder="Up to 60 characters" autofocus></div>
+      <div class="fld"><label>Who can see it</label><div class="radios">
+        <label><input type="radio" name="vis" value="private" ${m.shared?'':'checked'}> Private to me</label>
+        <label><input type="radio" name="vis" value="shared" ${m.shared?'checked':''}> Shared with KS IMG <span class="muted small">— you stay the owner; others duplicate to edit</span></label></div></div>
+      <div class="fld"><label>Start from</label><div class="radios">
+        <label><input type="radio" name="from" value="empty" checked> Empty</label>
+        ${U.work ? `<label><input type="radio" name="from" value="copy"> A copy of "${esc(U.work.name)}"${U.dirty?' (with unsaved changes)':''}</label>`:''}</div></div>
+      ${mineCount()>=10 ? `<div class="info bad">You already own 10 scenarios. Delete one first.</div>` : ''}
+      ${m.err ? `<div class="err">${esc(m.err)}</div>`:''}`,
+      `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="doNew" ${mineCount()>=10?'disabled':''}>Create</button>`);
+  }
+  if (m.type === 'rename'){
+    const s = stored(m.id);
+    return wrap('Rename scenario', `<div class="fld"><label>Name <span class="req">*</span></label><input class="in" id="nm" maxlength="60" value="${esc(s.name)}" autofocus></div>${m.err?`<div class="err">${esc(m.err)}</div>`:''}`,
+      `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="doRename">Rename</button>`);
+  }
+  if (m.type === 'delete'){
+    const s = stored(m.id);
+    return wrap('Delete scenario?', `<div>"${esc(s.name)}" and its ${s.funds.reduce((a,f)=>a+f.rows.length,0)} flows will be removed for Cash Forecast, Equity Beta and Risk.${s.shared?' People it is shared with lose it too.':''}</div>`,
+      `<button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="doDelete">Delete scenario</button>`);
+  }
+  if (m.type === 'unsaved'){
+    return wrap('You have unsaved changes. What would you like to do?', `<div>"${esc(U.work.name)}" has changes that are not saved to the scenario.</div>`,
+      `<button class="btn" data-act="close">Cancel</button><button class="btn" data-act="unsavedDiscard">Discard</button><button class="btn primary" data-act="unsavedSave">Save</button>`);
+  }
+  if (m.type === 'conflict'){
+    return wrap('Someone saved this scenario after you opened it', `<div class="info warn">You opened revision ${m.mine}. The scenario is now at revision ${m.theirs} (for example a save from v1 Cash Forecast). Your save was refused so their change is not lost (PR 165: 409 stale_write).</div>
+      <div>Reload to see their change. Your unsaved edits are dropped; redo them on top.</div>`,
+      `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="reloadConflict">Reload with their change</button>`);
+  }
+  if (m.type === 'missing'){
+    const r = readiness(U.work), list = r[m.kind], title = {cash:'Cash-ready',beta:'Beta-ready',risk:'Risk-ready'}[m.kind];
+    const rule = {cash:'Every included row has an amount, both dates and a transaction type.', beta:'Every fund has a beta (from Solovis or typed once) and an asset class.', risk:'Every fund has tracking error, a benchmark, short and alpha (a held fund gets them from the book).'}[m.kind];
+    const go = {cash:'cash',beta:'equity',risk:'risk'}[m.kind];
+    return wrap(title + (list.length ? ` — ${list.length} to fill` : ' ✓'), `<div class="small muted">${rule} A scenario can be saved before it is ready.</div>
+      ${list.length ? `<ul class="miss">${list.map(x => `<li><span><b>${esc(x.text)}</b> — ${esc(x.miss.join(', '))}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${canEdit()?`<button class="btn sm ghost" data-act="leaveOut" data-kind="${m.kind}" data-fid="${x.f.id}" ${x.r?`data-rid="${x.r.id}"`:''}>Leave this flow out of this model</button>`:''}<button class="btn sm" data-act="goView" data-v="${go}">Fill in ${{cash:'Cash Forecast',equity:'Equity Beta',risk:'Risk'}[go]} ▸</button></span></li>`).join('')}</ul>` : `<div class="info">Nothing needed from you.</div>`}
+      <div class="small muted">Leaving a flow out unticks it for this model only (the Cash / Beta / Risk boxes in Cash Forecast). The other models still use it.</div>`,
+      `<button class="btn" data-act="close">Close</button>`);
+  }
+  if (m.type === 'rules') return rulesModal(wrap);
+  if (m.type === 'compare'){
+    const rows = [
+      ['P1','Two save rules. Cash Forecast waits for Save Flows. Risk add, clone, remove and benchmark save to the shared scenario at once, with no Unsaved flag and no confirm.','One Save for every model. Any edit shows Unsaved until "Save to scenario". A save with an old revision is refused (409).','PO decisions → #7, pick "As live v2 today", then add a flow on Risk.'],
+      ['P2','Add flow says a fund "may not be kept after the page reloads", but the Risk add is kept.','No draft warning. Each save names the scenario and revision, and says when people it is shared with see it.','Save, then read the message.'],
+      ['P3','Unsaved Cash Forecast rows are dropped without asking when you open another screen.','Edits follow you between models. Changing scenario asks Save or Discard.','Add a row in Cash Forecast, open Risk: it is there. With #7 on live, it is dropped.'],
+      ['P4','The library warns with a risk as-of of 06/02/2026; the Risk page uses 2026-12-11.','One as-of date, set on Risk only. No other screen shows its own date.','Risk → As of Date.'],
+      ['P5','A Solovis fund\'s asset class is tagged Manual; its other fields are tagged Derived.','Solovis beta and asset class are locked and labelled Solovis.','Add flow → pick an S fund.'],
+      ['Taken from live','Per-row Cash, Beta and Risk boxes, and "Leave this flow out of this model" in the missing-inputs dialog.','Same: the "In model" column in Cash Forecast, and the button in each badge\'s dialog.','Untick Beta on a row, or click a ⚠ badge.'],
+      ['Same as v1','A same-day duplicate (Clone) is allowed with no warning.','Allowed, with a "same fund, date & type" chip.','Clone a row in Cash Forecast.']];
+    return wrap('Compared with live v2 (sandbox, 2026-12-14)', `<div class="small muted">From the live test in KS-1311_Retest_2026-12-14.md §8. P1 is the serious one: a shared scenario changed for everyone without a Save.</div>
+      <div class="tw"><table class="cmp"><tr><th>#</th><th>Live v2 today</th><th>This mockup</th><th>Try it</th></tr>
+      ${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="muted">${esc(r[3])}</td></tr>`).join('')}</table></div>`,
+      `<button class="btn" data-act="rules">Open PO decisions</button><button class="btn primary" data-act="close">Close</button>`, true);
+  }
+  if (m.type === 'review') return reviewModal(wrap);
+  if (m.type === 'addflow') return addFlowModal(wrap);
+  if (m.type === 'bench') return benchModal(wrap);
+  if (m.type === 'removeFund'){
+    const f = fundById(m.fid), cashRows = f.rows.filter(r => r.origin==='cash').length;
+    return wrap('Remove ' + esc(fName(f)) + '?', `
+      <div>${fBook(f) ? 'The fund stays on the book. Its scenario flows and risk overrides are removed.' : 'The fund is removed from this scenario.'}</div>
+      <div class="info warn">This deletes <b>${f.rows.length} flow row${f.rows.length>1?'s':''}</b>${cashRows?`, including <b>${cashRows} from Cash Forecast</b>`:''}. Cash Forecast, Equity Beta and Risk all lose ${f.rows.length>1?'them':'it'}. ${ruleChip(4,'confirm with count')}</div>`,
+      `<button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="doRemoveFund">Remove ${f.rows.length} row${f.rows.length>1?'s':''}</button>`);
+  }
+  if (m.type === 'removeLast'){
+    const x = rowById(m.rid);
+    return wrap('Remove the last flow of ' + esc(fName(x.f)) + '?', `<div class="info warn">This is the only row for this fund. Removing it also removes the fund from Equity Beta and Risk${Object.keys(x.f.risk||{}).some(k=>x.f.risk[k]!=null)?', including the risk inputs typed there':''}${!x.f.solovisId&&x.f.beta!=null?', and its typed beta':''}.</div>`,
+      `<button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="doRemoveRow">Remove</button>`);
+  }
+  if (m.type === 'runHeld'){
+    return wrap('Run held — ' + m.list.length + ' fund' + (m.list.length>1?'s are':' is') + ' missing risk inputs', `
+      <div class="small muted">A held fund brings its inputs from the book. These funds are new to the book, so Risk needs them before it runs.</div>
+      <ul class="miss">${m.list.map(x => `<li><span><b>${esc(x.text)}</b> — ${esc(x.miss.join(', '))}</span></li>`).join('')}</ul>`,
+      `<button class="btn" data-act="close">Fill them in</button><button class="btn primary" data-act="runLeaveOut">Leave them out and run</button>`);
+  }
+  if (m.type === 'reset'){
+    return wrap('Reset sample data?', `<div>All scenarios, drafts and PO switches go back to the sample. Your changes in this browser are lost.</div>`,
+      `<button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="doReset">Reset</button>`);
+  }
+  return '';
+}
+
+/* ============ manual & changed funds (Equity Beta, Risk) ============ */
+const REV_FIELDS = {
+  equity: [['flow','Flow'],['ac','Asset class'],['beta','Beta']],
+  risk: [['flow','Flow'],['ac','Asset class'],['te','Tracking error'],['bms','Benchmark'],['short','Short'],['alpha','Alpha']],
+};
+const REV_LABEL = {flow:'Flow', ac:'Asset class', beta:'Beta', te:'Tracking error', bms:'Benchmark', short:'Short', alpha:'Alpha'};
+function fundVals(f, model){
+  if (!f) return null;
+  const o = {flow: +sumIn(f, model).toFixed(6), beta: fBeta(f) ?? null, ac: fAC(f) || null};
+  if (model === 'risk') ['te','bms','short','alpha'].forEach(k => o[k] = riskVal(f, k).v ?? null);
+  return o;
+}
+const fmtField = (k, v) => v==null || v==='' || (Array.isArray(v) && !v.length) ? '—' : k==='flow' ? fmt(v) : k==='beta' ? fmt(v,2) : k==='te' ? fmt(v,3) : k==='bms' ? benchText(v) : k==='short' ? (v?'Yes':'No') : String(v);
+function reviewList(model){
+  const w = U.work; if (!w) return [];
+  const st = stored(U.scenId), saved = st ? st.funds : [], ed = canEdit(), out = [];
+  const add = (f, sf, removed) => {
+    const g = f || sf, now = removed ? null : fundVals(f, model), was = fundVals(sf, model);
+    const diffs = [];
+    if (ed && !removed && sf) REV_FIELDS[model].forEach(([k]) => { if (JSON.stringify(now[k]) !== JSON.stringify(was[k])) diffs.push({k, was:was[k], now:now[k]}); });
+    const isNew = ed && !sf && !removed, manual = !g.solovisId;
+    const over = model==='risk' && !removed && fBook(f) ? ['te','bms','short','alpha'].filter(k => riskVal(f,k).src==='scenario') : [];
+    const why = [];
+    if (manual) why.push('manual');
+    if (isNew) why.push('new');
+    if (removed) why.push('removed');
+    if (diffs.length) why.push('changed');
+    if (over.length) why.push('override');
+    if (why.length) out.push({f, sf, g, removed, manual, isNew, diffs, over, why, now, was});
+  };
+  w.funds.forEach(f => add(f, saved.find(x => x.id === f.id), false));
+  if (ed) saved.forEach(sf => { if (!w.funds.some(f => f.id === sf.id)) add(null, sf, true); });
+  return out;
+}
+const isUnsaved = x => x.isNew || x.removed || x.diffs.length > 0;
+function reviewButton(model){
+  const list = reviewList(model), ch = list.filter(isUnsaved).length;
+  return `<button class="btn sm" data-act="review" data-model="${model}" title="Manual funds and funds whose ${model==='risk'?'Risk':'Equity Beta'} inputs changed, in one table">Manual &amp; changed funds <span class="mini ${ch?'no':'ok'}">${list.length}</span></button>`;
+}
+function reviewModal(wrap){
+  const m = U.modal, model = m.model, ed = canEdit(), all = reviewList(model);
+  const st = stored(U.scenId), rd = readiness(U.work)[model==='equity'?'beta':'risk'];
+  const match = (x, k) => k==='all' || (k==='changed' ? isUnsaved(x) : x.why.includes(k));
+  const tabs = [['all','All'],['manual','Manual funds'],['changed','Unsaved changes']].concat(model==='risk' ? [['override','Overrides the book']] : []);
+  const list = all.filter(x => match(x, m.filter));
+  const whyChip = {manual:'<span class="chip man">Manual fund</span>', new:'<span class="chip chgd" title="Added since the last save">Unsaved</span>',
+    removed:'<span class="chip warn">Removed · unsaved</span>', changed:'<span class="chip chgd" title="A value differs from the last save">Unsaved</span>', override:'<span class="chip src">Overrides book</span>'};
+  const what = x => {
+    if (x.removed) return `Removed from the scenario. Saved flow was <b>${fmt(x.was.flow)}</b>.`;
+    if (x.isNew) return `New in this scenario: flow <b>${sgn(x.now.flow)}</b>.`;
+    const parts = x.diffs.map(d => `${REV_LABEL[d.k]}: ${esc(fmtField(d.k, d.was))} → <b>${esc(fmtField(d.k, d.now))}</b>`);
+    x.over.filter(k => !x.diffs.some(d => d.k === k)).forEach(k => parts.push(`${REV_LABEL[k]}: book ${esc(fmtField(k, fBook(x.f).risk[k]))} → <b>${esc(fmtField(k, riskVal(x.f,k).v))}</b>`));
+    return parts.join('<br>') || '<span class="muted">No change since the last save.</span>';
+  };
+  const ready = x => { if (x.removed) return '<span class="muted">—</span>'; const it = rd.find(r => r.f === x.f);
+    return it ? `<span class="cellno" title="Needed: ${esc(it.miss.join(', '))}">⚠ ${it.miss.length}</span>` : '<span class="cellok" title="Ready">✓</span>'; };
+  const acCell = x => { const f = x.g, live = ed && !x.removed;
+    if (f.solovisId || !live) return `${esc(fAC(f) || '—')}${f.solovisId ? '<span class="lock">🔒</span>' : ''}`;
+    return `<select class="in sel ${fAC(f)?'':'need'}${chg(fAC(f), fundWas(f,'ac'))}" data-f="fund.ac" data-fid="${f.id}"${chgTip(fAC(f), fundWas(f,'ac'))}><option value="">Choose…</option>${CLASSES.map(c => `<option ${fAC(f)===c?'selected':''}>${c}</option>`).join('')}</select>`; };
+  const betaCell = x => { const f = x.g, live = ed && !x.removed;
+    if (f.solovisId || !live) return `<span class="num">${fmt(fBeta(f),2) || '—'}</span>${f.solovisId ? '<span class="lock">🔒</span>' : ''}`;
+    return `<input class="in n ${f.beta==null?'need':''}${chg(f.beta, fundWas(f,'beta'))}" type="number" step="0.01" data-f="fund.beta" data-fid="${f.id}" data-k="rv-b-${f.id}" value="${f.beta??''}" placeholder="Needed"${chgTip(f.beta, fundWas(f,'beta'))}>`; };
+  const flowCellR = x => x.removed || !ed ? `<span class="num">${fmt(x.removed ? x.was.flow : sumIn(x.f, model))}</span>` : flowCell({book: fBook(x.f), f: x.f}, model).replace(/data-k="fl-/g, 'data-k="rv-fl-');
+  const rCell = (x, k) => {
+    if (x.removed || !ed) return esc(fmtField(k, x.removed ? x.was[k] : riskVal(x.f,k).v));
+    const f = x.f, rv = riskVal(f, k), was = wasRisk(f, k), src = rv.src==='book' ? '<span class="chip src">book</span>' : rv.src==='v1' ? '<span class="chip need">v1 default</span>' : '';
+    if (k === 'te') return `<input class="in n ${rv.v==null?'need':''}${chg(rv.v, was)}" type="number" step="0.001" data-f="risk.te" data-fid="${f.id}" data-k="rv-te-${f.id}" value="${rv.v!=null?rv.v.toFixed(3):''}" placeholder="Needed"${chgTip(rv.v, was)}>${src}`;
+    if (k === 'bms') return `<a data-act="bench" data-fid="${f.id}" class="${chg(rv.v, was).trim()}"${chgTip(rv.v, was)}>${rv.v==null ? '<span class="chip need" style="margin:0">Needed</span> pick' : esc(benchText(rv.v))}</a>${src}`;
+    const opts = k==='short' ? ['No','Yes'] : ['Low','High'], val = rv.v==null ? '' : k==='short' ? (rv.v?'Yes':'No') : rv.v;
+    return `<select class="in sel ${rv.v==null?'need':''}${chg(rv.v, was)}" data-f="risk.${k}" data-fid="${f.id}"${chgTip(rv.v, was)}><option value="">— Needed —</option>${opts.map(o => `<option ${val===o?'selected':''}>${o}</option>`).join('')}</select>`;
+  };
+  const nav = x => { const b = fBook(x.g); return b ? b.nav : 0; };
+  const acts = x => {
+    const go = x.removed ? '' : `<button class="icon" data-act="revGo" data-fid="${x.g.id}" title="Close and show this fund in the table">▸</button>`;
+    const undo = ed && isUnsaved(x) ? `<button class="btn sm" data-act="revUndo" data-fid="${x.g.id}" title="${x.isNew ? 'Take this unsaved fund out again' : 'Back to the saved version, in all three models'}">↺ ${x.removed ? 'Restore' : 'Undo'}</button>` : '';
+    const more = !x.removed && ed ? rowActions({book: fBook(x.f), f: x.f}, model) : '';
+    return `<div style="display:flex;gap:4px;align-items:center;justify-content:flex-end">${go}${undo}${more}</div>`;
+  };
+  const head = model==='equity'
+    ? '<tr><th>Fund · why listed</th><th>What changed (saved → now)</th><th>Asset class</th><th class="r">Beta</th><th class="r">Flow ($M)</th><th class="r">Current NAV ($M)</th><th class="r">Scenario NAV ($M)</th><th title="Ready for Equity Beta">Ready</th><th></th></tr>'
+    : '<tr><th>Fund · why listed</th><th>What changed (saved → now)</th><th>Asset class</th><th class="r">Flow ($M)</th><th class="r">Tracking error</th><th>Benchmark</th><th>Short</th><th>Alpha</th><th title="Ready for Risk">Ready</th><th></th></tr>';
+  const row = x => {
+    const f = x.g, flow = x.removed ? x.was.flow : sumIn(x.f, model);
+    const lead = `<td class="fund">${esc(fName(f))}${f.solovisId?'<span class="chip s">S</span>':''}<div class="whys">${x.why.map(k => whyChip[k]).join('')}</div></td><td class="what">${what(x)}</td><td>${acCell(x)}</td>`;
+    const tail = `<td class="rdy">${ready(x)}</td><td>${acts(x)}</td>`;
+    const cls = [x.manual ? 'manual' : '', x.removed ? 'gone' : ''].join(' ');
+    return model==='equity'
+      ? `<tr class="${cls}">${lead}<td class="r">${betaCell(x)}</td><td class="r flowc">${flowCellR(x)}</td><td class="r num">${fmt(nav(x),2)}</td><td class="r num">${fmt(nav(x) + flow, 2)}</td>${tail}</tr>`
+      : `<tr class="${cls}">${lead}<td class="r flowc">${flowCellR(x)}</td><td class="r" style="white-space:nowrap">${rCell(x,'te')}</td><td>${rCell(x,'bms')}</td><td class="sm">${rCell(x,'short')}</td><td class="sm">${rCell(x,'alpha')}</td>${tail}</tr>`;
+  };
+  const title = `Manual &amp; changed funds — ${model==='equity' ? 'Equity Beta' : 'Risk'} · ${esc(U.work.name)}`;
+  const body = `
+    <div class="tabs">${tabs.map(([k,l]) => `<button class="${m.filter===k?'on':''}" data-act="revFilter" data-k="${k}">${l}<b>${all.filter(x => match(x,k)).length}</b></button>`).join('')}
+      <span class="grow"></span><span class="small muted">Compared with saved revision ${st ? st.rev : '—'}${U.dirty ? ' · <span class="unsaved">Unsaved</span>' : ''}</span></div>
+    <div class="small muted">Purple rows are manual funds (typed names, not in Solovis). A purple border marks a value that differs from the last save. Edit here or in the table; <b>Undo</b> puts one fund back to its saved version in all three models.${ed ? '' : ' You are viewing a scenario shared with you, so everything is read-only.'}</div>
+    <div class="tw" style="border:1px solid var(--border);border-radius:9px"><table class="rv">${head}${list.length ? list.map(row).join('') : `<tr><td colspan="11"><div class="empty">${all.length ? 'Nothing in this group.' : 'No manual funds and no changes in this scenario.'}</div></td></tr>`}</table></div>`;
+  const foot = `<span class="small muted" style="margin-right:auto">${all.filter(isUnsaved).length} unsaved · ${all.filter(x => x.manual).length} manual${model==='risk' ? ' · ' + all.filter(x => x.over.length).length + ' override the book' : ''}</span>
+    ${U.dirty && ed ? '<button class="btn" data-act="discard">Discard all changes</button><button class="btn primary" data-act="save">Save to scenario</button>' : ''}<button class="btn" data-act="close">Close</button>`;
+  return wrap(title, body, foot, 'xl');
+}
+
+function rulesModal(wrap){
+  const R = S.rules;
+  const q = (n, key, title, opts) => `<div class="sec"><div class="rule-q">#${n} ${title}</div><div class="radios">
+    ${opts.map(([v,l,rec]) => `<label><input type="radio" name="${key}" value="${v}" ${R[key]===v?'checked':''} data-act="setRule" data-key="${key}" data-val="${v}"> <span>${l}${rec?' <span class="chip s">recommended</span>':''}</span></label>`).join('')}</div></div>`;
+  return wrap('PO decisions — switch to compare', `
+    <div class="small muted">These are the open decisions from the 2026-12-14 report. Each switch changes the simulation now. Nothing is decided by this page.</div>
+    ${q(1,'sumEdit','A fund has several cash rows. Can Risk / Equity Beta edit its summed flow?',[['readonly','No. Show the sum read-only with a link to Cash Forecast. With 0 or 1 row the cell edits that row.',true],['adjust','Yes. A change adds an adjustment row (no dates, no type) for the difference.']])}
+    ${q(2,'riskDefaults','A new fund has no tracking error, benchmark, short or alpha.',[['needed','Leave them empty and mark Needed. Run is held until they are filled.',true],['v1','Use v1 defaults: tracking error 0, alpha High, short No, no benchmark. Run goes ahead.']])}
+    ${q(3,'noDate','A flow added in Risk has no settlement date. With "Filter to as-of date" on…',[['asof','Treat it as settling on the as-of date (included).',true],['ask','Risk asks for a settlement date when adding the flow.']])}
+    ${q(4,'remove','Remove a fund on Risk / Equity Beta when it has rows from Cash Forecast',[['confirm','Allow, with a confirm that names how many rows go.',true],['block','Block. Remove the rows in Cash Forecast.']])}
+    ${q(5,'rowCap','Row cap per scenario (KS-963 note, unconfirmed)',[['off','No row cap (10 scenarios per user still applies).',true],['10','At most 10 flow rows per scenario.']])}
+    ${q(6,'clone','Clone a fund on Risk / Equity Beta',[['typed','The clone is a new typed name "… (clone)" with the same inputs and flows, not linked to Solovis.',true],['same','The clone keeps the Solovis fund: it only copies the flow rows (same fund, more rows).']])}
+    ${q(7,'saveRule','When does an edit reach the shared scenario?',[['one','One Save for every model. Any edit shows Unsaved until "Save to scenario". Switching model keeps the edits; switching scenario asks Save or Discard.',true],['instant','As live v2 today: on Risk, adding, cloning or removing a fund and picking a benchmark save to the shared scenario at once, with no Unsaved flag and no revision check. Cash Forecast waits for Save, and its unsaved rows are dropped without asking when you open another screen.']])}
+    <div class="sec"><div class="rule-q">Test a v1 / second-tab save <small>shows the revision check from PR 165 / 137</small></div>
+      <div class="small muted">Writes a change straight into the stored scenario, as v1 or another tab would. Your next Save is refused and asks to reload.</div>
+      <div><button class="btn sm" data-act="simV1" ${U.work && canEdit() ? '' : 'disabled'}>Simulate a v1 save on "${esc(U.work?U.work.name:'—')}"</button></div></div>`,
+    `<button class="btn" data-act="rulesDefault">Back to recommended</button><button class="btn primary" data-act="close">Done</button>`, true);
+}
+
+function addFlowModal(wrap){
+  const m = U.modal, v = m.vals, model = m.model, w = U.work;
+  const p = v.pick, c = p && p.sid ? cat(p.sid) : null, held = c && c.held;
+  const existing = p ? (p.sid ? fundBySid(p.sid) : w.funds.find(f => !f.solovisId && f.name.toLowerCase() === p.name.toLowerCase())) : null;
+  const ownTitle = {cash:'Cash Forecast — this screen', equity:'Equity Beta — this screen', risk:'Risk — this screen'}[model];
+  const fv = (k, d='') => v[k] ?? d;
+  const req = '<span class="req">*</span>';
+  const acLocked = c || (existing && fAC(existing));
+  const acVal = c ? c.ac : existing && fAC(existing) ? fAC(existing) : fv('ac', m.presetAc || '');
+  const acOpts = (model==='risk' && !c) ? RISK_PLUS : CLASSES;
+  const betaVal = c ? c.beta : existing && existing.beta!=null ? existing.beta : fv('beta');
+  const v1 = S.rules.riskDefaults === 'v1';
+  const riskFromBook = held || (existing && ['te','bms','short','alpha'].every(k => riskVal(existing,k).src==='scenario'));
+
+  const fieldsCash = (own) => `<div class="frow">
+      <div class="fld"><label>Cash settlement date ${own?req:''}</label><input class="in" type="date" data-m="settle" value="${fv('settle')}"></div>
+      <div class="fld"><label>Effective date ${own?req:''}</label><input class="in" type="date" data-m="eff" value="${fv('eff')}"></div>
+      <div class="fld"><label>Transaction type ${own?req:''}</label><select class="in" data-m="type"><option value="">${own?'Choose…':'— leave Needed —'}</option>${TYPES.map(t=>`<option ${fv('type')===t?'selected':''}>${t}</option>`).join('')}</select></div></div>`;
+  const fieldAC = (own) => acLocked ? `<div class="fld"><label>Asset class</label><div class="picked">${esc(acVal)} <span class="lock">🔒 ${c?'Solovis':'already set'}</span></div></div>`
+      : `<div class="fld"><label>Asset class ${own?req:''}</label><select class="in" data-m="ac"><option value="">${own?'Choose…':'— leave Needed —'}</option>${acOpts.map(x=>`<option ${acVal===x?'selected':''}>${x}</option>`).join('')}</select>${model==='risk'&&!c?'<span class="small muted">v1 Risk allows a manual fund only under these three.</span>':''}</div>`;
+  const fieldBeta = (own) => (c || (existing && existing.beta!=null)) ? `<div class="fld"><label>Beta</label><div class="picked num">${fmt(betaVal,2)} <span class="lock">🔒 ${c?'Solovis':'typed earlier'}</span></div></div>`
+      : `<div class="fld"><label>Beta ${own?req:''}</label><input class="in" type="number" step="0.01" data-m="beta" value="${fv('beta')}" placeholder="${own?'Typed name: enter beta':'leave Needed'}"></div>`;
+  const fieldsEquity = own => `<div class="frow">${fieldAC(own)}${fieldBeta(own)}</div>`;
+  const fieldsRisk = own => riskFromBook ? `<div class="info">${held?'Held fund':'Already in this scenario'}: tracking error ${fmt(held?c.risk.te:riskVal(existing,'te').v,3)}, benchmark ${esc(benchText(held?c.risk.bms:riskVal(existing,'bms').v))}, short ${(held?c.risk.short:riskVal(existing,'short').v)?'Yes':'No'}, alpha ${held?c.risk.alpha:riskVal(existing,'alpha').v}. Change them on the Risk table if this scenario needs other values.</div>`
+     : `<div class="frow">
+      <div class="fld"><label>Tracking error ${own&&!v1?req:''}</label><input class="in" type="number" step="0.001" data-m="te" value="${fv('te', v1?0:'')}" placeholder="${own?'e.g. 0.080':'leave Needed'}"></div>
+      <div class="fld"><label>Benchmark ${own&&!v1?req:''}</label><select class="in" data-m="bm"><option value="">${v1?'No benchmark specific':own?'Choose…':'— leave Needed —'}</option>${BENCH.map(b=>`<option ${fv('bm')===b?'selected':''}>${b}</option>`).join('')}</select><span class="small muted">One at coefficient 1.0. Blend more in the benchmark editor.</span></div>
+      <div class="fld"><label>Short ${own&&!v1?req:''}</label><select class="in" data-m="short"><option value="">${own&&!v1?'Choose…':v1?'No (v1 default)':'— leave Needed —'}</option><option ${fv('short')==='No'?'selected':''}>No</option><option ${fv('short')==='Yes'?'selected':''}>Yes</option></select></div>
+      <div class="fld"><label>Alpha correlation ${own&&!v1?req:''}</label><select class="in" data-m="alpha"><option value="">${own&&!v1?'Choose…':v1?'High (v1 default)':'— leave Needed —'}</option><option ${fv('alpha')==='Low'?'selected':''}>Low</option><option ${fv('alpha')==='High'?'selected':''}>High</option></select></div></div>
+      ${v1?`<div class="small" style="color:var(--amber)">PO #2 is set to v1 defaults: empty fields run as TE 0, alpha High, short No, no benchmark.</div>`:''}`;
+
+  const laterRow = (mdl, label, status, ok) => `<span class="m">${mdl}</span><span>${label}</span><span class="${ok?'cellok':'cellno'}">${status}</span>`;
+  const lat = [];
+  if (model!=='cash') lat.push(laterRow('Cash Forecast', model==='risk' && S.rules.noDate==='ask' ? 'Effective date, transaction type' : 'Settlement date, effective date, transaction type', 'Needed', false));
+  if (model!=='equity') lat.push(laterRow('Equity Beta', `${c||(existing&&existing.beta!=null)?'Beta '+fmt(betaVal,2):'Beta'} · ${acLocked?'asset class '+esc(acVal):'asset class'}`, (c || (existing && existing.beta!=null && fAC(existing))) ? '✓ known' : 'Needed', !!(c || (existing && existing.beta!=null && fAC(existing)))));
+  if (model!=='risk') lat.push(laterRow('Risk', riskFromBook ? 'Tracking error, benchmark, short, alpha (from book)' : 'Tracking error, benchmark, short, alpha', riskFromBook ? '✓ known' : (v1 ? 'v1 defaults' : 'Needed'), !!riskFromBook));
+
+  const own = model==='cash' ? fieldsCash(true) : model==='equity' ? fieldsEquity(true)
+            : (c ? '' : `<div class="frow">${fieldAC(false)}</div>`) + fieldsRisk(true) + (S.rules.noDate==='ask' ? `<div class="frow"><div class="fld"><label>Cash settlement date ${req} ${ruleChip(3,'Risk asks for a date')}</label><input class="in" type="date" data-m="settle" value="${fv('settle')}"></div></div>` : '');
+  const betaKnown = c || (existing && existing.beta!=null);
+  const fillNow = model==='cash' ? fieldsEquity(false) + (riskFromBook?'':fieldsRisk(false))
+                : model==='equity' ? fieldsCash(false) + (riskFromBook?'':fieldsRisk(false))
+                : fieldsCash(false).replace(/<div class="fld"><label>Cash settlement date[\s\S]*?<\/div>/, S.rules.noDate==='ask' ? '' : '$&') + (betaKnown ? '' : `<div class="frow">${fieldBeta(false)}</div>`);
+
+  return wrap(`Add flow to "${esc(w.name)}"`, `
+    <div class="fld"><label>Fund ${req}</label>
+      ${p ? `<div class="picked${p.sid?'':' manual'}" title="${p.sid?'':'Manual fund: typed name, not in Solovis'}"><b>${esc(p.sid?c.name:p.name)}</b>${p.sid?'<span class="chip s">S</span>'+(held?'<span class="chip src">held</span>':''):''}<span class="grow"></span><button class="btn sm ghost" data-act="unpick">Change</button></div>`
+          : `<input class="in" data-m="q" data-k="afq" placeholder="Search Solovis or type a new name" value="${esc(fv('q'))}" autofocus><div class="sugg" id="sugg">${suggHtml()}</div>`}
+    </div>
+    ${existing ? `<div class="info warn">Already in this scenario with ${existing.rows.length} row${existing.rows.length!==1?'s':''}. This adds one more transaction. Equity Beta and Risk show the sum on one line.</div>` : ''}
+    <div class="frow"><div class="fld"><label>Amount ($M) ${req}</label><input class="in" type="number" step="0.001" data-m="amt" value="${fv('amt')}" placeholder="e.g. 10 or -4"><span class="small muted">Positive adds capital to a fund. Negative redeems.</span></div></div>
+    <div class="sec own"><div class="st">${ownTitle}</div>${own}</div>
+    <div class="sec"><div class="st">Filled later in the other models <span class="grow"></span><button class="btn sm ghost" data-act="toggleLater">${v.later?'Hide':'Fill now ▸'}</button></div>
+      <div class="later">${lat.join('')}</div>
+      ${v.later ? `<div class="small muted">Optional. Anything left empty stays Needed; it is not set to 0, High or a benchmark.</div>${fillNow}` : ''}</div>
+    ${m.err ? `<div class="err">${esc(m.err)}</div>` : ''}`,
+    `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="doAddFlow">Add flow</button>`, true);
+}
+function suggHtml(){
+  const m = U.modal, q = (m.vals.q||'').trim().toLowerCase();
+  if (!q) return `<div class="sg muted small">Type to search. Solovis funds are marked S.</div>`;
+  const hits = CAT.filter(c => c.name.toLowerCase().includes(q)).slice(0,8);
+  const exact = CAT.some(c => c.name.toLowerCase() === q);
+  return hits.map(c => { const ex = fundBySid(c.id);
+      return `<div class="sg" data-act="pickSol" data-sid="${c.id}"><span class="chip s" style="margin:0">S</span>${esc(c.name)}${c.held?'<span class="chip src">held</span>':''}${ex?`<span class="chip need">in scenario · ${ex.rows.length} row${ex.rows.length!==1?'s':''}</span>`:''}<span class="ac">${esc(c.ac)} · β ${fmt(c.beta,2)}</span></div>`; }).join('')
+    + (exact ? '' : `<div class="sg" data-act="pickNew"><span class="chip new" style="margin:0">new</span>Use "<b>${esc(m.vals.q.trim())}</b>" as a new fund name<span class="ac">beta and asset class typed</span></div>`);
+}
+function grabModal(){
+  if (!U.modal || !U.modal.vals) return;
+  document.querySelectorAll('#modal [data-m]').forEach(el => { U.modal.vals[el.dataset.m] = el.value; });
+}
+
+function benchModal(wrap){
+  const m = U.modal;
+  return wrap('Custom risk benchmark — ' + esc(m.title), `
+    <div class="small muted">Blend one or more benchmarks. <b>Coefficient</b> is the benchmark weight (v1 labels this column "Beta"; it is not the fund's equity beta). Weights need not add to 1.</div>
+    <table><tr><th>Benchmark</th><th class="r">Coefficient</th><th class="r">Gross exposure</th><th></th></tr>
+    ${m.rows.map((r,i) => `<tr><td><select class="in" data-b="name" data-i="${i}">${BENCH.map(b=>`<option ${r.name===b?'selected':''}>${b}</option>`).join('')}</select></td>
+      <td class="r"><input class="in n" type="number" step="0.01" data-b="coef" data-i="${i}" value="${r.coef}"></td>
+      <td class="r"><input class="in n" type="number" step="0.01" data-b="exp" data-i="${i}" value="${r.exp}"></td>
+      <td><button class="icon red" data-act="bmDel" data-i="${i}">🗑</button></td></tr>`).join('') || `<tr><td colspan="4"><div class="empty">No benchmark. ${S.rules.riskDefaults==='v1'?'Runs as "No benchmark specific" (v1 default).':'Risk will show Needed.'}</div></td></tr>`}
+    </table>
+    <div><button class="btn sm" data-act="bmAdd">+ Add benchmark</button></div>
+    ${m.src==='book' ? `<div class="info">These come from the book. Saving here stores an override in this scenario only.</div>`:''}`,
+    `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="bmSave">Use this benchmark</button>`);
+}
+function grabBench(){
+  document.querySelectorAll('#modal [data-b]').forEach(el => { const r = U.modal.rows[+el.dataset.i]; if (!r) return;
+    r[el.dataset.b] = el.dataset.b==='name' ? el.value : (el.value===''?0:parseFloat(el.value)); });
+}
+
+/* ============ actions ============ */
+function ensureFund(sid){
+  let f = fundBySid(sid);
+  if (!f){ f = {id:nid('f'), solovisId:sid, beta:null, ac:null, risk:{}, rows:[]}; U.work.funds.push(f); }
+  return f;
+}
+function newRow(model, amt, extra){ return Object.assign({id:nid('r'), amt, settle:null, eff:null, type:null, inc:true, origin:model}, extra||{}); }
+
+function onField(el){
+  const f = el.dataset.f, val = el.type==='checkbox' ? el.checked : el.value;
+  const num = v => v==='' || v==null ? null : parseFloat(v);
+  if (f === 'asof'){ U.asOf = val || U.asOf; U.riskRun = null; return later(); }
+  if (f === 'filter'){ U.filterAsOf = val; U.riskRun = null; return later(); }
+  if (!canEdit()) return;
+  if (f.startsWith('row.')){
+    const x = rowById(el.dataset.rid); if (!x) return;
+    const k = f.slice(4);
+    x.r[k] = (k==='inc'||k==='incB'||k==='incR') ? val : k==='amt' ? num(val) : (val || null);
+  } else if (f === 'fund.beta'){ fundById(el.dataset.fid).beta = num(val); }
+  else if (f === 'fund.ac'){ fundById(el.dataset.fid).ac = val || null; }
+  else if (f === 'flow'){
+    const v = num(val) ?? 0, model = el.dataset.model;
+    let fund = el.dataset.fid ? fundById(el.dataset.fid) : fundBySid(el.dataset.sid);
+    if (!fund){ if (!v) return; fund = ensureFund(el.dataset.sid); }
+    const sum = sumIn(fund, model);
+    if (fund.rows.length === 0){ if (v) fund.rows.push(newRow(model, v)); }
+    else if (fund.rows.length === 1){ fund.rows[0].amt = v; }
+    else { const d = +(v - sum).toFixed(6); if (d) { fund.rows.push(newRow(model, d, {adj:true})); toast('Added an adjustment row of ' + sgn(d) + ' $M with no dates (PO #1). Cash Forecast now needs its dates and type.'); } }
+  } else if (f.startsWith('risk.')){
+    const k = f.slice(5);
+    const fund = el.dataset.fid ? fundById(el.dataset.fid) : ensureFund(el.dataset.sid);
+    fund.risk = fund.risk || {};
+    fund.risk[k] = k==='te' ? num(val) : k==='short' ? (val===''?null:val==='Yes') : (val || null);
+  }
+  markDirty(); later();
+}
+
+function act(a, d, e, value){
+  const M = U.modal;
+  switch (a){
+    case 'view': U.modal = null; setView(d.v); return render();
+    case 'goView': U.modal = null; setView(d.v); return render();
+    case 'goCash': U.modal = null; setView('cash'); return render();
+    case 'pick': return trySwitch(value || null);
+    case 'theme': document.documentElement.dataset.theme = document.documentElement.dataset.theme==='dark'?'light':'dark'; return;
+    case 'reset': U.modal = {type:'reset'}; return render();
+    case 'doReset': try{ localStorage.removeItem(KEY); }catch(e){} S = sample(); U.modal = null; openScenario('sc1'); U.view='cash'; toast('Sample data restored.'); return render();
+    case 'close': U.modal = M && M.back ? M.back : null; return render();
+    case 'ovclick': if (e.target.classList.contains('ov')){ U.modal = M && M.back ? M.back : null; render(); } return;
+    case 'rules': U.modal = {type:'rules'}; return render();
+    case 'setRule': S.rules[d.key] = d.val; persist(); U.cashRun = null; U.riskRun = null; return render();
+    case 'rulesDefault': S.rules = sample().rules; persist(); return render();
+    case 'simV1': {
+      const st = stored(U.scenId); st.rev += 1; st.edited = today();
+      const f = st.funds[0] || (st.funds.push({id:nid('f'),solovisId:'S105',beta:null,ac:null,risk:{},rows:[]}), st.funds[0]);
+      f.rows.push({id:nid('r'), amt:2.5, settle:'2027-05-14', eff:'2027-05-14', type:'Trade Order', inc:true, origin:'cash'});
+      persist(); U.modal = null; toast('v1 saved "' + st.name + '" (now revision ' + st.rev + '). Edit something here and press Save.'); return render();
+    }
+    case 'save': return saveWork();
+    case 'discard': openScenario(U.scenId); toast('Changes discarded.'); return render();
+    case 'unsavedSave': { const nx = M.next, vw = M.view; U.modal = null; return saveWork(() => { openScenario(nx); if (vw) U.view = vw; render(); }); }
+    case 'unsavedDiscard': { const nx = M.next, vw = M.view; U.modal = null; openScenario(nx); if (vw) U.view = vw; return render(); }
+    case 'reloadConflict': openScenario(U.scenId); U.modal = null; toast('Reloaded with the other change. Redo your edits on top.'); return render();
+    case 'missing': U.modal = {type:'missing', kind:d.kind}; return render();
+    case 'leaveOut': {
+      const f = fundById(d.fid); if (!f) return;
+      if (d.kind === 'cash'){ const x = rowById(d.rid); if (x) x.r.inc = false; }
+      else f.rows.forEach(r => { r[d.kind==='beta'?'incB':'incR'] = false; });
+      markDirty(); toast(fName(f) + ' is left out of ' + {cash:'Cash Forecast',beta:'Equity Beta',risk:'Risk'}[d.kind] + '. Tick its box in Cash Forecast to bring it back.'); return render();
+    }
+    case 'compare': U.modal = {type:'compare'}; return render();
+    case 'new': U.modal = {type:'new'}; render(); { const n = document.getElementById('nm'); if (n) n.focus(); } return;
+    case 'doNew': {
+      const name = document.getElementById('nm').value.trim(), shared = document.querySelector('input[name=vis]:checked').value==='shared', from = (document.querySelector('input[name=from]:checked')||{}).value;
+      if (!name){ M.err = 'Name is required.'; return render(); }
+      if (S.scenarios.some(s => s.owner===ME && s.name.toLowerCase()===name.toLowerCase())){ M.err = 'You already have a scenario with this name.'; M.name = name; return render(); }
+      const s = {id:nid('sc'), name, owner:ME, shared, rev:1, edited:today(), funds: from==='copy' ? clone(U.work.funds) : []};
+      S.scenarios.push(s); persist(); U.modal = null;
+      toast('Created "' + name + '".');
+      if (U.dirty && from!=='copy'){ U.modal = {type:'unsaved', next:s.id}; return render(); }
+      openScenario(s.id); return render();
+    }
+    case 'rename': U.modal = {type:'rename', id:d.id || U.scenId}; render(); { const n = document.getElementById('nm'); if (n) n.focus(); } return;
+    case 'doRename': {
+      const name = document.getElementById('nm').value.trim(), s = stored(M.id);
+      if (!name){ M.err = 'Name is required.'; return render(); }
+      if (S.scenarios.some(x => x.id!==s.id && x.owner===ME && x.name.toLowerCase()===name.toLowerCase())){ M.err = 'You already have a scenario with this name.'; return render(); }
+      s.name = name; s.rev += 1; if (U.work && U.work.id===s.id){ U.work.name = name; U.work.rev = s.rev; } persist(); U.modal = null; return render();
+    }
+    case 'share': {
+      const s = stored(d.id || U.scenId); s.shared = !s.shared; s.rev += 1;
+      if (U.work && U.work.id===s.id){ U.work.shared = s.shared; U.work.rev = s.rev; }
+      persist(); toast(s.shared ? '"' + s.name + '" is now shared with KS IMG. Others can open it read-only.' : '"' + s.name + '" is now private.'); return render();
+    }
+    case 'copy': {
+      const src = d.id ? (d.id===U.scenId && U.work ? U.work : stored(d.id)) : U.work;
+      if (mineCount() >= 10){ toast('You already own 10 scenarios. Delete one first.', true); return; }
+      let base = src.name.replace(/_\d+$/,''), i = 1; while (S.scenarios.some(s => s.owner===ME && s.name===base+'_'+i)) i++;
+      const s = {id:nid('sc'), name:base+'_'+i, owner:ME, shared:false, rev:1, edited:today(), funds:clone(src.funds)};
+      S.scenarios.push(s); persist();
+      if (U.dirty && src !== U.work){ U.modal = {type:'unsaved', next:s.id}; return render(); }
+      openScenario(s.id); toast('Copied to "' + s.name + '" (private, yours).'); return render();
+    }
+    case 'delete': U.modal = {type:'delete', id:d.id || U.scenId}; return render();
+    case 'doDelete': {
+      const id = M.id; S.scenarios = S.scenarios.filter(s => s.id !== id); persist(); U.modal = null;
+      if (U.scenId === id) openScenario(null); if (U.libSel === id) U.libSel = null; toast('Scenario deleted.'); return render();
+    }
+    case 'libSel': U.libSel = d.id; return render();
+    case 'openIn': return trySwitch(d.id, d.v);
+
+    case 'addflow': {
+      if (!U.work) return;
+      U.modal = {type:'addflow', model:d.model, presetAc:d.ac||'', vals:{q:'', pick:null, later:false, ac:d.ac||''}}; render();
+      const q = document.querySelector('[data-m="q"]'); if (q) q.focus(); return;
+    }
+    case 'pickSol': grabModal(); M.vals.pick = {sid:d.sid}; return render();
+    case 'pickNew': grabModal(); M.vals.pick = {name:M.vals.q.trim()}; return render();
+    case 'unpick': grabModal(); M.vals.pick = null; render(); { const q = document.querySelector('[data-m="q"]'); if (q) q.focus(); } return;
+    case 'toggleLater': grabModal(); M.vals.later = !M.vals.later; return render();
+    case 'doAddFlow': return doAddFlow();
+
+    case 'cloneRow': {
+      const x = rowById(d.rid), i = x.f.rows.indexOf(x.r);
+      x.f.rows.splice(i+1, 0, Object.assign(clone(x.r), {id:nid('r'), origin:'cash', adj:false}));
+      markDirty(); return render();
+    }
+    case 'removeRow': {
+      const x = rowById(d.rid);
+      if (x.f.rows.length === 1){ U.modal = {type:'removeLast', rid:d.rid}; return render(); }
+      x.f.rows = x.f.rows.filter(r => r.id !== d.rid); markDirty(); return render();
+    }
+    case 'doRemoveRow': { const x = rowById(M.rid); U.work.funds = U.work.funds.filter(f => f !== x.f); U.modal = null; markDirty(); return render(); }
+    case 'removeFund': {
+      const f = fundById(d.fid), cashRows = f.rows.filter(r => r.origin==='cash').length;
+      if (cashRows && S.rules.remove === 'block'){ toast(fName(f) + ' has ' + cashRows + ' row' + (cashRows>1?'s':'') + ' from Cash Forecast. Remove them there first (PO #4: block).', true); return; }
+      if (!f.rows.length){ U.work.funds = U.work.funds.filter(x => x !== f); markDirty(); if (instantRisk()) commitFund(f.id, 'Removing ' + fName(f)); return render(); }
+      U.modal = {type:'removeFund', fid:d.fid, back: M && M.type==='review' ? M : null}; return render();
+    }
+    case 'doRemoveFund': { const rf = fundById(M.fid); U.work.funds = U.work.funds.filter(f => f.id !== M.fid); U.modal = M.back || null; markDirty(); toast('Removed from the scenario for all three models.'); if (instantRisk()) commitFund(M.fid, 'Removing ' + fName(rf)); return render(); }
+    case 'cloneFund': {
+      const f = fundById(d.fid);
+      if (S.rules.clone === 'same'){
+        f.rows.push(...f.rows.map(r => Object.assign(clone(r), {id:nid('r')})));
+        toast('Copied ' + (f.rows.length/2) + ' flow row(s) onto the same fund (PO #6). Its flow doubled.');
+        if (instantRisk()){ markDirty(); commitFund(f.id, 'The clone'); return render(); }
+      } else {
+        const ri = {}; ['te','bms','short','alpha'].forEach(k => { const v = riskVal(f,k); if (v.v!=null && v.src!=='v1') ri[k] = clone(v.v); });
+        const nf = {id:nid('f'), solovisId:null, name:fName(f)+' (clone)', beta:fBeta(f), ac:fAC(f), risk:ri, rows:f.rows.map(r => Object.assign(clone(r), {id:nid('r')}))};
+        U.work.funds.push(nf);
+        toast('Cloned as a new typed fund "' + fName(f) + ' (clone)" with ' + f.rows.length + ' flow row(s). It is not linked to Solovis (PO #6).');
+        if (instantRisk()){ markDirty(); commitFund(nf.id, 'The clone'); return render(); }
+      }
+      markDirty(); return render();
+    }
+    case 'bench': {
+      const fund = d.fid ? fundById(d.fid) : null, book = d.sid ? cat(d.sid) : fBook(fund);
+      const rv = fund ? riskVal(fund,'bms') : riskValBook(book,'bms');
+      U.modal = {type:'bench', fid:d.fid||null, sid:d.sid||null, title: fund ? fName(fund) : book.name, src: rv.src, rows: clone(rv.v && rv.v.length ? rv.v : []), back: M && M.type==='review' ? M : null};
+      return render();
+    }
+    case 'bmAdd': grabBench(); M.rows.push({name:BENCH[0], coef:1, exp:1}); return render();
+    case 'bmDel': grabBench(); M.rows.splice(+d.i, 1); return render();
+    case 'bmSave': {
+      grabBench(); const fund = M.fid ? fundById(M.fid) : ensureFund(M.sid); fund.risk = fund.risk || {};
+      fund.risk.bms = M.rows.length ? clone(M.rows) : null; U.modal = M.back || null; markDirty(); if (instantRisk()) commitFund(fund.id, 'The benchmark'); return render();
+    }
+    case 'draft': {
+      S.drafts[U.asOf] = {saved:today(), funds: U.work ? U.work.funds.length : 0}; persist();
+      toast('Risk draft saved for ' + usDate(U.asOf) + ' ("My Scenario", KS-1207). This does not change the shared scenario' + (U.dirty?' — your scenario edits are still unsaved.':'.'));
+      return render();
+    }
+    case 'runRisk': {
+      const list = readiness(U.work).risk.filter(x => x.f.rows.some(r => incIn(r,'risk') && inRun(r)));
+      if (list.length){ U.modal = {type:'runHeld', list}; return render(); }
+      return doRun([]);
+    }
+    case 'runLeaveOut': { const ids = M.list.map(x => x.f.id), names = M.list.map(x => x.text); U.modal = null; return doRun(ids, names); }
+    case 'review': U.modal = {type:'review', model:d.model, filter:'all'}; return render();
+    case 'revFilter': M.filter = d.k; return render();
+    case 'revUndo': {
+      const st = stored(U.scenId); if (!st) return;
+      const sf = st.funds.find(x => x.id === d.fid), i = U.work.funds.findIndex(x => x.id === d.fid);
+      const name = sf ? fName(sf) : (i >= 0 ? fName(U.work.funds[i]) : '');
+      if (sf){ if (i >= 0) U.work.funds[i] = clone(sf); else U.work.funds.splice(Math.min(st.funds.indexOf(sf), U.work.funds.length), 0, clone(sf)); }
+      else if (i >= 0) U.work.funds.splice(i, 1);
+      U.dirty = JSON.stringify(U.work.funds) !== JSON.stringify(st.funds); U.cashRun = null; U.riskRun = null;
+      toast(sf ? name + ' is back to its saved version (revision ' + st.rev + ') in all three models.' : name + ' was not saved yet, so it is taken out of the scenario.');
+      return render();
+    }
+    case 'revGo': {
+      U.modal = null; render();
+      const tr = document.querySelector('.main tr[data-fid="' + CSS.escape(d.fid) + '"]');
+      if (tr){ tr.scrollIntoView({block:'center'}); tr.classList.add('flash'); setTimeout(() => tr.classList.remove('flash'), 1900); }
+      return;
+    }
+    case 'calcCash': U.cashRun = true; return render();
+  }
+}
+function doRun(skip, names){
+  const r = computeRisk(skip);
+  let defaults = 0;
+  if (S.rules.riskDefaults==='v1' && U.work) U.work.funds.forEach(f => { if (!skip.includes(f.id) && ['te','alpha'].some(k => riskVal(f,k).src==='v1') && f.rows.some(x=>incIn(x,'risk'))) defaults++; });
+  U.riskRun = Object.assign(r, {left:names||[], defaults}); render();
+}
+function doAddFlow(){
+  grabModal();
+  const m = U.modal, v = m.vals, model = m.model, w = U.work;
+  const num = x => x==='' || x==null ? null : parseFloat(x);
+  const fail = msg => { m.err = msg; render(); };
+  if (!v.pick) return fail('Choose a Solovis fund or use a new name.');
+  if (v.pick.name !== undefined && !v.pick.name) return fail('Type a fund name.');
+  const amt = num(v.amt); if (amt==null || isNaN(amt) || amt===0) return fail('Enter a non-zero amount in $ millions.');
+  if (S.rules.rowCap==='10' && rowCount(w) >= 10) return fail('This scenario already has 10 flow rows (PO #5).');
+  const c = v.pick.sid ? cat(v.pick.sid) : null;
+  let f = c ? fundBySid(c.id) : w.funds.find(x => !x.solovisId && x.name.toLowerCase() === v.pick.name.toLowerCase());
+  const isNew = !f;
+  const tmp = f || {id:nid('f'), solovisId:c?c.id:null, name:c?undefined:v.pick.name, beta:null, ac:null, risk:{}, rows:[]};
+  const riskKnown = ['te','bms','short','alpha'].every(k => riskVal(tmp,k).src==='book' || riskVal(tmp,k).src==='scenario');
+  const v1 = S.rules.riskDefaults==='v1';
+  // the opening model's own fields are required
+  if (model==='cash' || (model==='risk' && S.rules.noDate==='ask')) { if (!v.settle) return fail('Settlement date is required here.'); }
+  if (model==='cash'){ if (!v.eff) return fail('Effective date is required in Cash Forecast.'); if (!v.type) return fail('Transaction type is required in Cash Forecast.'); }
+  if (model==='equity'){
+    if (!c && !fAC(tmp) && !v.ac) return fail('Asset class is required in Equity Beta.');
+    if (!c && tmp.beta==null && num(v.beta)==null) return fail('Beta is required for a name that is not in Solovis.');
+  }
+  if (model==='risk' && !riskKnown && !v1){
+    if (num(v.te)==null) return fail('Tracking error is required for a fund that is not on the risk book.');
+    if (!v.bm) return fail('Pick a benchmark.');
+    if (!v.short) return fail('Choose short Yes or No.');
+    if (!v.alpha) return fail('Choose alpha correlation.');
+  }
+  // write only what was entered; everything else stays Needed (null)
+  if (!c){ if (num(v.beta)!=null && tmp.beta==null) tmp.beta = num(v.beta); if (v.ac && !tmp.ac) tmp.ac = v.ac; }
+  if (!riskKnown){
+    tmp.risk = tmp.risk || {};
+    if (num(v.te)!=null) tmp.risk.te = num(v.te);
+    if (v.bm) tmp.risk.bms = [{name:v.bm, coef:1, exp:1}];
+    if (v.short) tmp.risk.short = v.short==='Yes';
+    if (v.alpha) tmp.risk.alpha = v.alpha;
+  }
+  tmp.rows.push(newRow(model, amt, {settle:v.settle||null, eff:v.eff||null, type:v.type||null}));
+  if (isNew) w.funds.push(tmp);
+  U.modal = null; markDirty();
+  const r = readiness(w), notes = [];
+  if (r.cash.some(x => x.f===tmp)) notes.push('Cash Forecast still needs its dates/type');
+  if (r.beta.some(x => x.f===tmp)) notes.push('Equity Beta needs ' + r.beta.find(x=>x.f===tmp).miss.join(' and '));
+  if (r.risk.some(x => x.f===tmp)) notes.push('Risk needs its inputs');
+  toast('Added ' + sgn(amt) + ' $M to ' + fName(tmp) + (isNew?'':' (now ' + tmp.rows.length + ' rows)') + '. ' + (notes.length ? notes.join('; ') + '.' : 'Ready in all three models.'));
+  if (model === 'risk' && instantRisk()) commitFund(tmp.id, 'The new flow');
+  render();
+}
+
+/* ============ events ============ */
+let toastT = null;
+function toast(msg, bad){
+  const el = document.getElementById('toast');
+  el.innerHTML = `<div class="toast ${bad?'bad':''}">${esc(msg)}</div>`;
+  clearTimeout(toastT); toastT = setTimeout(() => el.innerHTML = '', bad ? 5200 : 4200);
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  if (el.dataset.act === 'ovclick' && e.target !== el) return;
+  if (el.tagName === 'INPUT' && el.type === 'radio') { act(el.dataset.act, el.dataset, e); return; }
+  e.preventDefault(); act(el.dataset.act, el.dataset, e);
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.f) return onField(el);
+  if (el.dataset.chg) return act(el.dataset.chg, el.dataset, e, el.value);
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.m === 'q' && U.modal){ U.modal.vals.q = el.value; const s = document.getElementById('sugg'); if (s) s.innerHTML = suggHtml(); }
+  if (el.dataset.lq){ U.libQ = el.value; render(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && U.modal){ U.modal = U.modal.back || null; render(); }
+  if (e.key === 'Enter' && U.modal && U.modal.type==='addflow' && e.target.dataset.m==='q'){ const first = document.querySelector('#sugg .sg[data-act]'); if (first){ e.preventDefault(); first.click(); } }
+  if (e.key === 'Enter' && e.target.classList.contains('in') && e.target.dataset.f){ e.target.blur(); }
+});
+window.addEventListener('beforeunload', e => { if (U.dirty){ e.preventDefault(); e.returnValue = ''; } });
+openScenario(stored('sc1') ? 'sc1' : (S.scenarios[0] ? S.scenarios[0].id : null));
+render();
+</script>
+</body>
+</html>
