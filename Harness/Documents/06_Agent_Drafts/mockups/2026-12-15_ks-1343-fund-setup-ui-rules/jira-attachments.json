@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-15",
+  "status": "11 PNGs attached and read back by API; sizes match local files",
+  "noMockup": {
+    "KS-1344": "FT-0 test data",
+    "KS-1345": "FT-1 inventory, see result doc",
+    "KS-1350": "FT-6 not started"
+  },
+  "issues": [
+    {
+      "key": "KS-1343",
+      "attachmentId": "15988",
+      "name": "KS-1343_overview_ui-rule-status.png",
+      "bytes": 248305
+    },
+    {
+      "key": "KS-1346",
+      "attachmentId": "15989",
+      "name": "KS-1346_FT-2_required-by-stage.png",
+      "bytes": 442531
+    },
+    {
+      "key": "KS-1347",
+      "attachmentId": "15990",
+      "name": "KS-1347_FT-3_conditional-rules.png",
+      "bytes": 284460
+    },
+    {
+      "key": "KS-1348",
+      "attachmentId": "15991",
+      "name": "KS-1348_FT-4_decline-popup-vs-inline.png",
+      "bytes": 279876
+    },
+    {
+      "key": "KS-1349",
+      "attachmentId": "15992",
+      "name": "KS-1349_FT-5_locks-memo-rfa.png",
+      "bytes": 281083
+    },
+    {
+      "key": "KS-1351",
+      "attachmentId": "15993",
+      "name": "KS-1351_FT-U1_hurdle-status-no.png",
+      "bytes": 264249
+    },
+    {
+      "key": "KS-1352",
+      "attachmentId": "15994",
+      "name": "KS-1352_FT-U2_hurdle-benchmarks.png",
+      "bytes": 252708
+    },
+    {
+      "key": "KS-1353",
+      "attachmentId": "15995",
+      "name": "KS-1353_FT-U3_catch-up.png",
+      "bytes": 192556
+    },
+    {
+      "key": "KS-1354",
+      "attachmentId": "15996",
+      "name": "KS-1354_FT-U4_lockup.png",
+      "bytes": 199374
+    },
+    {
+      "key": "KS-1355",
+      "attachmentId": "15997",
+      "name": "KS-1355_FT-U5_drawdown-step-up.png",
+      "bytes": 259118
+    },
+    {
+      "key": "KS-1356",
+      "attachmentId": "15998",
+      "name": "KS-1356_FT-U6_lowest-level-lock.png",
+      "bytes": 205199
+    },
+    {
+      "key": "KS-1343",
+      "attachmentId": "15999",
+      "name": "Fund_Setup_UI_Rules_v1_vs_v2lab_2026-12-15.md",
+      "bytes": 8697
+    }
+  ]
+}

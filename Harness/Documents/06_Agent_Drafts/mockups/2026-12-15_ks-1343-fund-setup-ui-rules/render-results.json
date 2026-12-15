@@ -1,0 +1,90 @@
+[
+  {
+    "name": "KS-1343_overview_ui-rule-status.png",
+    "title": "KS-1343 Overview — Fund Setup tab UI rules: where v2 stands",
+    "width": 1120,
+    "height": 942,
+    "overflow": [],
+    "bytes": 248305
+  },
+  {
+    "name": "KS-1346_FT-2_required-by-stage.png",
+    "title": "KS-1346 FT-2 — Required fields by stage, v1 baseline and v2 extras",
+    "width": 1120,
+    "height": 1317,
+    "overflow": [],
+    "bytes": 442531
+  },
+  {
+    "name": "KS-1347_FT-3_conditional-rules.png",
+    "title": "KS-1347 FT-3 — Conditional fields: v1 rule vs v2 lab",
+    "width": 1120,
+    "height": 1021,
+    "overflow": [],
+    "bytes": 284460
+  },
+  {
+    "name": "KS-1348_FT-4_decline-popup-vs-inline.png",
+    "title": "KS-1348 FT-4 — Back Burner and Turned Down: popup in v1, inline fields in v2",
+    "width": 1120,
+    "height": 1140,
+    "overflow": [],
+    "bytes": 279876
+  },
+  {
+    "name": "KS-1349_FT-5_locks-memo-rfa.png",
+    "title": "KS-1349 FT-5 — Field locks at Memo and RFA, v1 vs v2",
+    "width": 1120,
+    "height": 903,
+    "overflow": [],
+    "bytes": 281083
+  },
+  {
+    "name": "KS-1351_FT-U1_hurdle-status-no.png",
+    "title": "KS-1351 FT-U1 — Hurdle Status = No still requires the hurdle fields",
+    "width": 1120,
+    "height": 1087,
+    "overflow": [],
+    "bytes": 264249
+  },
+  {
+    "name": "KS-1352_FT-U2_hurdle-benchmarks.png",
+    "title": "KS-1352 FT-U2 — Relative hurdle has no Hurdle Benchmarks table",
+    "width": 1120,
+    "height": 1049,
+    "overflow": [],
+    "bytes": 252708
+  },
+  {
+    "name": "KS-1353_FT-U3_catch-up.png",
+    "title": "KS-1353 FT-U3 — Catch Up %-age stays required when Catch Up is No",
+    "width": 1120,
+    "height": 900,
+    "overflow": [],
+    "bytes": 192556
+  },
+  {
+    "name": "KS-1354_FT-U4_lockup.png",
+    "title": "KS-1354 FT-U4 — Lockup type does not control Lockup length and Soft fee",
+    "width": 1120,
+    "height": 1077,
+    "overflow": [],
+    "bytes": 199374
+  },
+  {
+    "name": "KS-1355_FT-U5_drawdown-step-up.png",
+    "title": "KS-1355 FT-U5 — Drawdown: Step Up/Down and Stepup Carry do not control their fields",
+    "width": 1120,
+    "height": 1283,
+    "overflow": [],
+    "bytes": 259118
+  },
+  {
+    "name": "KS-1356_FT-U6_lowest-level-lock.png",
+    "title": "KS-1356 FT-U6 — Lowest Level Sub-Asset Class stays editable at Memo and RFA",
+    "width": 1120,
+    "height": 900,
+    "overflow": [],
+    "bytes": 205199
+  }
+]
