@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>KS-1364 FT-PV1 — Private Fund Setup tab has no Fund List or Pipeline Link</title><link rel="stylesheet" href="mockup.css">
+<style>
+.crumbbar{padding:10px 18px 0;font-size:12px;color:var(--muted)}
+.tb{grid-column:1/-1;display:flex;align-items:flex-end;gap:10px}
+.tb .ff{flex:1}
+.pl{border:1px solid #bdc7d5;border-radius:6px;padding:8px 12px;font-size:13px;background:#fff;color:var(--blue);font-weight:600;white-space:nowrap;outline:2px solid var(--green);outline-offset:1px;display:flex;align-items:center;gap:4px}
+.list{border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:13px;background:#fff;box-shadow:0 6px 18px rgba(15,30,46,.12)}
+.list div{padding:9px 12px;border-bottom:1px solid #e4e9f0;display:flex;justify-content:space-between;gap:8px}
+.list div:last-child{border-bottom:0}
+.list .on{background:#eaf1ff;color:var(--blue);font-weight:600}
+.list .ph{color:var(--muted);font-style:italic}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;padding:16px 18px;align-items:start}
+.step{font-size:12px;color:var(--muted)}
+.step b{display:block;color:var(--ink);font-size:13px;margin-bottom:6px}
+</style></head><body><div class="sheet">
+<div class="banner"><span><b>MOCKUP</b> &nbsp; KS-1364 · FT-PV1 · epic KS-1343</span><span>16 Dec 2026 · Light theme · Private Fund → Fund Setup tab</span></div>
+<main class="main"><h1>Private Fund Setup tab has no Fund List or Pipeline Link</h1><p class="intro">Coalesce Capital, 3 funds, open on Coalesce Fund II (fund 361744384, saved at Pre-One Pager). Shamrock Capital Advisors (4 funds, fund 296) shows the same gap. Only the top of the General section is drawn.</p><div class="meta">Observed 16 Dec 2026, no Save: v2 lab <code>aloha-v2.lab.gend.vn</code> <code>main-MBPUWBZ7.js</code> · v1 sandbox <code>workbench-app.lab.gend.vn</code> <code>main.510a0b84dfbed95a.js</code> · v1 rule: KS-670</div>
+
+<div class="grid">
+<section class="panel"><div class="cap bad">Current v2 lab</div><div class="crumbbar">Private Funds / Coalesce Capital / Fund Setup</div><div class="form">
+<div class="missing"><span class="pin">1</span> No Fund List dropdown &nbsp;·&nbsp; <span class="pin">2</span> No Pipeline Link</div>
+<div class="sh">General</div>
+<div class="ff"><label>Fund Manager<i>*</i></label><div class="ctl sel"><span>Coalesce Capital</span></div></div>
+<div class="ff"><label>Business Address</label><div class="ctl"><span></span></div></div>
+<div class="ff"><label>Primary Contact<i>*</i></label><div class="ctl sel"><span>Select</span></div></div>
+<div class="ff"><label>Primary Contact Email</label><div class="ctl"><span></span></div></div>
+<div class="ff wide"><label>Fund Name<i>*</i></label><div class="ctl"><span>Coalesce Fund II</span></div></div>
+<div class="ff wide small">To open another Coalesce fund, the user has to leave the tab and pick it from the manager's fund list.</div>
+</div></section>
+
+<section class="panel"><div class="cap good">Expected (v1 rule, KS-670)</div><div class="crumbbar">Private Funds / Coalesce Capital / Fund Setup</div><div class="form">
+<div class="tb"><div class="ff good"><label><span class="pin">1</span>Fund List</label><div class="ctl sel"><span>Coalesce Fund II</span></div></div><div class="pl"><span class="pin">2</span>Pipeline Link</div></div>
+<div class="sh">General</div>
+<div class="ff"><label>Fund Manager<i>*</i></label><div class="ctl sel"><span>Coalesce Capital</span></div></div>
+<div class="ff"><label>Business Address</label><div class="ctl"><span></span></div></div>
+<div class="ff"><label>Primary Contact<i>*</i></label><div class="ctl sel"><span>Select</span></div></div>
+<div class="ff"><label>Primary Contact Email</label><div class="ctl"><span></span></div></div>
+<div class="ff wide good"><label><span class="pin">3</span>Fund Name<i>*</i></label><div class="ctl"><span>Coalesce Fund II</span></div></div>
+</div></section>
+</div>
+
+<section class="panel spaced"><div class="cap good">Expected (v1 rule) · switching fund</div><div class="flow">
+<div class="step"><b>1 · Open Fund List</b><div class="list"><div class="on"><span>Coalesce Fund II</span><span>✓</span></div><div class="ph"><span>Other Coalesce Capital fund</span></div><div class="ph"><span>Other Coalesce Capital fund</span></div></div></div>
+<div class="step"><b>2 · Pick another fund</b>The tab reloads that fund's setup: its stage, fields, required marks and locks. Unsaved changes on the current fund need the usual leave-page warning.</div>
+<div class="step"><b>3 · Fund Name follows</b><div class="ff"><label>Fund Name<i>*</i></label><div class="ctl"><span>(name of the picked fund)</span></div></div><p>Save and push stay per fund.</p></div>
+</div></section>
+
+<div class="notes"><h3>Acceptance callouts</h3><ul>
+<li><span class="pin">1</span> Fund List above the form lists every fund of the manager and defaults to the fund that is open.</li>
+<li>Picking a fund loads that fund's setup on the same tab.</li>
+<li><span class="pin">2</span> Pipeline Link shown beside it, enabled or disabled as in v1 (v1 disables it on GSP 6.0, fund 382220288).</li>
+<li><span class="pin">3</span> Fund Name shows the picked fund's name.</li>
+</ul></div>
+<p class="footer">Fund names other than Coalesce Fund II are placeholders, not data. Business Address and contact values are left blank on purpose. Red outline or dashed box = differs from v1. Green outline = expected. Field order and styling are illustrative, not a layout spec.</p></main></div></body></html>

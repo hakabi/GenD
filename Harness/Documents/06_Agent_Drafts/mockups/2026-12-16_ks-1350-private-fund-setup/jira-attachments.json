@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-16",
+  "status": "1 PNG attached and read back by API; size matches local file",
+  "issues": [
+    {"key": "KS-1364", "attachmentId": "16017", "name": "KS-1364_FT-PV1_fund-list.png", "bytes": 332338}
+  ]
+}
