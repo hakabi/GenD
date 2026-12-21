@@ -106,7 +106,7 @@
    - Accept the control-type list (FT-1).
    - Popup or inline for Back Burner / Turned Down (UI-7).
    - The CASH default row (KS-1326).
-4. **KS-1346:** its acceptance checkboxes show as plain `\[ \]` text. Resend them as ADF taskList items.
+4. **KS-1346:** acceptance checkboxes fixed 2026-12-21 (resent as ADF taskList items).
 
 ---
 
