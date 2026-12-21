@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-21",
+  "status": "1 PNG attached and read back by API; size matches local file; referenced in comment 21969",
+  "issues": [
+    {"key": "KS-1343", "attachmentId": "16036", "name": "KS-1343_PO-decisions_fund-setup.png", "bytes": 407397, "comment": "21969"}
+  ]
+}

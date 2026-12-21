@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>KS-1343 — Three PO decisions on the Fund Setup tab</title><link rel="stylesheet" href="mockup.css">
+<style>
+.q{margin-top:20px}
+.q h2{display:flex;align-items:center;gap:6px;font-size:17px;margin:0 0 10px}
+.ct td,.ct th{padding:9px 12px;vertical-align:middle}
+.ct td:first-child{font-weight:600}
+.mini{display:flex;align-items:center;gap:8px;font-size:13px}
+.box{width:16px;height:16px;border:1.5px solid #7d8ca0;border-radius:3px;background:#fff;flex:none}
+.box.on{background:var(--blue);border-color:var(--blue);position:relative}.box.on:after{content:"\2713";color:#fff;font-size:12px;position:absolute;left:2px;top:-2px}
+.mctl{border:1px solid #bdc7d5;border-radius:6px;background:#fff;padding:5px 9px;font-size:12.5px;min-width:120px;display:flex;justify-content:space-between;gap:8px}
+.mctl.sel:after{content:"\25BE";color:var(--muted)}
+.mctl.ac{border-color:var(--blue)}.mctl.ac:after{content:"\1F50D";font-size:11px}
+.mctl.ta{min-height:46px;align-items:flex-start;min-width:200px}
+.tree{font-size:12px;line-height:1.55;color:var(--ink)}.tree div{white-space:nowrap}.tree .l1{padding-left:14px}.tree .l2{padding-left:28px}.tree .l3{padding-left:42px;color:var(--blue);font-weight:600}
+.flat{font-size:12px;line-height:1.55;border:1px solid #bdc7d5;border-radius:6px;padding:4px 9px;background:#fff;min-width:170px}.flat .cur{color:var(--blue);font-weight:600}
+.decide{margin-top:10px;display:flex;gap:10px;align-items:stretch}
+.decide .ask{flex:1;border-left:4px solid var(--note);padding:10px 14px;background:#fff7e5;border-radius:5px;font-size:13px;color:#69420b}
+.decide .ask b{color:#3d2606}
+.choice{display:flex;gap:8px;margin-top:6px}.choice span{border:1px solid #e3b65a;background:#fff;border-radius:5px;padding:3px 9px;font-size:12px;color:#5c3b07}
+.bmt td,.bmt th{padding:8px 11px}
+.empty{padding:22px;text-align:center;color:var(--muted);font-style:italic;font-size:13px}
+.tot{display:flex;justify-content:flex-end;padding:8px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:#fafbfc}
+.modalwrap{min-height:300px}
+</style></head><body><div class="sheet">
+<div class="banner"><span><b>MOCKUP</b> &nbsp; KS-1343 · PO decisions · comment 21969</span><span>21 Dec 2026 · Light theme · Public Fund → Fund Setup tab</span></div>
+<main class="main"><h1>Three PO decisions on the Fund Setup tab</h1><p class="intro">What v1 and v2 show today for each open question in the comment. Nothing here is a bug yet: each item waits on a PO choice. Changes were made in the form only; nothing was saved.</p><div class="meta">Observed 21 Dec 2026: v2 lab <code>aloha-v2.lab.gend.vn</code> <code>main-ADNQMMBG.js</code> · v1 sandbox <code>workbench-app.lab.gend.vn</code> <code>main.510a0b84dfbed95a.js</code> · funds Elequin 386570240 (One Pager), Carronade 176328192 (RFA)</div>
+
+<section class="q"><h2><span class="pin">1</span>Control types (KS-1345 FT-1)</h2>
+<div class="panel"><table class="ct"><thead><tr><th style="width:24%">Field</th><th style="width:38%">v1 sandbox</th><th style="width:38%">v2 lab</th></tr></thead><tbody>
+<tr><td>High Water Mark</td><td><div class="mini"><span class="box on"></span>checkbox</div></td><td><div class="mini"><span class="mctl sel"><span>Yes</span></span>No / Yes select</div></td></tr>
+<tr><td>Hurdle Status</td><td><div class="mini"><span class="box"></span>checkbox</div></td><td><div class="mini"><span class="mctl sel"><span>No</span></span>No / Yes select</div></td></tr>
+<tr><td>Fields with type-ahead on v1</td><td><div class="mini"><span class="mctl ac"><span>Type to search…</span></span>autocomplete</div></td><td><div class="mini"><span class="mctl sel"><span>Select…</span></span>plain select</div></td></tr>
+<tr><td>Lowest Level Sub-Asset Class</td><td><div class="tree"><div>▾ PE</div><div class="l1">▾ Buyout and Growth Equity</div><div class="l2">▾ Growth Equity</div><div class="l3">US Growth Equity</div></div></td><td><div class="flat"><div>Natural Resources</div><div>US Buyout</div><div class="cur">US Growth Equity</div><div>… 25 classes, flat</div></div></td></tr>
+<tr><td>Reason for Decline</td><td><div class="mini"><span class="mctl ta"><span>Multi-line text…</span></span>textarea</div></td><td><div class="mini"><span class="mctl" style="min-width:200px"><span>Single line…</span></span>input</div></td></tr>
+</tbody></table></div>
+<div class="decide"><div class="ask"><b>Decide:</b> accept all as the v2 design, or name the rows that must match v1.<div class="choice"><span>A · Accept all</span><span>B · Match v1 for: …</span></div></div></div>
+</section>
+
+<section class="q"><h2><span class="pin">2</span>Back Burner / Turned Down from One Pager (KS-1348 FT-4, UI-7)</h2>
+<div class="grid">
+<section class="panel"><div class="cap">v1 sandbox · popup on stage change</div>
+<div class="modalwrap"><div class="ghost" style="width:70%"></div><div class="ghost" style="width:55%"></div><div class="ghost" style="width:62%"></div><div class="ghost" style="width:48%"></div><div class="ghost" style="width:66%"></div><div class="ghost" style="width:40%"></div><div class="ghost" style="width:58%"></div><div class="ghost" style="width:50%"></div>
+<div class="modal"><div class="form one" style="padding:0">
+<div class="ff"><label>Killed By<i>*</i></label><div class="ctl sel"><span>One-Pager Team Vote</span></div></div>
+<div class="ff"><label>Reason for Decline<i>*</i></label><div class="ctl area"><span></span></div></div>
+</div><div class="btns"><span class="btn">Cancel</span><span class="btn p">Apply</span></div></div></div>
+</section>
+<section class="panel"><div class="cap">v2 lab · inline in the form</div><div class="form">
+<div class="ff wide"><label>Fund Pipeline Status<i>*</i></label><div class="ctl sel"><span>Back Burner</span></div></div>
+<div class="ff wide"><label>Killed By<i>*</i></label><div class="ctl sel"><span>One-Pager Team Vote</span></div></div>
+<div class="ff wide"><label>Reason for Decline<i>*</i></label><div class="ctl"><span></span></div></div>
+<div class="ff wide small">Same three Killed By options as v1; the two "Deal Team" options come in the opposite order. From Pre-One Pager neither app asks for these fields.</div>
+</div></section>
+</div>
+<div class="decide"><div class="ask"><b>Decide:</b> how should Killed By and Reason for Decline be asked for?<div class="choice"><span>A · Popup, as v1</span><span>B · Inline, as v2 today</span></div></div></div>
+</section>
+
+<section class="q"><h2><span class="pin">3</span>Custom Risk Benchmark default CASH row (KS-1326)</h2>
+<div class="grid">
+<section class="panel"><div class="cap">v1 sandbox · Elequin</div>
+<table class="bmt"><thead><tr><th>Name</th><th>Index</th><th class="num">Beta</th><th class="num">Weight</th></tr></thead><tbody>
+<tr><td>CASH</td><td><code>SBMMTB3 Index.USD</code></td><td class="num">1</td><td class="num">100%</td></tr>
+</tbody></table><div class="tot">Total exposure 100%</div></section>
+<section class="panel"><div class="cap">v2 lab · Elequin</div>
+<table class="bmt"><thead><tr><th>Name</th><th>Index</th><th class="num">Beta</th><th class="num">Weight</th></tr></thead></table>
+<div class="empty">No rows</div><div class="tot">Total exposure 0.0%</div></section>
+</div>
+<div class="decide"><div class="ask"><b>Decide:</b> is the Public Fund in KS-1326's scope (v1 default values on shared forms)?<div class="choice"><span>A · Yes: the fix is not on this build yet</span><span>B · No: Public starts empty</span></div></div></div>
+</section>
+
+<p class="footer">Values and options are as read on 21 Dec 2026. Column headers, the v1 tree branch and the popup layout are illustrative, not a layout spec. KS-1326 is a Task in Internal Testing (Ly Nguyen); the same empty table was found on the Private Fund (PV-6). Tracking Error (KS-1408) is a bug, not a PO decision, and is not drawn here.</p></main></div></body></html>
