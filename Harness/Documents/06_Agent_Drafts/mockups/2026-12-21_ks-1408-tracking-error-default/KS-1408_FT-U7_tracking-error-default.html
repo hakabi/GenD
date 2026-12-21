@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>KS-1408 FT-U7 — Tracking Error not filled in from Sub Asset Class (KS-743)</title><link rel="stylesheet" href="mockup.css">
+<style>
+.rt td,.rt th{padding:8px 12px}
+.rt .hit{background:#eef7f4;font-weight:600}
+.rt .other td{color:var(--muted);font-style:italic}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:17px}
+.split .panel .inside{padding:14px 16px}
+</style></head><body><div class="sheet">
+<div class="banner"><span><b>MOCKUP</b> &nbsp; KS-1408 · FT-U7 · epic KS-1343</span><span>21 Dec 2026 · Light theme · Public Fund → Fund Setup tab</span></div>
+<main class="main"><h1>Tracking Error not filled in from Sub Asset Class (KS-743)</h1><p class="intro">Elequin Capital, LP (fund 386570240, saved at One Pager). Lowest Level Sub-Asset Class changed to US Growth Equity in the form, not saved. Only the classification and risk fields are drawn.</p><div class="meta">Observed 21 Dec 2026, no Save: v2 lab <code>aloha-v2.lab.gend.vn</code> <code>main-ADNQMMBG.js</code> · v1 sandbox <code>workbench-app.lab.gend.vn</code> <code>main.510a0b84dfbed95a.js</code> · rule: KS-743</div>
+
+<div class="grid">
+<section class="panel"><div class="cap bad">Current v2 lab · One Pager</div><div class="form">
+<div class="sh">Classification</div>
+<div class="ff wide"><label>Lowest level sub-asset class<i>*</i></label><div class="ctl sel"><span>US Growth Equity</span></div></div>
+<div class="ff dis"><label>Asset class</label><div class="ctl"><span>PE</span></div></div>
+<div class="ff dis"><label>Sub asset class L1</label><div class="ctl"><span>Buyout and Growth Equity</span></div></div>
+<div class="ff dis wide"><label>Sub asset class L2</label><div class="ctl"><span>Growth Equity</span></div></div>
+<div class="sh">Custom Risk Benchmark &amp; Risk</div>
+<div class="ff bad wide"><label><span class="pin">1</span>Tracking Error<i>*</i></label><div class="ctl"><span></span></div></div>
+<div class="ff wide small">Blank, editable and required. Same for Natural Resources, FAD Real Estate, Hawaii Targeted Investment and the US venture capital and US buyout classes.</div>
+</div></section>
+
+<section class="panel"><div class="cap good">Expected (v1 rule, KS-743) · One Pager</div><div class="form">
+<div class="sh">Classification</div>
+<div class="ff wide"><label>Lowest level sub-asset class<i>*</i></label><div class="ctl sel"><span>US Growth Equity</span></div></div>
+<div class="ff dis"><label>Asset class</label><div class="ctl"><span>PE</span></div></div>
+<div class="ff dis"><label>Sub asset class L1</label><div class="ctl"><span>Buyout and Growth Equity</span></div></div>
+<div class="ff dis wide"><label>Sub asset class L2</label><div class="ctl"><span>Growth Equity</span></div></div>
+<div class="sh">Custom Risk Benchmark &amp; Risk</div>
+<div class="ff dis good wide"><label><span class="pin">1</span>Tracking Error</label><div class="ctl"><span>16</span></div></div>
+<div class="ff wide small"><span class="pin">2</span>Switch to Natural Resources in the form: Tracking Error changes to 14 at once, still locked. v1 does this today.</div>
+</div></section>
+</div>
+
+<div class="split">
+<section class="panel"><div class="cap good">Expected · Tracking Error by Sub Asset Class L2 (KS-743)</div>
+<table class="rt"><thead><tr><th>Sub Asset Class L2</th><th class="num">Tracking Error</th><th>Field state</th></tr></thead><tbody>
+<tr><td>US Venture Capital</td><td class="num">20%</td><td class="lock">locked, no *</td></tr>
+<tr><td>Non-US Venture Capital</td><td class="num">20%</td><td class="lock">locked, no *</td></tr>
+<tr><td>Emerging Markets Venture Capital</td><td class="num">20%</td><td class="lock">locked, no *</td></tr>
+<tr class="hit"><td>Natural Resources</td><td class="num">14%</td><td class="lock">locked, no * (seen on v1)</td></tr>
+<tr><td>Buyout</td><td class="num">14%</td><td class="lock">locked, no *</td></tr>
+<tr class="hit"><td>Growth Equity</td><td class="num">16%</td><td class="lock">locked, no * (seen on v1)</td></tr>
+<tr><td>FAD Real Estate</td><td class="num">12%</td><td class="lock">locked, no *</td></tr>
+<tr><td>Hawaii Targeted Investment</td><td class="num">16%</td><td class="lock">locked, no *</td></tr>
+<tr class="other"><td>Any other L2</td><td class="num">blank</td><td><span class="pin">3</span>user fills in; required from One Pager</td></tr>
+</tbody></table></section>
+
+<div class="notes" style="margin-top:0"><h3>Acceptance callouts</h3><ul>
+<li><span class="pin">1</span> An L2 in the table fills Tracking Error with its value and locks it, without <code>*</code>, as v1 does.</li>
+<li><span class="pin">2</span> Changing Lowest Level in the form updates Tracking Error straight away, without a Save.</li>
+<li><span class="pin">3</span> Any other L2 leaves Tracking Error editable for the user to fill in.</li>
+</ul></div>
+</div>
+
+<p class="footer">Values come from KS-743; the two highlighted rows were confirmed on v1 on 21 Dec 2026. Public Fund only: v1's Private tab locks Tracking Error at every stage (held for the PO). Red outline = differs from v1. Green outline = expected. Grey with lock = disabled. Field order and styling are illustrative, not a layout spec.</p></main></div></body></html>

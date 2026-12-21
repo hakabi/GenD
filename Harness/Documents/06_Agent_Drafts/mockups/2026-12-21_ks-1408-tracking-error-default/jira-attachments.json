@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-21",
+  "status": "1 PNG attached and read back by API; size matches local file",
+  "issues": [
+    {"key": "KS-1408", "attachmentId": "16035", "name": "KS-1408_FT-U7_tracking-error-default.png", "bytes": 358591}
+  ]
+}
