@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>
+doc-page:not(:defined){visibility:hidden}
+body{margin:0}
+a{color:#2f6fe0}a:hover{color:#2559b8}
+</style><script src="./doc-page.js"></script></helmet>
+<doc-page margin="0.8in">
+
+<div slot="header" style="display:flex;align-items:baseline;gap:10px;font:12px/1 'Segoe UI',Roboto,system-ui,sans-serif;color:#8b95a1;padding-bottom:8px;border-bottom:1px solid #e4e8ed">
+<span style="font-weight:600;color:#4b5563">Shared Scenarios — Functional &amp; Build Spec</span>
+<span style="margin-left:auto">Aloha · KS IMG · v2 · 8/13/2026</span>
+</div>
+<div slot="footer" style="font:11px/1 'Segoe UI',Roboto,system-ui,sans-serif;color:#8b95a1;padding-top:8px;border-top:1px solid #e4e8ed">Internal draft for development — supersedes Shared Scenarios v1</div>
+
+<div style="font-family:'Segoe UI',Roboto,system-ui,-apple-system,Helvetica,Arial,sans-serif;color:#1f2937;font-size:14.5px;line-height:1.62">
+
+<h1 style="font-size:27px;font-weight:700;line-height:1.2;margin:0 0 8px">Shared Scenarios across Cash Forecast, Equity Beta and the Risk Model</h1>
+<p style="font-size: 15px; color: #4b5563; margin: 0 0 22px; max-width: 64ch; width: 672px; height: 120px">Today a hypothetical only exists inside the model it was built in. We want one scenario that all three models can open — build it once, use it anywhere. This document explains how that should behave and what changes on each screen. Screen numbers refer to the interactive mockup <i>Aloha Shared Scenarios</i>.</p>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">Screen guide — what each tab in the mockup shows</h2>
+<p style="margin:0 0 10px">The mockup's top bar has ten tabs. This is what each one is, so the references below make sense without switching back and forth.</p>
+<ol style="margin:0 0 10px;padding-left:22px">
+<li style="margin-bottom:6px"><b>Scenario library</b> — the shared picker as it sits inside the Risk Model dashboard: the scenario dropdown, the full list split into <i>My scenarios</i> and <i>Shared with me</i>, and the readiness badges next to each one.</li>
+<li style="margin-bottom:6px"><b>Cash Forecast</b> — the existing Hypothetical Flows table, with the shared picker and badges added to its header and a banner when the loaded scenario is missing settlement/effective dates.</li>
+<li style="margin-bottom:6px"><b>Equity Beta</b> — the Test Scenario Input screen with the same picker and badges added, plus the <i>Unassigned</i> group for flows that arrived with no asset class.</li>
+<li style="margin-bottom:6px"><b>New scenario (Beta)</b> — the create-scenario dialog opened from Equity Beta: name, as-of date (read-only here), visibility, and the three ways to start a scenario.</li>
+<li style="margin-bottom:6px"><b>Risk + selector</b> — the Risk Model's Scenario Testing tab with the scenario field and badges next to As of Date, and scenario flows showing up on their fund rows inside the right asset-class group.</li>
+<li style="margin-bottom:6px"><b>New scenario (Risk)</b> — the same create-scenario dialog opened from Risk, where the readiness note is specific to what Risk holds.</li>
+<li style="margin-bottom:6px"><b>Completion popup</b> — the "fill missing inputs" window: one line on what was resolved automatically, then only the flows and fields still missing.</li>
+<li style="margin-bottom:6px"><b>Blocked run</b> — the same popup, forced open because Calculate Impact or Run was clicked while fields were still missing</li>
+<li style="margin-bottom:6px"><b>Scenarios page</b> — the standalone page reachable from all three models: the scenario list, a grid of flows against models, sharing, and version history.</li>
+<li style="margin-bottom:6px"><b>Picker in each model</b> — the same scenario picker shown side by side as it appears in Cash Forecast, Equity Beta and Risk, to check it's identical.</li>
+</ol>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">1 · The problem we're solving</h2>
+<p style="margin:0 0 12px">Each of the three models has its own screen for hypothetical flows and its own place to store them. A scenario built in Cash Forecast can't be opened in Risk, so the same trade gets typed in three times — and once it's typed three times, the three answers drift apart. Only Cash Forecast can save and share a scenario at all.</p>
+<p style="margin:0 0 12px">The reason this was never shared is that the models genuinely need different information from each other. The way around that is simple: <b>store everything any model might need in one place, and let each model check only the part it cares about.</b> A scenario doesn't have to be complete for all three models to be useful in one of them.</p>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">2 · What each model needs</h2>
+<p style="margin:0 0 10px">Every scenario is a list of flows. A flow is one line: a fund and an amount, plus whatever else the models need to do their maths. Not every model needs every field — this is who needs what, and where the value can come from.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 10px">
+<thead><tr>
+<th style="text-align:left;padding:8px 10px;border-bottom:1.5px solid #cfd6dd;font-weight:600">Field</th>
+<th style="text-align:center;padding:8px 10px;border-bottom:1.5px solid #cfd6dd;font-weight:600">Cash Forecast</th>
+<th style="text-align:center;padding:8px 10px;border-bottom:1.5px solid #cfd6dd;font-weight:600">Equity Beta</th>
+<th style="text-align:center;padding:8px 10px;border-bottom:1.5px solid #cfd6dd;font-weight:600">Risk Model</th>
+<th style="text-align:left;padding:8px 10px;border-bottom:1.5px solid #cfd6dd;font-weight:600">Where the value comes from</th>
+</tr></thead>
+<tbody>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Fund</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">user</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Amount ($M)</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">user</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Asset class</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">the fund record, otherwise typed in.&nbsp;</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Beta</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">the fund record, otherwise typed in</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Cash settlement date</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4"><b>only the user<br></b></td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Effective date</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4"><b>only the user</b> —&nbsp;</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Transaction type</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">the user; default as Trade Order</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Tracking error</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">the fund record, otherwise typed in</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Custom risk benchmark</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">the fund record, otherwise typed in</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Short account indicator</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">the fund record, otherwise typed in</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Alpha correlation</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">—</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4;text-align:center">required</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">the fund record, otherwise typed in</td></tr>
+</tbody></table>
+
+<p style="margin:0 0 8px"><b>One number, with a sign.</b> An amount is positive when we're adding capital and negative when we're taking it out, and that same number means the same thing in all three models. Cash Forecast still has its own transaction type field, but the sign of the amount is what decides direction.</p>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">3 · Telling people whether a scenario will work</h2>
+<p style="margin:0 0 10px">Because a scenario can be complete for one model and not another, every scenario should say where it stands for each of the three — before you open it. Work this out fresh each time it's displayed rather than storing it, since it changes as people edit.</p>
+<ul style="margin:0 0 10px;padding-left:22px">
+<li style="margin-bottom:4px"><b>Ready</b> — every flow that's switched on for this model has everything the model needs.</li>
+<li style="margin-bottom:4px"><b>Needs input, and how many flows</b> — some flows are switched on but missing something.</li>
+<li style="margin-bottom:4px"><b>Not applicable</b> — no flows are switched on for this model at all.</li>
+</ul>
+<p style="margin:0 0 10px">It shows up as three small badges wherever a scenario is listed or loaded: <span style="font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 11px; border: 1px solid rgb(191, 227, 206); background: rgb(231, 245, 237); color: rgb(15, 123, 69);">Cash ✓</span> <span style="font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 11px; border: 1px solid rgb(240, 217, 172); background: rgb(253, 243, 225); color: rgb(161, 98, 10);">Beta 1</span> <span style="font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 11px; border: 1px solid rgb(240, 217, 172); background: rgb(253, 243, 225); color: rgb(161, 98, 10);">Risk 2</span> — same wording, same order, same colours in all three models. There's a filter for "only show me scenarios that are ready here", but incomplete scenarios must never be hidden by default; an analyst two clicks from finishing one shouldn't have to go looking for it.</p>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">4 · Filling in what's missing</h2>
+<p style="margin:0 0 10px">There are only two places a value can come from, and the screen always says which one it was, so nobody has to wonder whether a number is real. If the fund record can't supply it, leave the field empty and mark it <span style="color:#b02a2a;font-weight:600">! Needed</span> — an honest blank is better than a number nothing stands behind.</p>
+<ol style="margin:0 0 10px;padding-left:22px">
+<li style="margin-bottom:5px"><b>It's a fund we already hold → labelled <span style="text-transform:uppercase;font-size:11px;background:#eaf1fd;color:#2559b8;padding:1px 5px;border-radius:3px">Derived</span></b>. Read it straight from the fund record, and keep reading it — so if the fund's tracking error is restated later, the scenario picks that up on its own.</li>
+<li style="margin-bottom:5px"><b>Somebody types it → labelled <span style="text-transform:uppercase;font-size:11px;background:#fdf3e1;color:#a1620a;padding:1px 5px;border-radius:3px">Manual</span></b>. Save who typed it and when, so we can flag it later if it goes stale.</li>
+</ol>
+
+
+<h3 style="font-size:15px;font-weight:600;margin:18px 0 6px">4.1 Two fields worth calling out</h3>
+<p style="margin:0 0 8px"><b>Dates always have to be typed.</b> There's nothing in Aloha to work a settlement or effective date out from. So when a scenario built in Beta or Risk is opened in Cash Forecast, both date columns are <b>empty and marked</b> <span style="color: rgb(176, 42, 42); font-weight: 600;">! Needed</span>, and the scenario reads <b>Cash — needs input</b> until someone fills them. Transaction type is different: it starts as Trade Order and can be changed. <i>(Mockup screen 2.)</i></p>
+<p style="margin:0 0 8px"><b>Asset class is required, but never guessed.</b> It decides which bucket a flow rolls up into. For funds we hold it comes from the fund record; for anything else somebody has to choose it. Cash Forecast doesn't ask for it, so a new fund added there arrives in Beta and Risk without one. Until it's set:</p>
+<ul style="margin:0 0 8px;padding-left:22px">
+<li style="margin-bottom:4px"><b>Equity Beta</b> shows the flow in an <i>Unassigned</i> group underneath the roll-up, left out of every total and out of expected beta — and says so. The fix is on the row itself: an asset class dropdown sits next to the fund name, and choosing one moves the flow straight into that group and into the totals. Nobody has to leave the screen or open the gap window for it. <i>(Screen 3.)</i></li>
+<li style="margin-bottom:4px"><b>Risk Model</b> shows it in a <i>From the scenario — no asset class</i> group at the bottom of the table, with its risk cells marked <span style="color:#b02a2a;font-weight:600">! Needed</span>. <i>(Screen 5.)</i></li>
+<li style="margin-bottom:4px">In both models, adding the fund with the <b>+</b> on an asset class group sets the asset class by itself. The dropdown is there for flows that arrived from somewhere else.</li>
+</ul>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">5 · The window for filling gaps</h2>
+<p style="margin:0 0 8px">One window, reached three ways: from the notice above the table, from any <span style="color:#b02a2a;font-weight:600">! Needed</span> cell, or from <b>Fill missing inputs</b> on the Scenarios page. Clicking a specific cell opens it on just that flow, with a link to see all the incomplete ones; the other two open the full list.</p>
+<p style="margin:0 0 8px">It opens with one line about what we sorted out automatically — "4 flows resolved from fund data". Then, for each flow that's missing something: asset class if it's missing, then the fields it needs, empty and ready to type. Only the missing fields, only the flows that are missing them. <i>(Screen 7.)</i></p>
+
+<h3 style="font-size:15px;font-weight:600;margin:18px 0 6px">5.1 When the notice appears</h3>
+<p style="margin:0 0 8px">Tie it to whether the scenario is currently missing of anything — not to the moment it was selected. It should appear whenever what's loaded is incomplete for the model you're in, and disappear the moment the last gap is filled.</p>
+
+<h3 style="font-size:15px;font-weight:600;margin:18px 0 6px">5.2 When the window opens by itself</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 10px">
+<thead><tr><th style="text-align:left;padding:8px 10px;border-bottom:1.5px solid #cfd6dd;font-weight:600">What the user is doing</th><th style="text-align:left;padding:8px 10px;border-bottom:1.5px solid #cfd6dd;font-weight:600">What should happen</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Browsing the list of scenarios</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Just the badges</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Opening a scenario that's incomplete</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Notice at the top, marked cells in the table. <b>No popup</b></td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Clicking the notice, a marked cell, or Complete inputs</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Popup opens</td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Hitting Calculate Impact or Run with gaps left</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Popup opens and <b>the run is blocked</b><i>(screen 8)</i></td></tr>
+<tr><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Working with a scenario that's ready</td><td style="padding:7px 10px;border-bottom:1px solid #eef1f4">Nothing — no notice, no marks</td></tr>
+</tbody></table>
+<p style="margin:0 0 8px">The blocked run is the one interruption that can be forced. Offer both ways out: fill the values in, or leave those flows out of this model.</p>
+<p style="margin:0 0 8px"><b>Up to four flows, use a centred window.</b> More than four and it gets tall enough to cover the table people are checking their entries against — so switch to a panel down the side. Same content either way; only the container changes.</p>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">6 · Who can change what</h2>
+<p style="margin:0 0 8px"><b>The person who created a scenario can change anything in it. Nobody else can change anything.</b> When a scenario is shared with the team, everyone else can open it in any model, run it as it stands, and see where every value came from — but the moment they want to alter something they use <b>Duplicate to edit</b>, which gives them their own copy that remembers what it came from.&nbsp;&nbsp;<i>(Screen 9.)</i></p>
+
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">7 · Creating a scenario</h2>
+<p style="margin:0 0 8px">Same dialog in all three models, opened from <b>+ New scenario</b> next to the picker, or from the top of the picker list. It asks for a name, an as-of date and who can see it, then how to start:</p>
+<ol style="margin:0 0 10px;padding-left:22px">
+<li style="margin-bottom:4px"><b>Copy what's on screen</b> — the default, and the important one. Whatever is in the table right now, loaded or typed by hand, becomes the scenario, labels and all. It means people can carry on working exactly as they do today and end up with a shareable scenario without re-entering a thing.</li>
+<li style="margin-bottom:4px"><b>Start empty</b> — then add flows with whatever control that model already has.</li>
+<li style="margin-bottom:4px"><b>Copy an existing scenario</b> — also how you work on someone else's.</li>
+</ol>
+
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">8 · What changes on each screen</h2>
+<p style="margin:0 0 8px">All three keep the table, columns and controls they have today. Everything below is an addition, not a rearrangement.</p>
+<h3 style="font-size:15px;font-weight:600;margin:16px 0 6px">Cash Forecast — Hypothetical Flows <i style="font-weight:400;color:#8b95a1">(screen 2)</i></h3>
+<ul style="margin:0 0 8px;padding-left:22px">
+<li style="margin-bottom:4px">The scenario dropdown now reads from the shared list, with the three badges beside it. The edit, delete, share and copy icons stay where they are.</li>
+
+<li style="margin-bottom:4px">Empty date cells are marked <span style="color:#b02a2a;font-weight:600">! Needed</span>; dates somebody typed are labelled <span style="text-transform:uppercase;font-size:11px;background:#fdf3e1;color:#a1620a;padding:1px 5px;border-radius:3px">Manual</span>. The Risk and Beta fields are still stored, just out of the way behind <i>Show them</i>.</li>
+</ul>
+<h3 style="font-size:15px;font-weight:600;margin:16px 0 6px">Equity Beta — Test Scenario Input <i style="font-weight:400;color:#8b95a1">(screen 3)</i></h3>
+<ul style="margin:0 0 8px;padding-left:22px">
+<li style="margin-bottom:4px">Picker, badges, the four owner icons, + New scenario and Save as… on the header, to the left of + Add/Edit Funds — so Beta has the same controls as the other two.</li>
+<li style="margin-bottom:4px">Scenario flows drop into the asset-class roll-up that's already there. Expected Beta is calculated, not typed; the column says "= Beta at fund level" so nobody goes looking for a field.</li>
+<li style="margin-bottom:4px">Flows with no asset class sit in <i>Unassigned</i> and stay out of the totals.</li>
+</ul>
+<h3 style="font-size:15px;font-weight:600;margin:16px 0 6px">Risk Model — Scenario Testing <i style="font-weight:400;color:#8b95a1">(screen 5)</i></h3>
+<ul style="margin:0 0 8px;padding-left:22px">
+<li style="margin-bottom:4px">One new field next to <b>As of Date</b>: the scenario, with badges and the create and save buttons. Fund Management's checkbox row and its Reset / Save / Delete / Run buttons are untouched.</li>
+<li style="margin-bottom:4px">The chosen scenario's flows appear on the fund rows inside the right asset class group, in the same yellow-bordered inputs the screen uses today — so it's obvious they're editable.</li>
+<li style="margin-bottom:4px">New funds show up as rows under their&nbsp; asset class group with their risk cells marked <span style="color: rgb(176, 42, 42); font-weight: 600;">! Needed</span>. A flow with no asset class waits in the group at the bottom.</li>
+
+</ul>
+<h3 style="font-size:15px;font-weight:600;margin:16px 0 6px">Scenarios page <i style="font-weight:400;color:#8b95a1">(screen 9)</i></h3>
+<p style="margin:0 0 8px">A new page, reachable from all three models, where a scenario is a thing in its own right: the list, a grid of flows against models showing what's filled and what isn't, sharing, version history and the warnings below. The owner edits it in place; everyone else sees what is shared as&nbsp; read-only with <b>Duplicate to edit</b>.&nbsp;</p>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">9 · Warnings worth showing</h2>
+<ul style="margin:0 0 8px;padding-left:22px">
+<li style="margin-bottom:4px"><b>Flows dated past what the model can see.</b> "3 flows settle after 12/31/2026. The Risk Model is a snapshot as of 8/12/2026 — include them anyway?" Let them include everything, or only the flows effective on or before the as-of date.</li>
+
+<li style="margin-bottom:4px"><b>New funds in a cash run.</b> There's no settlement history to lean on, so ask for confirmation rather than letting an assumed date pass as fact.</li>
+</ul>
+
+<h2 style="font-size:18px;font-weight:600;margin:26px 0 8px">10 · Words to use consistently</h2>
+<p style="margin:0 0 8px">The three models currently call the same things different names, which is half the reason they feel like three products. Settle on: <b>Scenario</b> for the saved thing (retiring "Scenario Set"), <b>Flow</b> for one line of it, <b>Scenario library</b> for the list you pick from, and <b>Ready / Needs input</b> for its status — worded identically everywhere. "Hypothetical Flows" and "Test Scenario Input" can stay as section titles where they already are.</p>
+
+
+
+
+
+
+
+<ul style="margin:0 0 8px;padding-left:22px">
+
+
+
+
+</ul>
+
+</div>
+</doc-page>
+
+</x-dc>
+</body>
+</html>

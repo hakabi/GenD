@@ -1,0 +1,42 @@
+[
+  {
+    "name": "KS-1322_CC-1a_fund-not-found_r2.png",
+    "title": "KS-1322 CC-1a — Fund not found, revision 2",
+    "width": 1120,
+    "height": 937,
+    "overflow": [],
+    "bytes": 238868
+  },
+  {
+    "name": "KS-1322_CC-1b_overview-links_r2.png",
+    "title": "KS-1322 CC-1b — Asset Overview links, revision 2",
+    "width": 1120,
+    "height": 1150,
+    "overflow": [],
+    "bytes": 281130
+  },
+  {
+    "name": "KS-1322_CC-1c_manager-defaults_r2.png",
+    "title": "KS-1322 CC-1c — Manager defaults, revision 2",
+    "width": 1120,
+    "height": 1008,
+    "overflow": [],
+    "bytes": 305460
+  },
+  {
+    "name": "KS-1323_CC-2a_reason-rows_r2.png",
+    "title": "KS-1323 CC-2a — Reason-bearing data, revision 2",
+    "width": 1120,
+    "height": 1212,
+    "overflow": [],
+    "bytes": 307471
+  },
+  {
+    "name": "KS-1323_CC-2b_empty-and-unknown_r2.png",
+    "title": "KS-1323 CC-2b — Empty and Unknown data, revision 2",
+    "width": 1120,
+    "height": 954,
+    "overflow": [],
+    "bytes": 278188
+  }
+]

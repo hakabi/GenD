@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-11",
+  "revision": 2,
+  "status": "Complete: five revision-2 mockups uploaded and verified; all five old Jira attachments are no longer listed.",
+  "issues": [
+    {
+      "key": "KS-1322",
+      "commentId": "21657",
+      "newAttachments": [
+        {
+          "id": "15942",
+          "name": "KS-1322_CC-1a_fund-not-found_r2.png",
+          "bytes": 238868
+        },
+        {
+          "id": "15943",
+          "name": "KS-1322_CC-1b_overview-links_r2.png",
+          "bytes": 281130
+        },
+        {
+          "id": "15941",
+          "name": "KS-1322_CC-1c_manager-defaults_r2.png",
+          "bytes": 305460
+        }
+      ],
+      "mediaOrder": [
+        "KS-1322_CC-1a_fund-not-found_r2.png",
+        "KS-1322_CC-1b_overview-links_r2.png",
+        "KS-1322_CC-1c_manager-defaults_r2.png"
+      ],
+      "remainingOldAttachments": []
+    },
+    {
+      "key": "KS-1323",
+      "commentId": "21658",
+      "newAttachments": [
+        {
+          "id": "15940",
+          "name": "KS-1323_CC-2a_reason-rows_r2.png",
+          "bytes": 307471
+        },
+        {
+          "id": "15939",
+          "name": "KS-1323_CC-2b_empty-and-unknown_r2.png",
+          "bytes": 278188
+        }
+      ],
+      "mediaOrder": [
+        "KS-1323_CC-2a_reason-rows_r2.png",
+        "KS-1323_CC-2b_empty-and-unknown_r2.png"
+      ],
+      "remainingOldAttachments": []
+    }
+  ],
+  "oldAttachmentsNoLongerListed": [
+    "15922",
+    "15923",
+    "15924",
+    "15925",
+    "15926"
+  ],
+  "localOriginalsPreserved": true,
+  "notes": [
+    "All five generated images were visually inspected.",
+    "Descriptions, statuses, parents and issue links were verified unchanged.",
+    "No separate epic UI mockup was needed.",
+    "User confirmed permanent deletion of the two remaining old attachments; 15922 and 15923 were deleted through Jira and verified absent by connector readback.",
+    "Final readback verified exactly three corrected attachments on KS-1322 and two on KS-1323, with all five inline comment images preserved in order."
+  ]
+}

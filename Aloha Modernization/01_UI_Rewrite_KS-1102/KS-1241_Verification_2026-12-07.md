@@ -11,11 +11,11 @@ v2 sandbox `aloha-v2.lab.gend.vn` vs v1 sandbox `workbench-app.lab.gend.vn`. Rea
 | KS-1272 | PL-1 | PASS | Ly | Done earlier today |
 | KS-1273 | PL-2 | PASS | Ly | Done earlier today |
 | KS-1274 | PF-1 | PASS | Ly | Done earlier today |
-| KS-1298 | FD-2 | PARTLY | quan, In Progress | Done earlier today |
+| KS-1298 | FD-2 | PARTLY | quan, In Progress | Comment 21589; recheck after fix 21614 → still PARTLY, comment 21616. ★ Rate dialog has no empty Conviction |
 | KS-1275 | PF-2 | PASS | Ly | Comment 21590. Two managers show `—` vs v1 `0` |
 | KS-1277 | PF-4 | PASS | Ly | Comment 21591 |
 | KS-1278 | PF-5 | PASS | Ly | Comment 21592 |
-| KS-1279 | PF-6 | PARTLY | quan, In Progress | Comment 21594. Export headers renamed vs v1 |
+| KS-1279 | PF-6 | PASS | Ly | Comment 21594 PARTLY; recheck after fix 21613 → PASS, comment 21621. Headers = v1 |
 | KS-1280 | PF-7 | PASS | Ly | Comment 21593 |
 | KS-1281 | FD-1 | PASS | Ly | Comment 21595. Location / Hard Lockup blank in both apps |
 | KS-1286 | SH-1 | PASS | Ly | Comment 21596. Add Filter omitted (inert in v1); PO to accept |
@@ -28,10 +28,10 @@ v2 sandbox `aloha-v2.lab.gend.vn` vs v1 sandbox `workbench-app.lab.gend.vn`. Rea
 | KS-1283 | RM-2 | PASS | Ly | Comment 21603 |
 | KS-1284 | RM-3 | PASS | Ly | Comment 21604. Save Params / Run not observed |
 | KS-1285 | RM-4 | PASS | Ly | Comment 21605 |
-| KS-1292 | PF-8 | **Held** | — | Group betas follow v1 Overview, not Scenario Test (ticket's example). PO source call needed |
+| KS-1292 | PF-8 | PASS | Ly | Comment 21617. PO decided 2026-12-04 (comment 21568): Overview source. Earlier "held" missed that decision |
 | KS-1243 | FS-1 | PASS | Ly | Comment 21606. Read-only `1 - Pre-One Pager` shown; save at that stage not observed |
-| KS-1244 | FS-2 | PARTLY | quan, In Progress | Comment 21607. Pipeline derives; Modeling (Public) lacks Asset Class / L1 / L2 |
-| KS-1246 | FS-3 | PARTLY | quan, In Progress | Comment 21608. Primary Contact + Email unmarked; Modeling public asset fields missing |
+| KS-1244 | FS-2 | PASS | Ly | Comment 21607 PARTLY; recheck after fix 21615 → PASS, comment 21619 |
+| KS-1246 | FS-3 | PASS | Ly | Comment 21608 PARTLY; recheck after fix 21618 → PASS, comment 21620. Email required per BA decision 2026-11-26 |
 | KS-1260 | FS-4 | PASS | Ly | Comment 21609. Stage menu identical to v1; move not observed |
 | KS-1262 | FS-6 | PASS | Ly | Comment 21610. Fund List + Add Fund present; duplicate-name / Save not observed |
 
@@ -57,7 +57,7 @@ Per-ticket observations, appended as each is checked.
 ### KS-1280 PF-7
 - Full dollars on both lists; ACK `151,583,472` = v1.
 
-### KS-1292 PF-8 (held)
+### KS-1292 PF-8
 - Public fund rows: ACK 0.702, 59 North 0.317, Altimeter 1.190, Encompass 0.000, RA Capital 1.170 — all = Equity Beta Model / v1 Scenario Test. Private fund rows blank.
 - Group rows v2: Absolute Return 0.307, Public Equities 0.865, Private Equity 1.177, Buyout and Growth Equity 1.043, Venture Capital 1.219, Distressed and Credit 0.923, Real Assets 0.921.
 - v1 Overview: 0.31 / 0.87 / 1.18 / 0.92 — matches. v1 Scenario Test (ticket's example): PE 1.227, VC 1.288, Buyout 1.055 / 1.014, Distressed 0.921 — does not match. Ticket Notes already ask PO which source.
@@ -120,3 +120,27 @@ Per-ticket observations, appended as each is checked.
 - Re-checked 2026-12-07, Group by Asset Class. v1: group row under Public Equities, after Non-US Developed Equity; children Non-US DE FX Futures (24,207,065) and Oasis Japan Strategic Fund Offshore Feeder Ltd 503,033,931. Non-US Developed Equity 978,081,093 = its five funds 499,254,228 + group 478,826,865.
 - v2 (Expand All): no group row; both members listed directly under Non-US Developed Equity (978,081,093). FX Futures shows as `-24,207,065` with star and fund link.
 - Filed Medium, labels aloha / aloha-v2 / portfolio / v2-parity; Jira default-assigned quan, To Do.
+
+### KS-1292 PF-8 — resolved
+- Comment 21568 (2026-12-04, relayed by quan): PO chose the Overview list's source for group rows; Scenario Test must not affect the lists. v2 matches that source at v1's 2 decimals. PASS, assigned Ly.
+
+### KS-1298 FD-2 — recheck of fix 21614
+- v2 Rating tab `#rating-conviction`: options (empty) / High / Medium / Low; ACK value High; fund 463 empty.
+- v2 Team Rating History Conviction column = v1 popup Team Rating History: fund 463 2023 5.9, 2022 4.0; ACK 2026 10.0, 2024 10.0, 2022 6.1.
+- v2 list ★ Rate dialog `#rating-dialog-conviction`: High / Medium / Low only. ACK opens High; 59 North (unrated) opens **Low**. v1 dialog offers empty.
+- No Save in either app; dialogs closed with Close.
+
+### KS-1244 FS-2 — recheck of fix 21615
+- v2 Modeling (Public): `Asset Class *`, `Fund Sub Asset Class Level 1 *`, `Fund Sub Asset Class Level 2 *`, all `readOnly`.
+- Picks, v2 = v1: Equity Hedge → Absolute Return / Equity Hedge / Equity Hedge; US Growth Equity → Private Equity / Buyout and Growth Equity / Growth Equity. v2 also: Emerging Markets Buyout → PE / Buyout and Growth Equity / Buyout; Non-US Developed Equity → Public Equities / Non-US Developed Equity ×2.
+- Modeling (Private): derived fields absent, as v1. Both dialogs cancelled.
+
+### KS-1246 FS-3 — recheck of fix 21618
+- v2 Pipeline: Fund Manager *, Primary Contact *, Primary Contact Email *, Fund Name *, Fund Liquidity Type *, Lowest Level Sub-Asset Class *, Primary Responsible *.
+- v1 Pipeline at 1 - Pre-One Pager: Primary Contact Email not marked. v2 requires it per BA decision 2026-11-26 (ticket description).
+- Save refusal not observed.
+
+### KS-1279 PF-6 — recheck of fix 21613
+- v2 `Public Funds_2026-12-07-13-20-19_AllTable.xlsx` (Ratings, by Asset Class): 87 rows × 16: Asset | Est Daily NAV | Edge Rating | Org Rating | TR Rating | Total Weighted Rating | Conviction | Tracking Error | Gross Manager IR | Gross Manager Alpha | Risk Adj Strategy Alpha | Gross Total Alpha | Fees | Liquidity Cost | Net Total Alpha | Net IR.
+- v2 `Private Funds_2026-12-07-13-20-37_AllTable.xlsx` (Ratings, by Asset Class): 551 rows × 18: Asset | NAV | Commitment | Unfunded | Edge | Org | Track Record | Overall Rating | Conviction | … | Net IR.
+- v1 `Private Fund_2026-12-07-06-21-18_AllTable.xlsx` (by Asset Class): 182 rows × 19, same headers plus a blank column after Track Record.

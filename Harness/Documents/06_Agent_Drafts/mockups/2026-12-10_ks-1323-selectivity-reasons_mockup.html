@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- context pack: aloha-ui-rewrite. Tokens from Design_Reference.md. Dark is the base. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS-1323 mockup</title>
+<script>
+function setTheme(mode){
+  if(mode==="light") document.documentElement.setAttribute("data-theme","light");
+  else document.documentElement.removeAttribute("data-theme");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-theme-btn")===mode);
+  });
+}
+</script>
+<style>
+:root{--bg:#0d1117;--bg2:#161b27;--bg3:#1e2536;--bg4:#252e42;--t1:#f6f9ff;--t2:#e4ecf7;--t3:#c0cede;--t4:#90a4bc;
+--border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.07);
+--up:#10b981;--up-lt:rgba(16,185,129,.12);--dn:#f43f5e;--dn-lt:rgba(244,63,94,.12);
+--blue:#3b82f6;--blue-lt:rgba(59,130,246,.12);--amber:#f59e0b;--amber-lt:rgba(245,158,11,.12);
+--purple:#8b5cf6}
+[data-theme="light"]{--bg:#eef2f7;--bg2:#ffffff;--bg3:#e2e8f0;--bg4:#d4dce8;--t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#3a536b;
+--border:rgba(0,0,0,.13);--border2:rgba(0,0,0,.08);
+--up:#047857;--up-lt:rgba(4,120,87,.10);--dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+--blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);--amber:#b45309;--amber-lt:rgba(180,83,9,.10);
+--purple:#6d28d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t2);font:400 13px/1.5 Inter,system-ui,"Segoe UI",sans-serif}
+.pg{width:1100px;margin:0 auto;padding:28px 28px 40px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.key{font:500 12px "IBM Plex Mono",monospace;padding:3px 9px;border-radius:4px;color:#fff;background:var(--up)}
+.tag{font:500 11px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:4px;background:var(--bg3);color:var(--t3)}
+h1{font-size:21px;font-weight:500;color:var(--t1);margin:10px 0 4px}
+.lede{color:var(--t3);margin:0 0 14px;max-width:980px}
+.themes{margin-left:auto;display:flex;gap:6px}
+.themes button{font:500 11px "IBM Plex Mono",monospace;padding:4px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg3);color:var(--t3);cursor:pointer}
+.themes button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.pane{background:var(--bg2);border:1px solid var(--border);border-radius:7px;overflow:hidden;position:relative}
+.cap{padding:8px 12px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.cap.now{background:var(--dn-lt);color:var(--dn)}
+.cap.new{background:var(--up-lt);color:var(--up)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:8px 10px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.03em;text-transform:uppercase;color:var(--t4);border-bottom:1px solid var(--border)}
+td{padding:7px 10px;border-bottom:1px solid var(--border2);color:var(--t2)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.reason td{background:var(--up-lt)}
+tr.blank td{color:var(--t4)}
+.n{width:20px;height:20px;border-radius:50%;background:var(--amber);color:#fff;font:500 11px "IBM Plex Mono",monospace;display:inline-flex;align-items:center;justify-content:center}
+.notes{margin-top:16px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:14px 16px}
+.notes h3{margin:0 0 8px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--t4)}
+.nl{display:flex;gap:10px;align-items:flex-start;margin:7px 0;color:var(--t3)}
+.nl b{color:var(--t1);font-weight:500}
+.warn{margin-top:12px;padding:10px 12px;border-radius:6px;background:var(--amber-lt);color:var(--amber);font-size:12px}
+.ft{margin-top:14px;font-size:11px;color:var(--t4)}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd">
+    <span class="key">KS-1323</span>
+    <span class="tag">Story · CC-2</span>
+    <span class="tag">Bug KS-1309</span>
+    <div class="themes">
+      <button type="button" data-theme-btn="dark" class="on" onclick="setTheme('dark')">Dark</button>
+      <button type="button" data-theme-btn="light" onclick="setTheme('light')">Light</button>
+    </div>
+  </div>
+  <h1>Selectivity Metrics lists every decline reason</h1>
+  <p class="lede">Pipeline → Dashboard. Only three stage columns: Pre-One Pager, One Pager, Memo. New and the Decline total stay. Under Decline, each reason is its own row. The New and Decline totals below are the sandbox book on 10 Dec 2026.</p>
+  <div class="two">
+    <div class="pane">
+      <div class="cap now">Today · Conceptia and the sandbox</div>
+      <table>
+        <tr><th>Pre-One Pager</th><th></th><th>One Pager</th><th></th><th>Memo</th><th></th></tr>
+        <tr><td>New</td><td class="num">179</td><td>New</td><td class="num">91</td><td>New</td><td class="num">58</td></tr>
+        <tr><td>Decline</td><td class="num">65</td><td>Decline</td><td class="num">15</td><td>Decline</td><td class="num">2</td></tr>
+      </table>
+    </div>
+    <div class="pane">
+      <div class="cap new">Proposed · one row per reason</div>
+      <table>
+        <tr><th>Pre-One Pager</th><th></th><th>One Pager</th><th></th><th>Memo</th><th></th></tr>
+        <tr><td>New</td><td class="num">179</td><td>New</td><td class="num">91</td><td>New</td><td class="num">58</td></tr>
+        <tr><td>Decline</td><td class="num">65</td><td>Decline</td><td class="num">15</td><td>Decline</td><td class="num">2</td></tr>
+        <tr class="reason"><td>Example reason A</td><td class="num">40</td><td>Example reason A</td><td class="num">9</td><td>Example reason A</td><td class="num">2</td></tr>
+        <tr class="reason"><td>Example reason B</td><td class="num">15</td><td>Example reason B</td><td class="num">6</td><td></td><td></td></tr>
+        <tr class="reason"><td>Example reason C</td><td class="num">10</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="warn">The reason names are examples so the layout can be reviewed. On 10 Dec 2026, v1’s Pipeline dashboard showed the same two rows as v2: New and Decline, with no reason names. KS-1309 still asks for one row per reason. The product owner confirms the real names and the order.</div>
+  <div class="notes">
+    <h3>Callouts</h3>
+    <div class="nl"><span class="n">1</span><div><b>Keep New and the Decline total.</b> The reason rows sit under them. In the example, Pre-One Pager reasons 40 + 15 + 10 = 65, One Pager 9 + 6 = 15, Memo is a single reason of 2. A real build uses the live counts, and the reason counts in a column add up to that column’s Decline total.</div></div>
+    <div class="nl"><span class="n">2</span><div><b>Most common first, until the product owner says otherwise.</b> That is the open line already on KS-1309. This mockup does not choose a new order.</div></div>
+    <div class="nl"><span class="n">3</span><div><b>A short column stays blank.</b> Memo has one reason, so the cells beside Example reason B and C are empty. The other stages are not padded with zeros.</div></div>
+    <div class="nl"><span class="n">4</span><div><b>Only these three stages.</b> RFA, Back Burner and Turned Down are not columns in this block. Build status: the two-row table is what ships today. The reason rows are not built on Conceptia or the sandbox.</div></div>
+  </div>
+  <div class="ft">Proposal for KS-1323 / KS-1309. Aloha v2 tokens. Not a pixel spec. Dark is the default theme; Light uses the same tokens.</div>
+</div>
+</body>
+</html>

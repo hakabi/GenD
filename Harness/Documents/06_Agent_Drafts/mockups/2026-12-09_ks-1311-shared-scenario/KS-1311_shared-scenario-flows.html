@@ -1,0 +1,735 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite
+     KS-1311 local simulation of the shared-scenario fund save.
+     Tokens from Aloha Modernization/01_UI_Rewrite_KS-1102/Design_Reference.md.
+     Dark is the base. Radius is 8px because the handoff has no radius token.
+     Assumption: a save writes only the open model's fields. Empty stays empty.
+     Fake funds. Nothing here is the live sandbox. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>KS-1311 — Shared scenario fund save</title>
+<style>
+:root {
+  --bg:#0d1117; --bg2:#161b27; --bg3:#1e2536; --bg4:#252e42;
+  --t1:#f6f9ff; --t2:#e4ecf7; --t3:#c0cede; --t4:#90a4bc;
+  --border:rgba(255,255,255,.12); --border2:rgba(255,255,255,.07);
+  --up:#10b981; --up-lt:rgba(16,185,129,.12);
+  --dn:#f43f5e; --dn-lt:rgba(244,63,94,.12);
+  --blue:#3b82f6; --blue-lt:rgba(59,130,246,.12);
+  --teal:#06b6d4; --teal-lt:rgba(6,182,212,.12);
+  --amber:#f59e0b; --amber-lt:rgba(245,158,11,.12);
+  --purple:#8b5cf6; --purple-lt:rgba(139,92,246,.12);
+  --top:#0b0f16;
+}
+[data-theme="light"] {
+  --bg:#eef2f7; --bg2:#ffffff; --bg3:#e2e8f0; --bg4:#d4dce8;
+  --t1:#060d14; --t2:#0f1e2e; --t3:#1e3248; --t4:#3a536b;
+  --border:rgba(0,0,0,.13); --border2:rgba(0,0,0,.08);
+  --up:#047857; --up-lt:rgba(4,120,87,.10);
+  --dn:#be123c; --dn-lt:rgba(190,18,60,.10);
+  --blue:#1d4ed8; --blue-lt:rgba(29,78,216,.10);
+  --teal:#0e7490; --teal-lt:rgba(14,116,144,.10);
+  --amber:#b45309; --amber-lt:rgba(180,83,9,.10);
+  --purple:#6d28d9; --purple-lt:rgba(109,40,217,.10);
+  --top:#111827;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { height:100%; }
+body { font-family:Inter, system-ui, sans-serif; background:var(--bg); color:var(--t1); font-size:14px; }
+button, input, select { font-family:inherit; color:inherit; }
+.num { font-family:"IBM Plex Mono", ui-monospace, monospace; font-variant-numeric:tabular-nums; }
+.banner { background:var(--top); color:#fff; font-size:12.5px; padding:8px 16px; display:flex; gap:14px; align-items:center; }
+.banner b { color:var(--amber); letter-spacing:.06em; }
+.banner span { color:#c5d0de; }
+.app { display:grid; grid-template-columns:228px 1fr; min-height:calc(100% - 34px); }
+.side { background:var(--bg2); border-right:1px solid var(--border2); padding:14px 10px 20px; }
+.brand { display:flex; gap:10px; align-items:center; padding:2px 8px 14px; border-bottom:1px solid var(--border2); }
+.logo { width:32px; height:32px; border-radius:8px; background:var(--blue); color:#fff; display:grid; place-items:center; font-weight:500; }
+.brand b { display:block; font-size:13.5px; font-weight:500; }
+.brand small { color:var(--t4); font-size:11px; }
+.grp { font-size:10.5px; font-weight:500; letter-spacing:.08em; color:var(--t4); padding:14px 8px 4px; }
+.item { width:100%; text-align:left; background:transparent; border:1px solid transparent; border-radius:8px; padding:8px 10px; color:var(--t2); font-size:13.5px; cursor:pointer; }
+.item.on { background:var(--blue-lt); color:var(--blue); border-color:transparent; }
+.item:hover { background:var(--bg3); }
+.side .hint { margin:16px 8px 0; color:var(--t4); font-size:11.5px; line-height:1.45; }
+.top { height:52px; display:flex; align-items:center; justify-content:flex-end; gap:8px; padding:0 16px; border-bottom:1px solid var(--border2); background:var(--bg2); }
+.top .who { font-size:13px; font-weight:500; margin-right:6px; }
+.btn { height:32px; border-radius:8px; padding:0 12px; font-size:12.5px; font-weight:500; border:1px solid var(--border); background:var(--bg3); color:var(--t1); cursor:pointer; }
+.btn:hover { border-color:var(--t4); }
+.btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+.btn.danger { background:var(--dn-lt); border-color:transparent; color:var(--dn); }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.main { padding:18px 22px 40px; }
+.kicker { color:var(--t4); font-size:11px; letter-spacing:.08em; font-weight:500; }
+h1 { font-size:22px; font-weight:500; margin:4px 0 2px; }
+.sub { color:var(--t3); font-size:13px; margin-bottom:14px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+.select, .field input, .field select, .cell-input, .search {
+  background:var(--bg); border:1px solid var(--border); border-radius:8px; height:32px; padding:0 10px; font-size:13px;
+}
+.select { min-width:220px; }
+.badges { display:flex; gap:6px; }
+.badge { font-size:11px; font-weight:500; border-radius:99px; padding:3px 8px; background:var(--bg3); color:var(--t4); }
+.badge.ok { background:var(--up-lt); color:var(--up); }
+.badge.no { background:var(--amber-lt); color:var(--amber); }
+.panel { background:var(--bg2); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.phead { display:flex; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--border2); }
+.phead b { font-weight:500; }
+.phead span { color:var(--t4); font-size:12px; margin-left:auto; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; font-size:10.5px; letter-spacing:.05em; font-weight:500; color:var(--t4); padding:8px 10px; background:var(--bg3); }
+td { padding:8px 10px; border-top:1px solid var(--border2); vertical-align:middle; }
+tr.group td { background:var(--bg3); font-weight:500; color:var(--t2); }
+.needed { display:inline-block; background:var(--amber-lt); color:var(--amber); border-radius:99px; padding:2px 7px; font-size:11px; font-weight:500; }
+.book { color:var(--t4); font-size:11px; }
+.actions { display:flex; gap:6px; justify-content:flex-end; }
+.icon { height:28px; padding:0 8px; font-size:12px; }
+.cell-input { height:28px; width:100%; min-width:88px; }
+.cell-input.short { min-width:72px; }
+.right { text-align:right; }
+.toast { margin-top:10px; background:var(--blue-lt); color:var(--t1); border-radius:8px; padding:8px 12px; font-size:13px; }
+.log { margin-top:8px; color:var(--t4); font-size:12px; line-height:1.5; }
+.log div { border-top:1px solid var(--border2); padding:4px 0; }
+.mask { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:flex-start; justify-content:center; padding:48px 16px; z-index:20; }
+.dialog { width:min(640px, 100%); background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px 16px 14px; max-height:calc(100vh - 80px); overflow:auto; }
+.dialog h2 { font-size:16px; font-weight:500; margin-bottom:4px; }
+.dialog p.lead { color:var(--t3); font-size:13px; margin-bottom:12px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.field { display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:500; color:var(--t4); letter-spacing:.03em; }
+.field.wide { grid-column:1 / -1; }
+.field input, .field select { height:34px; }
+.hits { margin-top:6px; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.hits button { display:block; width:100%; text-align:left; background:transparent; border:0; border-top:1px solid var(--border2); padding:8px 10px; cursor:pointer; }
+.hits button:first-child { border-top:0; }
+.hits button.on, .hits button:hover { background:var(--blue-lt); }
+.dialog .row { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
+.bench-row { display:grid; grid-template-columns:1fr 90px 90px 32px; gap:6px; margin-bottom:6px; }
+.sum { font-size:12px; color:var(--t3); margin:6px 0 2px; }
+.notes { margin-top:18px; background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.notes h2 { font-size:14px; font-weight:500; margin-bottom:8px; }
+.notes ol { margin-left:18px; color:var(--t2); font-size:13px; line-height:1.5; }
+.notes li { margin:6px 0; }
+.notes code { font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:12px; }
+.lock { background:var(--amber-lt); color:var(--amber); border-radius:8px; padding:8px 12px; margin-bottom:12px; font-size:13px; }
+.tabs { display:flex; gap:2px; border-bottom:1px solid var(--border); margin:10px 0 14px; }
+.tab { background:transparent; border:0; border-bottom:2px solid transparent; color:var(--t3); padding:8px 14px; cursor:pointer; font-size:13.5px; font-weight:500; border-radius:8px 8px 0 0; }
+.tab.on { color:var(--blue); border-bottom-color:var(--blue); background:var(--blue-lt); }
+.tab:hover { color:var(--t1); }
+tr.click { cursor:pointer; }
+tr.click:hover td { background:var(--bg3); }
+tr.on td { background:var(--blue-lt); }
+.lib-search { min-width:220px; }
+</style>
+</head>
+<body>
+<div class="banner"><b>LOCAL SIMULATION</b><span>KS-1311 · add, clone and remove a fund on one shared scenario · fake data · Cash Forecast, Equity Beta and Risk only</span></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">α</div><div><b>KSBE IMG</b><small>Investment Management Group</small></div></div>
+    <div class="grp">MODELS</div>
+    <button class="item" data-model="library" type="button">Scenarios</button>
+    <button class="item" data-model="cash" type="button">Cash Forecast</button>
+    <button class="item" data-model="beta" type="button">Equity Beta</button>
+    <button class="item" data-model="risk" type="button">Risk</button>
+    <p class="hint">The rest of Aloha is outside this page. These three open the same scenario.</p>
+  </aside>
+  <div>
+    <div class="top">
+      <button class="btn" id="theme" type="button">Light mode</button>
+      <button class="btn" id="viewer" type="button">View as reader</button>
+      <span class="who">Analyst</span>
+    </div>
+    <div class="main" id="main"></div>
+  </div>
+</div>
+<div id="mask"></div>
+<script>
+const BENCH = [
+  { id: "tbill", name: "FTSE 3 Month T-Bill" },
+  { id: "r2000", name: "Russell 2000" },
+  { id: "spx", name: "S&P 500" },
+  { id: "acwi", name: "MSCI World" }
+];
+const HELD = [
+  { id: "h1", name: "Northline Partners LP", manager: "Northline Capital", assetClass: "Absolute Return", nav: 121.35, beta: 0.31, te: 0.14, short: false, alpha: "Low", benchmarks: [{ id: "tbill", beta: 1, exposure: 0.7 }, { id: "r2000", beta: 1, exposure: 0.3 }] },
+  { id: "h2", name: "Harbor Credit Fund", manager: "Harbor Asset Management", assetClass: "Fixed Income", nav: 86.2, beta: -0.07, te: 0.06, short: false, alpha: "Low", benchmarks: [{ id: "tbill", beta: 1, exposure: 1 }] },
+  { id: "h3", name: "Cedar Growth Equity", manager: "Cedar Partners", assetClass: "Domestic Equity", nav: 248.1, beta: 1.05, te: 0.15, short: false, alpha: "High", benchmarks: [{ id: "spx", beta: 1, exposure: 1.4 }] },
+  { id: "h4", name: "Redwood Real Assets", manager: "Redwood Capital", assetClass: "Real Assets", nav: 54.4, beta: 0.92, te: 0.18, short: false, alpha: "Low", benchmarks: [{ id: "acwi", beta: 1, exposure: 0 }] }
+];
+const CLASSES = ["Absolute Return", "Fixed Income", "Domestic Equity", "Real Assets"];
+const TXN = ["Trade Order", "Subscription", "Redemption", "Capital Call", "Distribution"];
+const MODELS = { library: "Scenarios", cash: "Cash Forecast", beta: "Equity Beta", risk: "Risk" };
+const SAMPLE_KEY = "ks1311-shared-scenario-sim";
+
+let seq = 20;
+const nid = () => "n" + (++seq);
+let scenarios = [
+  {
+    id: "base", name: "Base Case March", mine: true, shared: true,
+    funds: [
+      {
+        uid: "u1", heldId: null, name: "Sample Offshore", clonedFrom: null,
+        assetClass: null, beta: null, te: null, short: null, alpha: null, benchmarks: null,
+        flows: [
+          { id: "f1", amount: 25, settlement: "2026-07-21", effective: "2026-07-21", txn: "Trade Order" },
+          { id: "f2", amount: 15, settlement: "2026-08-04", effective: "2026-08-06", txn: "Subscription" }
+        ]
+      },
+      {
+        uid: "u2", heldId: "h2", name: "Harbor Credit Fund", clonedFrom: null,
+        assetClass: "Fixed Income", beta: 0.2, te: null, short: null, alpha: null, benchmarks: null,
+        flows: [
+          { id: "f3", amount: 12, settlement: "2026-06-16", effective: "2026-06-18", txn: "Capital Call" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "rev", name: "Review Set", mine: false, shared: true, owner: "Another analyst",
+    funds: [
+      {
+        uid: "u9", heldId: null, name: "Read Only Sleeve", clonedFrom: null,
+        assetClass: "Domestic Equity", beta: 0.8, te: 0.1, short: false, alpha: "Low",
+        benchmarks: [{ id: "spx", beta: 1, exposure: 1 }],
+        flows: [{ id: "f9", amount: 5, settlement: "2026-09-01", effective: "2026-09-01", txn: "Trade Order" }]
+      }
+    ]
+  }
+];
+const ui = { model: "library", scenarioId: "base", asViewer: false, dialog: null, toast: "", filter: "", log: ["Opened the scenario list. Save a new scenario and it appears here with its fund."] };
+const SAMPLE = JSON.parse(JSON.stringify(scenarios));
+try {
+  const saved = JSON.parse(localStorage.getItem(SAMPLE_KEY) || "null");
+  if (saved && Array.isArray(saved.scenarios) && saved.scenarios.length) {
+    scenarios = saved.scenarios;
+    if (saved.scenarioId && scenarios.some((s) => s.id === saved.scenarioId)) ui.scenarioId = saved.scenarioId;
+    if (saved.model && MODELS[saved.model]) ui.model = saved.model;
+  }
+} catch (err) { /* keep the sample */ }
+function persist() {
+  try { localStorage.setItem(SAMPLE_KEY, JSON.stringify({ scenarios, scenarioId: ui.scenarioId, model: ui.model })); } catch (err) { /* private mode */ }
+}
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const scenario = () => scenarios.find((s) => s.id === ui.scenarioId);
+const editable = () => { const s = scenario(); return !!(s && s.mine && !ui.asViewer); };
+const sum = (f) => f.flows.reduce((n, fl) => n + Number(fl.amount || 0), 0);
+const benchName = (id) => (BENCH.find((b) => b.id === id) || {}).name || id;
+const blend = (list) => (list || []).map((b) => Math.round(b.exposure * 1000) / 10 + "% " + benchName(b.id)).join(", ");
+const cashReady = (f) => f.flows.length > 0 && f.flows.every((fl) => fl.settlement && fl.effective && fl.txn);
+const betaReady = (f) => !!(f.assetClass && f.beta !== null && f.beta !== "");
+const riskReady = (f) => f.te !== null && f.te !== "" && f.short !== null && !!f.alpha && !!(f.benchmarks && f.benchmarks.length);
+const ready = { cash: cashReady, beta: betaReady, risk: riskReady };
+const badge = (s, key) => s.funds.length > 0 && s.funds.every(ready[key]);
+const money = (n) => (n === null || n === undefined || n === "" || Number.isNaN(Number(n))) ? "" : (Math.round(Number(n) * 100) / 100).toFixed(2);
+const note = (t) => { ui.log.unshift(t); ui.log = ui.log.slice(0, 6); ui.toast = t; };
+
+function cloneName(name) {
+  const m = String(name).match(/^(.*)_(\d+)$/);
+  return m ? m[1] + "_" + (Number(m[2]) + 1) : name + "_1";
+}
+function insertAfter(list, uid, fund) {
+  const i = list.findIndex((f) => f.uid === uid);
+  list.splice(i < 0 ? list.length : i + 1, 0, fund);
+}
+function cloneFund(uid) {
+  const s = scenario();
+  const src = s.funds.find((f) => f.uid === uid);
+  if (!src || !editable()) return;
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.uid = nid();
+  copy.name = cloneName(src.name);
+  copy.clonedFrom = src.uid;
+  copy.heldId = null;
+  copy.flows = copy.flows.map((fl) => ({ ...fl, id: nid() }));
+  insertAfter(s.funds, uid, copy);
+  note("Cloned " + src.name + " to " + copy.name + " with " + copy.flows.length + " flow" + (copy.flows.length === 1 ? "" : "s") + ". Every model's fields were copied as stored, including empty ones.");
+  render();
+}
+function cloneHeld(heldId) {
+  if (!editable()) return;
+  const h = HELD.find((x) => x.id === heldId);
+  const s = scenario();
+  const fund = {
+    uid: nid(), heldId: null, name: cloneName(h.name), clonedFrom: "book:" + h.id,
+    assetClass: h.assetClass, beta: h.beta, te: h.te, short: h.short, alpha: h.alpha,
+    benchmarks: JSON.parse(JSON.stringify(h.benchmarks)),
+    flows: [{ id: nid(), amount: 0, settlement: null, effective: null, txn: null }]
+  };
+  s.funds.push(fund);
+  note("Cloned the book row " + h.name + " onto the scenario as " + fund.name + ". Cash dates are empty because the book has none. Risk and beta were copied from the row you cloned.");
+  render();
+}
+function removeFund(uid) {
+  const s = scenario();
+  const f = s.funds.find((x) => x.uid === uid);
+  if (!f || !editable()) return;
+  ui.dialog = { type: "remove", uid, name: f.name };
+  render();
+}
+function confirmRemove() {
+  const s = scenario();
+  const f = s.funds.find((x) => x.uid === ui.dialog.uid);
+  s.funds = s.funds.filter((x) => x.uid !== ui.dialog.uid);
+  ui.dialog = null;
+  note("Removed " + f.name + " from Cash Forecast, Equity Beta and Risk. The held book was not changed.");
+  render();
+}
+
+function blankDialog(type) {
+  return { type, model: ui.model === "library" ? "cash" : ui.model, sname: "", query: "", heldId: "", newName: "", amount: "", settlement: "", effective: "", txn: "", assetClass: "", beta: "", te: "", short: "", alpha: "", benchmarks: [] };
+}
+function openAdd() {
+  if (!editable()) return;
+  ui.dialog = blankDialog("add");
+  render();
+}
+function openCreate() {
+  if (ui.asViewer) return;
+  ui.dialog = blankDialog("create");
+  ui.dialog.sname = "New scenario";
+  render();
+}
+function fundFromDialog(d) {
+  const held = HELD.find((h) => h.id === d.heldId) || HELD.find((h) => h.name.toLowerCase() === d.query.trim().toLowerCase());
+  const name = held ? held.name : (d.newName.trim() || d.query.trim());
+  if (!name || d.amount === "") return null;
+  const model = d.model;
+  return {
+    held,
+    fund: {
+      uid: nid(), heldId: held ? held.id : null, name, clonedFrom: null,
+      assetClass: model === "beta" && d.assetClass ? d.assetClass : null,
+      beta: model === "beta" && d.beta !== "" ? Number(d.beta) : null,
+      te: model === "risk" && d.te !== "" ? Number(d.te) : null,
+      short: model === "risk" && d.short !== "" ? d.short === "yes" : null,
+      alpha: model === "risk" && d.alpha ? d.alpha : null,
+      benchmarks: model === "risk" && d.benchmarks.length ? d.benchmarks.map((b) => ({ ...b })) : null,
+      flows: [{
+        id: nid(),
+        amount: Number(d.amount),
+        settlement: model === "cash" && d.settlement ? d.settlement : null,
+        effective: model === "cash" && d.effective ? d.effective : null,
+        txn: model === "cash" && d.txn ? d.txn : null
+      }]
+    }
+  };
+}
+function saveAdd() {
+  const built = fundFromDialog(ui.dialog);
+  if (!built) { ui.toast = "A fund name and an amount are required."; render(); return; }
+  scenario().funds.push(built.fund);
+  const model = ui.dialog.model;
+  ui.dialog = null;
+  note(MODELS[model] + " saved " + built.fund.name + " onto " + scenario().name + ". Only " + MODELS[model] + " fields were written. The other models are still empty.");
+  render();
+}
+function saveCreate() {
+  const d = ui.dialog;
+  const built = fundFromDialog(d);
+  const sname = (d.sname || "").trim();
+  if (!sname || !built) { ui.toast = "A scenario name, a fund name, and an amount are required."; render(); return; }
+  const sc = { id: nid(), name: sname, mine: true, shared: false, funds: [built.fund] };
+  scenarios.push(sc);
+  ui.scenarioId = sc.id;
+  ui.model = "library";
+  ui.dialog = null;
+  note("Saved " + sname + " with " + built.fund.name + ". The scenario list shows the new row. Open it to see the fund on each model.");
+  render();
+}
+function addDate(uid) {
+  if (!editable()) return;
+  const f = scenario().funds.find((x) => x.uid === uid);
+  f.flows.push({ id: nid(), amount: "", settlement: null, effective: null, txn: null });
+  note("Added an empty cash flow on " + f.name + ". Dates and type are empty until you fill them.");
+  render();
+}
+function removeDate(uid, flowId) {
+  if (!editable()) return;
+  const f = scenario().funds.find((x) => x.uid === uid);
+  if (!f || f.flows.length < 2) return;
+  f.flows = f.flows.filter((fl) => fl.id !== flowId);
+  note("Removed one cash date on " + f.name + ". The fund stays on the scenario.");
+  render();
+}
+function duplicateScenario(id) {
+  const src = scenarios.find((s) => s.id === id);
+  if (!src || !src.mine || ui.asViewer) return;
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = nid();
+  copy.name = cloneName(src.name);
+  copy.shared = false;
+  copy.funds.forEach((f) => { f.uid = nid(); f.flows.forEach((fl) => { fl.id = nid(); }); });
+  scenarios.push(copy);
+  ui.scenarioId = copy.id;
+  ui.model = "library";
+  note("Copied " + src.name + " to " + copy.name + " with " + copy.funds.length + " fund" + (copy.funds.length === 1 ? "" : "s") + ".");
+  render();
+}
+function askDelete(id) {
+  const s = scenarios.find((x) => x.id === id);
+  if (!s || !s.mine || ui.asViewer) return;
+  ui.dialog = { type: "delete", id: s.id, name: s.name };
+  render();
+}
+
+function patchFlow(uid, flowId, key, value) {
+  if (!editable()) return;
+  const f = scenario().funds.find((x) => x.uid === uid);
+  const fl = f.flows.find((x) => x.id === flowId);
+  fl[key] = key === "amount" ? (value === "" ? "" : Number(value)) : (value || null);
+  note("Saved cash fields on " + f.name + ". Beta and risk were left as they were.");
+  render();
+}
+function patchFund(uid, key, value) {
+  if (!editable()) return;
+  const f = scenario().funds.find((x) => x.uid === uid);
+  if (key === "beta" || key === "te") f[key] = value === "" ? null : Number(value);
+  else if (key === "short") f.short = value === "" ? null : value === "yes";
+  else f[key] = value || null;
+  const which = key === "assetClass" || key === "beta" ? "Equity Beta" : "Risk";
+  note("Saved " + which + " fields on " + f.name + ". The other models were left as they were.");
+  render();
+}
+function openBench(uid) {
+  if (!editable()) return;
+  const f = scenario().funds.find((x) => x.uid === uid);
+  ui.dialog = { type: "bench", uid, rows: JSON.parse(JSON.stringify(f.benchmarks || [])) };
+  render();
+}
+function saveBench() {
+  const f = scenario().funds.find((x) => x.uid === ui.dialog.uid);
+  const rows = ui.dialog.rows.filter((r) => r.id);
+  f.benchmarks = rows.length ? rows : null;
+  ui.dialog = null;
+  note("Saved the benchmark list on " + f.name + " (" + (rows.length || "none") + "). Weights are not required to sum to 100.");
+  render();
+}
+
+function statusCell(f) {
+  const chip = (ok, label) => '<span class="badge ' + (ok ? "ok" : "no") + '">' + label + "</span>";
+  return '<div class="badges">' + chip(cashReady(f), "Cash") + chip(betaReady(f), "Beta") + chip(riskReady(f), "Risk") + "</div>";
+}
+function need(ok, text) { return ok ? esc(text) : '<span class="needed">Needed</span>'; }
+
+function cashTable(s) {
+  const dis = editable() ? "" : " disabled";
+  let rows = "";
+  s.funds.forEach((f) => {
+    f.flows.forEach((fl, i) => {
+      const first = i === 0;
+      rows += "<tr><td>" + (first ? "<b>" + esc(f.name) + "</b>" + (f.heldId ? '<div class="book">Held fund</div>' : '<div class="book">New name</div>') : "") + "</td>";
+      rows += '<td class="right"><input class="cell-input short num" data-act="flow" data-uid="' + f.uid + '" data-flow="' + fl.id + '" data-key="amount" value="' + esc(fl.amount) + '"' + dis + "></td>";
+      rows += '<td><input class="cell-input" type="date" data-act="flow" data-uid="' + f.uid + '" data-flow="' + fl.id + '" data-key="settlement" value="' + esc(fl.settlement || "") + '"' + dis + "></td>";
+      rows += '<td><input class="cell-input" type="date" data-act="flow" data-uid="' + f.uid + '" data-flow="' + fl.id + '" data-key="effective" value="' + esc(fl.effective || "") + '"' + dis + "></td>";
+      rows += '<td><select class="cell-input" data-act="flow" data-uid="' + f.uid + '" data-flow="' + fl.id + '" data-key="txn"' + dis + '><option value=""></option>' + TXN.map((t) => '<option' + (fl.txn === t ? " selected" : "") + ">" + t + "</option>").join("") + "</select></td>";
+      rows += "<td>" + (first ? statusCell(f) : "") + "</td>";
+      const dateBtn = f.flows.length > 1 ? '<button class="btn icon danger" data-act="drop-date" data-uid="' + f.uid + '" data-flow="' + fl.id + '"' + dis + ">Delete date</button>" : "";
+      rows += '<td><div class="actions">' + (first ? '<button class="btn icon" data-act="add-date" data-uid="' + f.uid + '"' + dis + ">Add date</button>" : "") + (first ? '<button class="btn icon" data-act="clone" data-uid="' + f.uid + '"' + dis + ">Clone</button>" : "") + (first ? '<button class="btn icon danger" data-act="remove" data-uid="' + f.uid + '"' + dis + ">Delete</button>" : "") + dateBtn + "</div></td></tr>";
+    });
+  });
+  if (!rows) rows = '<tr><td colspan="7">This scenario has no funds. Add flow puts one on all three models.</td></tr>';
+  return '<div class="panel"><div class="phead"><b>Hypothetical flows</b><span>Amount in $ millions · dates and type belong to Cash Forecast</span></div><table><thead><tr><th>Fund</th><th class="right">Amount</th><th>Settlement</th><th>Effective</th><th>Type</th><th>Models</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+}
+
+function betaTable(s) {
+  const dis = editable() ? "" : " disabled";
+  const groups = [...CLASSES, "No asset class yet"];
+  let body = "";
+  groups.forEach((g) => {
+    const funds = s.funds.filter((f) => (f.assetClass || "No asset class yet") === g);
+    if (!funds.length) return;
+    body += '<tr class="group"><td colspan="6">' + esc(g) + "</td></tr>";
+    funds.forEach((f) => {
+      body += "<tr><td><b>" + esc(f.name) + "</b>" + (f.clonedFrom ? '<div class="book">Cloned</div>' : "") + "</td>";
+      body += '<td><select class="cell-input" data-act="fund" data-uid="' + f.uid + '" data-key="assetClass"' + dis + '><option value=""></option>' + CLASSES.map((c) => '<option' + (f.assetClass === c ? " selected" : "") + ">" + c + "</option>").join("") + "</select></td>";
+      body += '<td class="right"><input class="cell-input short num" data-act="fund" data-uid="' + f.uid + '" data-key="beta" value="' + esc(f.beta ?? "") + '"' + dis + "></td>";
+      body += '<td class="right num">' + money(sum(f)) + "</td><td>" + statusCell(f) + "</td>";
+      body += '<td><div class="actions"><button class="btn icon" data-act="clone" data-uid="' + f.uid + '"' + dis + '>Clone</button><button class="btn icon danger" data-act="remove" data-uid="' + f.uid + '"' + dis + ">Delete</button></div></td></tr>";
+    });
+  });
+  if (!body) body = '<tr><td colspan="6">No funds on this scenario.</td></tr>';
+  return '<div class="panel"><div class="phead"><b>Scenario funds</b><span>Asset class and beta belong to Equity Beta · amount is the sum of cash flows</span></div><table><thead><tr><th>Fund</th><th>Asset class</th><th class="right">Beta</th><th class="right">Amount</th><th>Models</th><th></th></tr></thead><tbody>' + body + "</tbody></table></div>";
+}
+
+function riskTable(s) {
+  const dis = editable() ? "" : " disabled";
+  const groups = [...CLASSES, "No asset class yet"];
+  let body = "";
+  groups.forEach((g) => {
+    const funds = s.funds.filter((f) => (f.assetClass || "No asset class yet") === g);
+    if (!funds.length) return;
+    body += '<tr class="group"><td colspan="8">' + esc(g) + "</td></tr>";
+    funds.forEach((f) => {
+      const blendText = f.benchmarks && f.benchmarks.length ? blend(f.benchmarks) : "";
+      body += "<tr><td><b>" + esc(f.name) + "</b><div class=\"book\">" + f.flows.length + " flow" + (f.flows.length === 1 ? "" : "s") + "</div></td>";
+      body += '<td class="right num">' + money(sum(f)) + "</td>";
+      body += '<td><input class="cell-input short num" data-act="fund" data-uid="' + f.uid + '" data-key="te" value="' + esc(f.te ?? "") + '" placeholder="Needed"' + dis + "></td>";
+      body += "<td>" + (blendText ? esc(blendText) : '<span class="needed">Needed</span>') + ' <button class="btn icon" data-act="bench" data-uid="' + f.uid + '"' + dis + ">Edit</button></td>";
+      body += '<td><select class="cell-input short" data-act="fund" data-uid="' + f.uid + '" data-key="short"' + dis + '><option value=""></option><option value="no"' + (f.short === false ? " selected" : "") + '>No</option><option value="yes"' + (f.short === true ? " selected" : "") + ">Yes</option></select></td>";
+      body += '<td><select class="cell-input short" data-act="fund" data-uid="' + f.uid + '" data-key="alpha"' + dis + '><option value=""></option><option' + (f.alpha === "Low" ? " selected" : "") + '>Low</option><option' + (f.alpha === "High" ? " selected" : "") + ">High</option></select></td>";
+      body += "<td>" + statusCell(f) + "</td>";
+      body += '<td><div class="actions"><button class="btn icon" data-act="clone" data-uid="' + f.uid + '"' + dis + '>Clone</button><button class="btn icon danger" data-act="remove" data-uid="' + f.uid + '"' + dis + ">Delete</button></div></td></tr>";
+    });
+  });
+  if (!body) body = '<tr><td colspan="8">No funds on this scenario.</td></tr>';
+  const book = HELD.map((h) => '<tr><td><b>' + esc(h.name) + '</b><div class="book">' + esc(h.manager) + " · book NAV " + money(h.nav) + "</div></td><td>" + esc(h.assetClass) + '</td><td class="num">' + h.te.toFixed(2) + "</td><td>" + esc(blend(h.benchmarks)) + '</td><td><button class="btn icon" data-act="clone-book" data-held="' + h.id + '"' + dis + ">Clone onto scenario</button></td></tr>").join("");
+  return '<div class="panel"><div class="phead"><b>Scenario funds</b><span>Tracking error, benchmarks, short and alpha belong to Risk</span></div><table><thead><tr><th>Fund</th><th class="right">Amount</th><th>Tracking error</th><th>Benchmarks</th><th>Short</th><th>Alpha</th><th>Models</th><th></th></tr></thead><tbody>' + body + '</tbody></table></div><div class="panel" style="margin-top:12px"><div class="phead"><b>Held book</b><span>Clone copies the row you see. Add flow does not copy these benchmarks.</span></div><table><thead><tr><th>Fund</th><th>Book class</th><th>Book tracking error</th><th>Book benchmark</th><th></th></tr></thead><tbody>' + book + "</tbody></table></div>";
+}
+
+function scenarioBadges(s) {
+  const chip = (ok, label) => '<span class="badge ' + (ok ? "ok" : "no") + '">' + label + "</span>";
+  if (!s.funds.length) return chip(false, "Empty");
+  return '<div class="badges">' + chip(badge(s, "cash"), "Cash") + chip(badge(s, "beta"), "Beta") + chip(badge(s, "risk"), "Risk") + "</div>";
+}
+function libraryTableHtml() {
+  const q = ui.filter.trim().toLowerCase();
+  const list = scenarios.filter((s) => !q || s.name.toLowerCase().includes(q) || s.funds.some((f) => f.name.toLowerCase().includes(q)));
+  const body = list.map((s) => {
+    const names = s.funds.length ? s.funds.map((f) => "<div><b>" + esc(f.name) + '</b> <span class="num book">' + money(sum(f)) + " $M</span></div>").join("") : '<span class="needed">No fund yet</span>';
+    const mine = s.mine && !ui.asViewer;
+    const dis = mine ? "" : " disabled";
+    return '<tr class="click' + (s.id === ui.scenarioId ? " on" : "") + '" data-act="open" data-id="' + s.id + '"><td><b>' + esc(s.name) + '</b><div class="book">' + (s.mine ? "Owned by you" : "Shared by " + esc(s.owner || "another analyst")) + "</div></td><td>" + (s.shared ? "Shared" : "Private") + "</td><td class=\"num\">" + s.funds.length + "</td><td>" + names + "</td><td>" + scenarioBadges(s) + '</td><td><div class="actions"><button class="btn icon" data-act="open" data-id="' + s.id + '" type="button">Open</button><button class="btn icon" data-act="copy-scenario" data-id="' + s.id + '"' + dis + ' type="button">Copy</button><button class="btn icon danger" data-act="delete-scenario" data-id="' + s.id + '"' + dis + " type=\"button\">Delete</button></div></td></tr>";
+  }).join("");
+  return '<div class="panel"><div class="phead"><b>Scenario list</b><span>Click a row to open it. A saved scenario stays in this table with its fund.</span></div><table><thead><tr><th>Scenario</th><th>Visibility</th><th>Funds</th><th>Funds on the scenario</th><th>Models</th><th></th></tr></thead><tbody>' + (body || '<tr><td colspan="6">No scenario matches.</td></tr>') + "</tbody></table></div>";
+}
+function toolbar(s) {
+  const dis = editable() ? "" : " disabled";
+  const createDis = ui.asViewer ? " disabled" : "";
+  const opts = scenarios.map((sc) => '<option value="' + sc.id + '"' + (sc.id === s.id ? " selected" : "") + ">" + esc(sc.name) + (sc.mine ? "" : " · shared with you") + "</option>").join("");
+  const b = (key, label) => '<span class="badge ' + (badge(s, key) ? "ok" : "no") + '">' + label + " " + (badge(s, key) ? "✓" : "Needed") + "</span>";
+  return '<div class="toolbar"><select class="select" id="pick">' + opts + "</select><div class=\"badges\">" + b("cash", "Cash") + b("beta", "Beta") + b("risk", "Risk") + "</div>"
+    + '<button class="btn" id="rename"' + dis + ">Rename</button>"
+    + '<button class="btn" id="share"' + dis + ">" + (s.shared ? "Make private" : "Share with KS IMG") + "</button>"
+    + '<button class="btn" id="copy"' + (s && s.mine && !ui.asViewer ? "" : " disabled") + ">Copy</button>"
+    + '<button class="btn danger" id="del"' + dis + ">Delete scenario</button>"
+    + '<button class="btn" id="create"' + createDis + ">+ New scenario</button>"
+    + '<button class="btn primary" id="add"' + dis + ">+ Add fund</button></div>";
+}
+
+function renderDialog() {
+  const d = ui.dialog;
+  const host = document.getElementById("mask");
+  if (!d) { host.innerHTML = ""; return; }
+  if (d.type === "delete") {
+    host.innerHTML = '<div class="mask"><div class="dialog" role="dialog"><h2>Delete ' + esc(d.name) + '</h2><p class="lead">This deletes the shared scenario. The funds leave Cash Forecast, Equity Beta and Risk. The held book stays.</p><div class="row"><button class="btn" id="cancel" type="button">Cancel</button><button class="btn danger" id="ok-delete" type="button">Delete scenario</button></div></div></div>';
+    return;
+  }
+  if (d.type === "remove") {
+    host.innerHTML = '<div class="mask"><div class="dialog" role="dialog"><h2>Remove ' + esc(d.name) + '</h2><p class="lead">This takes the fund and its cash flows off Cash Forecast, Equity Beta and Risk. The held book stays.</p><div class="row"><button class="btn" id="cancel" type="button">Cancel</button><button class="btn danger" id="ok-remove" type="button">Remove from the scenario</button></div></div></div>';
+    return;
+  }
+  if (d.type === "rename") {
+    host.innerHTML = '<div class="mask"><div class="dialog" role="dialog"><h2>Rename scenario</h2><div class="field"><span>NAME</span><input id="new-name" value="' + esc(scenario().name) + '"></div><div class="row"><button class="btn" id="cancel" type="button">Cancel</button><button class="btn primary" id="ok-rename" type="button">Save name</button></div></div></div>';
+    return;
+  }
+  if (d.type === "bench") {
+    const rows = d.rows.map((r, i) => '<div class="bench-row"><select data-bi="' + i + '" data-bk="id">' + BENCH.map((b) => '<option value="' + b.id + '"' + (r.id === b.id ? " selected" : "") + ">" + esc(b.name) + "</option>").join("") + '</select><input class="num" data-bi="' + i + '" data-bk="beta" value="' + esc(r.beta) + '" placeholder="beta"><input class="num" data-bi="' + i + '" data-bk="exposure" value="' + esc(r.exposure) + '" placeholder="exposure"><button class="btn icon" data-act="drop-bench" data-bi="' + i + '" type="button">×</button></div>').join("");
+    const total = d.rows.reduce((n, r) => n + Number(r.exposure || 0), 0);
+    host.innerHTML = '<div class="mask"><div class="dialog" role="dialog"><h2>Benchmarks</h2><p class="lead">Each line has a beta and an exposure. 1.4 is 140%. 0 is allowed. The lines do not have to sum to 100.</p>' + rows + '<button class="btn" id="add-bench" type="button">Add benchmark</button><div class="sum">Exposure sum ' + (Math.round(total * 1000) / 10) + "%</div><div class=\"row\"><button class=\"btn\" id=\"cancel\" type=\"button\">Cancel</button><button class=\"btn primary\" id=\"ok-bench\" type=\"button\">Save benchmarks</button></div></div></div>";
+    return;
+  }
+  const q = d.query.toLowerCase();
+  const hits = HELD.filter((h) => !q || h.name.toLowerCase().includes(q) || h.manager.toLowerCase().includes(q));
+  const formModel = d.model || ui.model;
+  const modelFields = formModel === "cash"
+    ? '<label class="field">SETTLEMENT<input type="date" id="d-set" value="' + esc(d.settlement) + '"></label><label class="field">EFFECTIVE<input type="date" id="d-eff" value="' + esc(d.effective) + '"></label><label class="field wide">TRANSACTION TYPE<select id="d-txn"><option value=""></option>' + TXN.map((t) => '<option' + (d.txn === t ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>"
+    : formModel === "beta"
+      ? '<label class="field">ASSET CLASS<select id="d-class"><option value=""></option>' + CLASSES.map((c) => '<option' + (d.assetClass === c ? " selected" : "") + ">" + c + "</option>").join("") + '</select></label><label class="field">BETA<input class="num" id="d-beta" value="' + esc(d.beta) + '"></label>'
+      : '<label class="field">TRACKING ERROR<input class="num" id="d-te" value="' + esc(d.te) + '"></label><label class="field">SHORT<select id="d-short"><option value=""></option><option value="no"' + (d.short === "no" ? " selected" : "") + '>No</option><option value="yes"' + (d.short === "yes" ? " selected" : "") + '>Yes</option></select></label><label class="field">ALPHA<select id="d-alpha"><option value=""></option><option' + (d.alpha === "Low" ? " selected" : "") + '>Low</option><option' + (d.alpha === "High" ? " selected" : "") + ">High</option></select></label>";
+  const picked = HELD.find((h) => h.id === d.heldId);
+  const creating = d.type === "create";
+  host.innerHTML = '<div class="mask"><div class="dialog" role="dialog"><h2>' + (creating ? "New scenario" : "Add fund · " + MODELS[formModel]) + '</h2><p class="lead">' + (creating ? "Name the scenario, then the first fund. Save puts that scenario on the list, with the fund on it." : "Search a held fund or type a new name, then the amount.") + " This dialog asks only for " + MODELS[formModel] + " fields. Anything left blank stays empty. Nothing is defaulted.</p>"
+    + (creating ? '<label class="field wide">SCENARIO NAME<input id="d-sname" value="' + esc(d.sname || "") + '"></label>' : "")
+    + '<label class="field wide">FUND<input id="d-q" value="' + esc(d.query) + '" placeholder="Search a held fund or type a new name" autocomplete="off"></label>'
+    + '<div class="hits">' + hits.map((h) => '<button type="button" data-act="pick" data-held="' + h.id + '"' + (d.heldId === h.id ? ' class="on"' : "") + ">" + esc(h.name) + '<div class="book">' + esc(h.manager) + " · " + esc(h.assetClass) + "</div></button>").join("")
+    + (!picked && d.query.trim() ? '<button type="button" data-act="pick-new"' + (!d.heldId && d.newName ? ' class="on"' : "") + '>Use “' + esc(d.query.trim()) + '” as a new name</button>' : "") + "</div>"
+    + (picked ? '<p class="lead" style="margin-top:8px">Held fund: ' + esc(picked.name) + ". Its book class and benchmark are not copied.</p>" : "")
+    + '<div class="grid" style="margin-top:10px"><label class="field">AMOUNT ($ MILLIONS)<input class="num" id="d-amt" value="' + esc(d.amount) + '"></label>' + modelFields + '</div>'
+    + '<div class="row"><button class="btn" id="cancel" type="button">Cancel</button><button class="btn primary" id="' + (creating ? "ok-create" : "ok-add") + '" type="button">' + (creating ? "Save scenario" : "Save fund") + "</button></div></div></div>";
+}
+
+function render() {
+  const s = scenario();
+  document.querySelectorAll(".item").forEach((el) => el.classList.toggle("on", el.dataset.model === ui.model));
+  document.getElementById("theme").textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+  document.getElementById("viewer").textContent = ui.asViewer ? "View as owner" : "View as reader";
+  const onLibrary = ui.model === "library";
+  const lock = onLibrary ? (ui.asViewer ? '<div class="lock">You are viewing as a reader. Switch back to the owner to save or delete a scenario.</div>' : "") : (!s ? "" : (!s.mine ? '<div class="lock">Shared with you by ' + esc(s.owner) + ". You can read it. Only the owner can add, clone, remove, rename, share or delete.</div>" : (ui.asViewer ? '<div class="lock">You are viewing as a reader. The owner can still edit. Switch back to change the scenario.</div>' : "")));
+  const tabs = '<div class="tabs">' + ["library", "cash", "beta", "risk"].map((m) => '<button class="tab' + (ui.model === m ? " on" : "") + '" data-model="' + m + '" type="button">' + MODELS[m] + "</button>").join("") + "</div>";
+  const table = onLibrary ? libraryTableHtml() : (!s ? "" : ui.model === "cash" ? cashTable(s) : ui.model === "beta" ? betaTable(s) : riskTable(s));
+  const owned = scenarios.filter((x) => x.mine).length;
+  const createDis = ui.asViewer ? " disabled" : "";
+  const libraryBar = '<div class="toolbar"><input class="select lib-search" id="lib-q" value="' + esc(ui.filter) + '" placeholder="Search scenarios or funds"><button class="btn primary" id="create"' + createDis + ">+ New scenario</button><button class=\"btn\" id=\"reset\" type=\"button\">Reset sample</button></div>";
+  document.getElementById("main").innerHTML = lock + tabs + '<div class="kicker">SHARED SCENARIO</div><h1>' + MODELS[ui.model] + "</h1>"
+    + '<p class="sub">' + (onLibrary ? "Click a tab to change model. Save a scenario and this table lists it with the fund you entered. Open a row to edit that fund. Delete removes the scenario." : "One flow set. A save on this screen writes only " + MODELS[ui.model] + " fields. Delete on a row removes that fund from all three models.") + "</p>"
+    + (onLibrary ? libraryBar : (s ? toolbar(s) : '<p class="sub">No scenario left. Use Reset sample.</p>'))
+    + table
+    + '<p class="book" style="margin-top:8px">Scenarios you own: ' + owned + ". The owner limit still applies. Saved scenarios stay in this browser until you reset the sample.</p>"
+    + (ui.toast ? '<div class="toast">' + esc(ui.toast) + "</div>" : "")
+    + '<div class="log">' + ui.log.map((l) => "<div>" + esc(l) + "</div>").join("") + "</div>"
+    + '<section class="notes"><h2>What this page is checking</h2><ol>'
+    + "<li>Add flow from any of the three models. A held fund is chosen by id. A name that is not held is stored as a new name. The amount is required.</li>"
+    + "<li>The dialog collects only that model's fields. Cash Forecast: settlement, effective date, transaction type. Equity Beta: asset class and beta. Risk: tracking error, benchmark list, short, alpha.</li>"
+    + "<li>Fields the dialog does not collect stay empty. They are not filled with 0, High, or a default benchmark. A later save from another model fills them and leaves the first model's values in place.</li>"
+    + "<li>Clone copies the fund and every cash flow, names it with _1, and places it under the source. Cloning a held-book row copies the book values you see. Cash dates on a book clone stay empty.</li>"
+    + "<li>Remove deletes that fund from the shared scenario, so it leaves all three models. It does not delete the held book.</li>"
+    + "<li>A benchmark list keeps every line, with its own beta and exposure. The weights may sum past 100, or include 0. They are not forced to 100.</li>"
+    + "<li>A reader, and anyone opening a scenario they do not own, cannot add, clone, remove, rename, share or delete.</li>"
+    + "<li>New scenario saves a name and a first fund, then the Scenarios table shows that row. Open it on Cash Forecast, Equity Beta, or Risk. Delete on that row removes the scenario. Delete on a fund row removes only that fund. Add date adds a cash flow, and Delete date removes that flow.</li>"
+    + "<li>Rename, share / make private, copy, and delete scenario are on every model tab, because it is the same scenario.</li>"
+    + "</ol></section>";
+  persist();
+  renderDialog();
+  const lib = document.getElementById("lib-q");
+  if (lib && document.activeElement && document.activeElement.id === "lib-q-pending") lib.focus();
+}
+
+document.body.addEventListener("click", (ev) => {
+  const t = ev.target.closest("[data-model], [data-act], #theme, #viewer, #add, #create, #copy, #reset, #rename, #share, #del, #pick, #cancel, #ok-add, #ok-create, #ok-remove, #ok-rename, #ok-bench, #ok-delete, #add-bench");
+  if (!t) return;
+  if (t.dataset.model) { ui.model = t.dataset.model; ui.toast = ""; render(); return; }
+  if (t.id === "theme") {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    render(); return;
+  }
+  if (t.id === "viewer") { ui.asViewer = !ui.asViewer; ui.toast = ui.asViewer ? "Opened as a reader." : "Opened as the owner."; render(); return; }
+  if (t.id === "add") { openAdd(); return; }
+  if (t.id === "create") { openCreate(); return; }
+  if (t.id === "copy") { duplicateScenario(scenario().id); return; }
+  if (t.id === "reset") {
+    scenarios = JSON.parse(JSON.stringify(SAMPLE));
+    ui.scenarioId = "base";
+    ui.model = "library";
+    ui.filter = "";
+    ui.dialog = null;
+    try { localStorage.removeItem(SAMPLE_KEY); } catch (err) { /* ignore */ }
+    ui.toast = "Sample scenarios restored.";
+    ui.log = [ui.toast];
+    render(); return;
+  }
+  if (t.id === "rename") { ui.dialog = { type: "rename" }; render(); return; }
+  if (t.id === "share") {
+    const s = scenario(); s.shared = !s.shared;
+    note(s.shared ? "Shared " + s.name + " with KS IMG." : "Made " + s.name + " private.");
+    render(); return;
+  }
+  if (t.id === "del") { askDelete(scenario().id); return; }
+  if (t.id === "ok-delete") {
+    const s = scenarios.find((x) => x.id === ui.dialog.id);
+    scenarios = scenarios.filter((x) => x.id !== s.id);
+    if (ui.scenarioId === s.id) ui.scenarioId = scenarios[0] ? scenarios[0].id : "";
+    ui.dialog = null;
+    ui.model = "library";
+    ui.toast = "Deleted " + s.name + ". It left the scenario list, and its funds left all three models.";
+    ui.log.unshift(ui.toast);
+    render(); return;
+  }
+  if (t.id === "cancel") { ui.dialog = null; render(); return; }
+  if (t.id === "ok-add" || t.id === "ok-create") {
+    readAddInputs();
+    if (t.id === "ok-create") saveCreate(); else saveAdd();
+    return;
+  }
+  if (t.id === "ok-remove") { confirmRemove(); return; }
+  if (t.id === "ok-rename") {
+    const name = document.getElementById("new-name").value.trim();
+    if (name) { scenario().name = name; note("Renamed the scenario to " + name + "."); }
+    ui.dialog = null; render(); return;
+  }
+  if (t.id === "ok-bench") { saveBench(); return; }
+  if (t.id === "add-bench") {
+    readBenchInputs();
+    ui.dialog.rows.push({ id: "tbill", beta: 1, exposure: 0 });
+    render(); return;
+  }
+  const act = t.dataset.act;
+  if (act === "open") { ui.scenarioId = t.dataset.id; ui.model = "cash"; ui.toast = "Opened " + (scenarios.find((s) => s.id === t.dataset.id) || {}).name + "."; render(); return; }
+  if (act === "copy-scenario") { duplicateScenario(t.dataset.id); return; }
+  if (act === "delete-scenario") { askDelete(t.dataset.id); return; }
+  if (act === "add-date") { addDate(t.dataset.uid); return; }
+  if (act === "drop-date") { removeDate(t.dataset.uid, t.dataset.flow); return; }
+  if (act === "clone") cloneFund(t.dataset.uid);
+  if (act === "clone-book") cloneHeld(t.dataset.held);
+  if (act === "remove") removeFund(t.dataset.uid);
+  if (act === "bench") openBench(t.dataset.uid);
+  if (act === "pick") {
+    readAddInputs();
+    ui.dialog.heldId = t.dataset.held;
+    ui.dialog.newName = "";
+    ui.dialog.query = HELD.find((h) => h.id === t.dataset.held).name;
+    render();
+  }
+  if (act === "pick-new") {
+    readAddInputs();
+    ui.dialog.heldId = "";
+    ui.dialog.newName = ui.dialog.query.trim();
+    render();
+  }
+  if (act === "drop-bench") {
+    readBenchInputs();
+    ui.dialog.rows.splice(Number(t.dataset.bi), 1);
+    render();
+  }
+});
+
+function readAddInputs() {
+  const d = ui.dialog;
+  if (!d || (d.type !== "add" && d.type !== "create")) return;
+  const take = (id, key) => { const el = document.getElementById(id); if (el) d[key] = el.value; };
+  take("d-sname", "sname");
+  take("d-q", "query");
+  take("d-amt", "amount");
+  take("d-set", "settlement");
+  take("d-eff", "effective");
+  take("d-txn", "txn");
+  take("d-class", "assetClass");
+  take("d-beta", "beta");
+  take("d-te", "te");
+  take("d-short", "short");
+  take("d-alpha", "alpha");
+}
+function readBenchInputs() {
+  document.querySelectorAll("[data-bi]").forEach((el) => {
+    const row = ui.dialog.rows[Number(el.dataset.bi)];
+    if (!row) return;
+    if (el.dataset.bk === "id") row.id = el.value;
+    if (el.dataset.bk === "beta") row.beta = el.value === "" ? "" : Number(el.value);
+    if (el.dataset.bk === "exposure") row.exposure = el.value === "" ? "" : Number(el.value);
+  });
+}
+
+document.body.addEventListener("change", (ev) => {
+  const t = ev.target;
+  if (t.id === "pick") { ui.scenarioId = t.value; ui.toast = ""; render(); return; }
+  if (t.dataset.act === "flow") patchFlow(t.dataset.uid, t.dataset.flow, t.dataset.key, t.value);
+  if (t.dataset.act === "fund") patchFund(t.dataset.uid, t.dataset.key, t.value);
+  if (t.dataset.bi) readBenchInputs();
+});
+document.body.addEventListener("input", (ev) => {
+  if (ev.target.id === "lib-q") {
+    ui.filter = ev.target.value;
+    const pos = ev.target.selectionStart;
+    render();
+    const again = document.getElementById("lib-q");
+    if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+    return;
+  }
+  if (ev.target.id === "d-q" && ui.dialog && (ui.dialog.type === "add" || ui.dialog.type === "create")) {
+    readAddInputs();
+    if (ui.dialog.heldId) {
+      const held = HELD.find((h) => h.id === ui.dialog.heldId);
+      if (!held || held.name !== ui.dialog.query) { ui.dialog.heldId = ""; ui.dialog.newName = ""; }
+    }
+    render();
+    const q = document.getElementById("d-q");
+    if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  }
+});
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && ui.dialog) { ui.dialog = null; render(); } });
+render();
+</script>
+</body>
+</html>

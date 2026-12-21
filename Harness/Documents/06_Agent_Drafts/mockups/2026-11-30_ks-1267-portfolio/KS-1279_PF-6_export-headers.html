@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KS-1279 PF-6 Export headers</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css"><link rel="stylesheet" href="portfolio.css">
+<style>
+body{width:1240px}
+table.h{width:100%;border-collapse:collapse;font-size:13px}
+table.h th{text-align:left;font-size:11px;letter-spacing:.06em;color:var(--t3);padding:7px 12px;border-bottom:1px solid var(--border)}
+table.h td{padding:5px 12px;border-bottom:1px solid var(--border2)}
+table.h td.n{color:var(--t3);width:28px;font-family:'IBM Plex Mono',monospace;font-size:12px}
+table.h tr.diff td:nth-child(2){color:var(--dn);text-decoration:line-through}
+table.h tr.diff td.exp{color:var(--up);font-weight:700;background:var(--up-lt)}
+</style></head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1279 · PF-6 — Export Excel File: header row of the downloaded file · BA, 2026-12-07</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Export Excel File · Ratings view · header row in the .xlsx</h1>
+  <div class="sub">Left: v2 file at comment 21594 (screen short labels). Right: expected header text, read from v1's file. Changed headers highlighted. Columns and order already match.</div>
+  <div class="ba">
+    <div class="fix"><div class="lbl">PUBLIC FUNDS · 16 COLUMNS</div><div class="box"><table class="h">
+<thead><tr><th>#</th><th>v2 file before fix 21613</th><th>Expected · v1 file header</th></tr></thead><tbody><tr class="diff"><td class="n">1</td><td>Fund</td><td class="exp">Asset</td></tr><tr class="diff"><td class="n">2</td><td>NAV</td><td class="exp">Est Daily NAV</td></tr><tr class="diff"><td class="n">3</td><td>Edge</td><td class="exp">Edge Rating</td></tr><tr class="diff"><td class="n">4</td><td>Org</td><td class="exp">Org Rating</td></tr><tr class="diff"><td class="n">5</td><td>TR</td><td class="exp">TR Rating</td></tr><tr class="diff"><td class="n">6</td><td>Total Rating</td><td class="exp">Total Weighted Rating</td></tr><tr class="diff"><td class="n">7</td><td>Conv</td><td class="exp">Conviction</td></tr><tr class="diff"><td class="n">8</td><td>Track Err</td><td class="exp">Tracking Error</td></tr><tr class="diff"><td class="n">9</td><td>Gross IR</td><td class="exp">Gross Manager IR</td></tr><tr class="diff"><td class="n">10</td><td>Gross Mgr Alpha</td><td class="exp">Gross Manager Alpha</td></tr><tr class="diff"><td class="n">11</td><td>Strat Alpha</td><td class="exp">Risk Adj Strategy Alpha</td></tr><tr class="diff"><td class="n">12</td><td>Gross Alpha</td><td class="exp">Gross Total Alpha</td></tr><tr class=""><td class="n">13</td><td>Fees</td><td class="exp">Fees</td></tr><tr class="diff"><td class="n">14</td><td>Liq Cost</td><td class="exp">Liquidity Cost</td></tr><tr class="diff"><td class="n">15</td><td>Net Alpha</td><td class="exp">Net Total Alpha</td></tr><tr class=""><td class="n">16</td><td>Net IR</td><td class="exp">Net IR</td></tr></tbody></table></div></div>
+    <div class="fix"><div class="lbl">PRIVATE FUNDS · 18 COLUMNS</div><div class="box"><table class="h">
+<thead><tr><th>#</th><th>v2 file before fix 21613</th><th>Expected · v1 file header</th></tr></thead><tbody><tr class="diff"><td class="n">1</td><td>Fund</td><td class="exp">Asset</td></tr><tr class=""><td class="n">2</td><td>NAV</td><td class="exp">NAV</td></tr><tr class=""><td class="n">3</td><td>Commitment</td><td class="exp">Commitment</td></tr><tr class=""><td class="n">4</td><td>Unfunded</td><td class="exp">Unfunded</td></tr><tr class=""><td class="n">5</td><td>Edge</td><td class="exp">Edge</td></tr><tr class=""><td class="n">6</td><td>Org</td><td class="exp">Org</td></tr><tr class="diff"><td class="n">7</td><td>TR</td><td class="exp">Track Record</td></tr><tr class="diff"><td class="n">8</td><td>Total Rating</td><td class="exp">Overall Rating</td></tr><tr class="diff"><td class="n">9</td><td>Conv</td><td class="exp">Conviction</td></tr><tr class="diff"><td class="n">10</td><td>Track Err</td><td class="exp">Tracking Error</td></tr><tr class="diff"><td class="n">11</td><td>Gross IR</td><td class="exp">Gross Manager IR</td></tr><tr class="diff"><td class="n">12</td><td>Gross Mgr Alpha</td><td class="exp">Gross Manager Alpha</td></tr><tr class="diff"><td class="n">13</td><td>Strat Alpha</td><td class="exp">Risk Adj Strategy Alpha</td></tr><tr class="diff"><td class="n">14</td><td>Gross Alpha</td><td class="exp">Gross Total Alpha</td></tr><tr class=""><td class="n">15</td><td>Fees</td><td class="exp">Fees</td></tr><tr class="diff"><td class="n">16</td><td>Liq Cost</td><td class="exp">Liquidity Cost</td></tr><tr class="diff"><td class="n">17</td><td>Net Alpha</td><td class="exp">Net Total Alpha</td></tr><tr class=""><td class="n">18</td><td>Net IR</td><td class="exp">Net IR</td></tr></tbody></table></div></div>
+  </div>
+  <div class="notes">
+    <h3>Expected (as v1)</h3>
+    <ol>
+      <li>The file writes v1's header text. The screen keeps its short labels.</li>
+      <li>Private keeps v1's own wording: <b>Edge</b>, <b>Org</b> (no "Rating"), <b>Track Record</b>, <b>Overall Rating</b>.</li>
+      <li>v1's empty column after Track Record in the Private file is not copied.</li>
+    </ol>
+    <p style="margin-top:6px">⚠️ Not covered: Returns view headers, and row shape (v2 writes every tree row; v1 list-level rows) — PO call.</p>
+  </div>
+</div>
+</body></html>

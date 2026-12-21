@@ -1,0 +1,461 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite
+     KS-1311: customer's shared-scenario design (spec v2, 8/13/2026, screens 1-10) against our suggested-UI mockup (2026-12-14).
+     Customer design wins. Fake funds, fake people (Analyst A/B), fake numbers. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS-1311 customer vs ours</title>
+<meta name="claude:search" content="Side-by-side comparison of a customer's shared-scenario design and a team's own mockup for three investment models: Cash Forecast, Equity Beta and Risk. Each card shows the customer's screen next to the current mockup, with the change needed. Filter by differences, missing features, matches or extras. Dark dashboard look with small mock screens, like a design review board.">
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b27;--bg3:#1e2536;--bg4:#252e42;
+  --t1:#f6f9ff;--t2:#e4ecf7;--t3:#c0cede;--t4:#90a4bc;
+  --border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.07);
+  --up:#10b981;--up-lt:rgba(16,185,129,.13);
+  --dn:#f43f5e;--dn-lt:rgba(244,63,94,.13);
+  --blue:#3b82f6;--blue-lt:rgba(59,130,246,.14);
+  --amber:#f59e0b;--amber-lt:rgba(245,158,11,.14);
+  --purple:#8b5cf6;--purple-lt:rgba(139,92,246,.14);
+  --teal:#06b6d4;--teal-lt:rgba(6,182,212,.13);
+  --yel:#facc15;--top:#0b0f16;color-scheme:dark
+}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){
+  --bg:#eef2f7;--bg2:#fff;--bg3:#e2e8f0;--bg4:#d4dce8;--t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#4a627a;
+  --border:rgba(0,0,0,.14);--border2:rgba(0,0,0,.08);--up:#047857;--up-lt:rgba(4,120,87,.10);--dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+  --blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);--amber:#b45309;--amber-lt:rgba(180,83,9,.11);--purple:#6d28d9;--purple-lt:rgba(109,40,217,.10);
+  --teal:#0e7490;--teal-lt:rgba(14,116,144,.10);--yel:#a16207;--top:#111827;color-scheme:light}}
+:root[data-theme=light]{
+  --bg:#eef2f7;--bg2:#fff;--bg3:#e2e8f0;--bg4:#d4dce8;--t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#4a627a;
+  --border:rgba(0,0,0,.14);--border2:rgba(0,0,0,.08);--up:#047857;--up-lt:rgba(4,120,87,.10);--dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+  --blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);--amber:#b45309;--amber-lt:rgba(180,83,9,.11);--purple:#6d28d9;--purple-lt:rgba(109,40,217,.10);
+  --teal:#0e7490;--teal-lt:rgba(14,116,144,.10);--yel:#a16207;--top:#111827;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--t1);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.num{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.banner{background:var(--top);color:#c5d0de;font-size:13px;padding:8px max(4vw,16px);display:flex;gap:14px;flex-wrap:wrap}
+.banner b{color:var(--amber)}
+.band{padding:28px max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.01em}
+.lead{color:var(--t3);max-width:78ch;margin-top:10px}
+.lead b{color:var(--t1)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.fig{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+.fig:hover,.fig:focus-visible{border-color:var(--blue);outline:none}
+.fig .v{font-size:32px;font-weight:600;line-height:1.1}
+.fig .k{color:var(--t3);font-size:13px}
+.fig.fd .v{color:var(--amber)}.fig.fm .v{color:var(--dn)}.fig.fs .v{color:var(--up)}.fig.fo .v{color:var(--purple)}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border2);padding:10px max(4vw,16px)}
+.ctl .wrap{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;padding:0 12px;min-height:38px;border-radius:7px;color:var(--t3);cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--blue-lt);color:var(--blue);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--blue)}
+.ctl label{font-size:13px;color:var(--t4)}
+.card{scroll-margin-top:120px;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;margin-top:18px;overflow:hidden}
+.ch{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--border2);flex-wrap:wrap}
+.ch .id{font-weight:700;color:var(--t4);font-size:14px;padding-top:2px}
+.ch h2{font-size:18px;font-weight:600;flex:1 1 300px;line-height:1.3}
+.ch .src{font-size:12.5px;color:var(--t4);flex-basis:100%}
+.vd{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.vd.ask{background:var(--dn-lt);color:var(--dn)}.vd.chg{background:var(--amber-lt);color:var(--amber)}.vd.add{background:var(--blue-lt);color:var(--blue)}
+.vd.same{background:var(--up-lt);color:var(--up)}.vd.ours{background:var(--purple-lt);color:var(--purple)}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pane{padding:14px 16px}
+.pane+.pane{border-left:1px solid var(--border2)}
+.ph{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.ph i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pane.c .ph{color:var(--teal)}.pane.c .ph i{background:var(--teal)}
+.pane.o .ph{color:var(--t3)}.pane.o .ph i{background:var(--t4)}
+body.v-c .pane.o,body.v-o .pane.c{display:none}
+body.v-c .panes,body.v-o .panes{grid-template-columns:minmax(0,1fr)}
+body.v-c .pane+.pane,body.v-o .pane+.pane{border-left:0}
+.fix{background:var(--bg3);padding:11px 16px;font-size:14px;border-top:1px solid var(--border2)}
+.fix b{color:var(--amber)}
+.card.k-same .fix b,.card.k-ours .fix b{color:var(--t2)}
+@media(max-width:760px){.panes{grid-template-columns:minmax(0,1fr)}.pane+.pane{border-left:0;border-top:1px solid var(--border2)}}
+/* mini UI */
+.ui{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px;font-size:12.5px;color:var(--t2)}
+.ui+.ui{margin-top:8px}
+.cap{font-size:13px;color:var(--t4);margin-top:8px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row+.row{margin-top:6px}
+.grow{flex:1}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--border);background:var(--bg3);border-radius:6px;padding:3px 9px;font-size:12px;white-space:nowrap}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.off{opacity:.45}
+.sel{border:1px solid var(--border);background:var(--bg2);border-radius:6px;padding:3px 9px;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:3px;border-radius:5px;padding:1px 6px;font-size:11.5px;font-weight:600}
+.chip.ok{background:var(--up-lt);color:var(--up)}.chip.w{background:var(--amber-lt);color:var(--amber)}
+.chip.na{background:var(--bg3);color:var(--t4)}.chip.g{background:var(--bg3);color:var(--t4);font-weight:500}
+.chip.uns{background:var(--purple-lt);color:var(--purple)}
+.tag{font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:1px}
+.tag.der{background:var(--teal-lt);color:var(--teal)}.tag.man{background:var(--purple-lt);color:var(--purple)}.tag.new{background:var(--blue-lt);color:var(--blue)}
+.need{color:var(--amber);font-weight:600;white-space:nowrap}
+.yb{border:1.5px solid var(--yel);border-radius:4px;padding:0 6px;display:inline-block}
+.pb{border:1.5px solid var(--purple);border-radius:4px;padding:0 6px;display:inline-block}
+.amb{border:1.5px solid var(--amber);border-radius:4px;padding:0 6px;display:inline-block;color:var(--amber)}
+.lock{font-size:10px;margin-left:3px;opacity:.75}
+.s{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:3px;background:var(--blue-lt);color:var(--blue);font-size:9.5px;font-weight:700;margin-left:4px}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+.t th{color:var(--t4);font-weight:600;text-align:left;padding:4px 6px;border-bottom:1px solid var(--border);white-space:nowrap}
+.t td{padding:4px 6px;border-bottom:1px solid var(--border2);white-space:nowrap}
+.t td.r,.t th.r{text-align:right}
+.t tr.grp td{background:var(--bg3);font-weight:600}
+.t tr.un td{background:var(--amber-lt);color:var(--amber);font-weight:600;white-space:normal}
+.t tr.tot td{font-weight:700;border-top:1px solid var(--border)}
+.t .mr{background:var(--purple-lt)}
+.note{border-left:3px solid var(--amber);background:var(--amber-lt);padding:6px 9px;border-radius:0 6px 6px 0;color:var(--t1)}
+.note.info{border-color:var(--blue);background:var(--blue-lt)}
+.note.ok{border-color:var(--up);background:var(--up-lt)}
+.dlg{border:1px solid var(--border);border-radius:9px;background:var(--bg2);padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dlg h4{font-size:13.5px;margin-bottom:6px}
+.f{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px;align-items:start;margin-top:6px}
+.f>span:first-child{color:var(--t4)}
+.inp{border:1px solid var(--border);border-radius:5px;padding:1px 7px;background:var(--bg);min-height:20px;display:inline-block;min-width:8em}
+.rad{display:block}
+.rad::before{content:"○ ";color:var(--t4)}.rad.on::before{content:"● ";color:var(--blue)}
+.muted{color:var(--t4)}.small{font-size:11.5px}
+.list{border:1px solid var(--border);border-radius:8px;background:var(--bg2);overflow:hidden}
+.list .hd{font-size:11px;font-weight:700;color:var(--t4);padding:6px 10px 2px}
+.list .it{padding:6px 10px;border-top:1px solid var(--border2)}
+.list .it.on{background:var(--blue-lt)}
+.list .it b{font-weight:600}
+.sideui{background:var(--bg2);border-radius:8px;padding:6px;display:grid;gap:2px}
+.sideui .g{font-size:10.5px;font-weight:700;color:var(--t4);padding:6px 8px 2px}
+.sideui .i{padding:4px 8px;border-radius:5px}
+.sideui .i.on{background:var(--blue-lt);color:var(--blue);font-weight:600}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--t3);margin-top:6px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:760px){.lists{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:14px 16px}
+.box h3{font-size:17px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.box li{margin:6px 0 6px 18px;color:var(--t2)}
+.box li span{color:var(--t4);font-size:13px}
+.foot{color:var(--t4);font-size:13px;margin-top:22px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1311 shared scenario · the customer's design compared with our mockup · fake funds, people and numbers</span></div>
+
+<header class="band"><div class="wrap">
+  <h1>Our KS-1311 mockup matches the customer's design in most places. Ten areas differ, and nine of the customer's features are missing from ours.</h1>
+  <p class="lead">The customer's design wins wherever the two disagree. <b>Item 1 is a question for the customer, not a change:</b> on Risk, their design edits the shared scenario "in place". Live v2 does the same today, which is what we reported as P1. Source: the customer's Shared Scenarios Dev Spec v2 (8/13/2026) and their mockup's screens 1–10, compared with our simulator from 2026-12-14.</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<div class="ctl"><div class="wrap">
+  <label id="l-kind">Show</label>
+  <div class="seg" role="group" aria-labelledby="l-kind" id="kind"></div>
+  <label id="l-view">Panes</label>
+  <div class="seg" role="group" aria-labelledby="l-view" id="view"></div>
+</div></div>
+
+<main class="band" style="padding-top:6px"><div class="wrap">
+  <div id="cards"></div>
+  <div class="lists" id="lists"></div>
+  <p class="foot">Customer files: <code>Aloha Modernization/Customer's Design/design-import/shared-scenarios/</code> (Dev Spec v2 is the source of truth; their README lists 4 places where their mockup disagrees with the spec, and the spec wins). Our files: <code>Harness/Documents/06_Agent_Drafts/mockups/2026-12-14_ks-1311-suggested-ui/</code>. The fund names, the people (Analyst A, Analyst B) and the numbers here are made up.</p>
+</div></main>
+
+<script>
+{
+const C = (h, cap) => `<div class="ui">${h}</div>${cap ? `<div class="cap">${cap}</div>` : ''}`;
+const chips = (c, b, r, cur) => {
+  const one = (k, v) => {
+    const cls = v === '✓' ? 'ok' : v === '—' ? 'na' : 'w';
+    const dim = cur && cur !== k ? ' style="opacity:.45"' : '';
+    return `<span class="chip ${cls}"${dim}>${k} ${v}</span>`;
+  };
+  return one('Cash', c) + one('Beta', b) + one('Risk', r);
+};
+
+const ITEMS = [
+/* ---------- differences ---------- */
+{id:'D1', k:'diff', v:['ask','Ask customer'], t:'Save rule: when does an edit reach the shared scenario?',
+ src:'Customer: spec §6 and §8 · screens 2, 3, 5, 7 · Ours: PO question 1, panel #7',
+ c: C(`<div class="row"><b>Risk · Scenario Testing</b><span class="grow"></span><span class="btn">Save</span><span class="btn">Run</span></div>
+   <div class="scroll" style="margin-top:6px"><table class="t"><tr><th>Asset</th><th class="r">Scenario flows</th><th>Tracking error</th></tr>
+   <tr class="grp"><td>Public equities</td><td class="r num">−40.00</td><td></td></tr>
+   <tr><td>Pali Long/Short Equity</td><td class="r"><span class="yb num">−40.00</span></td><td class="num">9.80%<span class="tag der">Derived</span></td></tr></table></div>
+   <div class="note info small" style="margin-top:8px">Yellow-bordered cells are the scenario's flows — editing one here edits the shared scenario, since you own it.</div>`)
+   + C(`<div class="row"><span class="muted">Fill-inputs popup footer:</span><span class="grow"></span><b class="small">You own this scenario · saves in place</b></div>
+   <div class="row"><span class="muted">Cash Forecast and Equity Beta:</span><span class="grow"></span><span class="btn">Save Scenario</span></div>`,
+   'Risk edits go to the shared scenario "in place". Cash Forecast and Equity Beta have their own Save Scenario button. Their design never shows an Unsaved state.'),
+ o: C(`<div class="row"><span class="sel">Q1 rebalance ▾</span>${chips('✓','✓','1')}<span class="chip uns">Unsaved</span><span class="grow"></span><span class="btn pri">Save to scenario</span></div>
+   <div class="note small" style="margin-top:8px">Not saved: Analyst B saved a newer version 2 min ago. <span class="btn" style="margin-left:6px">Reload</span></div>`,
+   'Any edit in any model stays Unsaved in all three until Save to scenario. Saving over a newer save is refused.'),
+ fix:'<b>Ask the customer:</b> on Risk, is an edit written to the shared scenario as soon as it is typed, or only on Save? Live v2 writes it immediately today (P1). PO question 1, and whether P1 is a bug, depend on the answer.'},
+
+{id:'D2', k:'diff', v:['chg','Change ours'], t:'Asset class is required for Risk too',
+ src:'Customer: spec §2 field table, §4.1 · screens 5, 7, 8 · Ours: PO question 8 (partly followed)',
+ c: C(`<div class="scroll"><table class="t"><tr><th>Asset</th><th class="r">Flows</th><th>TE</th><th>Benchmark</th><th>Alpha</th></tr>
+   <tr class="un"><td colspan="5">From the scenario — no asset class, so not rolled up yet</td></tr>
+   <tr><td>Makai Credit Partners<span class="tag new">New fund</span><div class="small muted">Drag into a group, or use + on the group that should hold it</div></td><td class="r num">+60.00</td><td class="need">! Needed</td><td class="need">! Needed</td><td class="need">! Needed</td></tr></table></div>`)
+   + C(`<div class="dlg"><h4>Calculation held — 2 flows are missing risk inputs</h4>
+   <div class="f"><span>Asset class</span><span><span class="sel">Choose an asset class ▾</span><div class="small muted">Required, and never filled in for you. It decides where the flow rolls up.</div></span></div></div>`,
+   'Run is held until the asset class is set, the same as for Beta.'),
+ o: C(`<div class="scroll"><table class="t"><tr><th>Asset</th><th class="r">Flows</th><th>TE</th><th>Benchmark</th></tr>
+   <tr class="un"><td colspan="4">⚠ Not placed — asset class needed</td></tr>
+   <tr class="mr"><td>Makai Credit Partners</td><td class="r num">+60.00</td><td class="num">0.080</td><td>MSCI ACWI</td></tr></table></div>
+   <div class="row" style="margin-top:8px">${chips('✓','1','✓','Risk')}<span class="grow"></span><span class="btn pri">Run</span></div>`,
+   'Risk can run without an asset class. The fund just sits outside every group.'),
+ fix:'<b>Change:</b> hold the Risk run until the asset class is set. This answers PO question 8: the asset class is required for both Beta and Risk.'},
+
+{id:'D3', k:'diff', v:['chg','Change ours'], t:'Beta is required for Cash Forecast',
+ src:'Customer: spec §2 field table · Ours: readiness() checks amount, both dates and type only',
+ c: C(`<div class="scroll"><table class="t"><tr><th>Field</th><th>Cash Forecast</th><th>Equity Beta</th><th>Risk</th></tr>
+   <tr><td>Beta</td><td><b>required</b></td><td>required</td><td class="muted">—</td></tr>
+   <tr><td>Asset class</td><td class="muted">—</td><td>required</td><td>required</td></tr>
+   <tr><td>Transaction type</td><td>required, starts as Trade Order</td><td class="muted">—</td><td class="muted">—</td></tr></table></div>
+   <div class="row" style="margin-top:8px">${chips('1','1','✓','Cash')}<span class="small muted">1 flow needs a beta</span></div>`),
+ o: C(`<div class="scroll"><table class="t"><tr><th>Fund</th><th>Beta</th><th class="r">Amount</th><th>Settlement</th></tr>
+   <tr class="mr"><td>Makai Credit Partners</td><td class="muted">empty</td><td class="r num">60.000</td><td class="num">03/31/2027</td></tr></table></div>
+   <div class="row" style="margin-top:8px">${chips('✓','1','✓','Cash')}</div>`,
+   'Cash Forecast shows ✓ even when the beta is empty.'),
+ fix:'<b>Change:</b> add beta to the Cash Forecast readiness check.'},
+
+{id:'D4', k:'diff', v:['chg','Change ours'], t:'Transaction type starts as Trade Order',
+ src:'Customer: spec §2, §4.1 · screen 2 · Ours: flows added in Risk or Equity Beta have an empty type',
+ c: C(`<div class="small muted" style="margin-bottom:6px">Cash Forecast, a flow added in Risk</div>
+   <div class="scroll"><table class="t"><tr><th>Fund</th><th>Cash settlement</th><th>Effective</th><th>Transaction type</th></tr>
+   <tr><td>Kona Ridge Global Macro</td><td>mm/dd/yyyy <span class="need">! Needed</span></td><td>mm/dd/yyyy <span class="need">! Needed</span></td><td><span class="sel">Trade Order ▾</span></td></tr></table></div>`,
+   'Only the two dates are Needed. The type is already set to Trade Order and can be changed.'),
+ o: C(`<div class="small muted" style="margin-bottom:6px">Cash Forecast, a flow added in Risk</div>
+   <div class="scroll"><table class="t"><tr><th>Fund</th><th>Cash settlement</th><th>Effective</th><th>Transaction type</th></tr>
+   <tr><td>Kona Ridge Global Macro</td><td><span class="amb">mm/dd/yyyy</span></td><td><span class="amb">mm/dd/yyyy</span></td><td><span class="amb">— Needed —</span></td></tr></table></div>`,
+   'The type is also Needed, so the Cash badge counts one more missing input.'),
+ fix:'<b>Change:</b> give every new flow the type Trade Order. Only the dates stay Needed.'},
+
+{id:'D5', k:'diff', v:['chg','Change ours'], t:'New scenario dialog',
+ src:'Customer: spec §7 · screens 4 (Beta) and 6 (Risk) · Ours: walkthrough 8',
+ c: C(`<div class="dlg"><h4>New scenario</h4>
+   <div class="small muted">Saved to the shared library — Cash Forecast and Equity Beta can open it straight away.</div>
+   <div class="f"><span>Name</span><span class="inp"></span></div>
+   <div class="f"><span>As of date</span><span><span class="inp num">12/11/2026</span><div class="small muted">Risk: from the tab's As of Date, can be changed. Beta: the endowment as-of, read-only.</div></span></div>
+   <div class="f"><span>Visibility</span><span><span class="rad on">Shared with KS IMG</span><span class="rad">Private to me</span></span></div>
+   <div class="f"><span>Start from</span><span><span class="rad on"><b>Copy the flows on screen</b> — 6 funds, +120.00 net</span><span class="rad">Start empty</span><span class="rad">Copy an existing scenario</span></span></div>
+   <div class="note info small" style="margin-top:8px">Built in Risk, so it carries no dates. Cash will need input until dates are entered.</div>
+   <div class="row" style="margin-top:8px"><span class="grow"></span><span class="btn pri">Create and run</span><span class="btn">Create only</span><span class="btn">Cancel</span></div></div>`),
+ o: C(`<div class="dlg"><h4>New scenario</h4>
+   <div class="f"><span>Name</span><span class="inp"></span></div>
+   <div class="f"><span>Visibility</span><span><span class="rad on">Private to me</span><span class="rad">Shared with KS IMG</span></span></div>
+   <div class="f"><span>Start from</span><span><span class="rad on">Empty</span><span class="rad">A copy of "Q1 rebalance"</span></span></div>
+   <div class="row" style="margin-top:8px"><span class="grow"></span><span class="btn pri">Create</span><span class="btn">Cancel</span></div></div>`,
+   'No as-of date. Starts empty by default, and can copy only the scenario that is open.'),
+ fix:'<b>Change:</b> rebuild the dialog: add the as-of date, make "Copy the flows on screen" the default, allow copying any scenario, add a note on what each model will still need, and add Create and run.'},
+
+{id:'D6', k:'diff', v:['chg','Change ours'], t:'Badges: Ready, Needs input, and "—" for not applicable',
+ src:'Customer: spec §3, §10 · screen 1 legend · Ours: badges show ✓ or a count',
+ c: C(`<div class="row">${chips('✓','2','—')}</div>
+   <div class="legend"><span><span class="chip ok">✓</span> Ready — every included flow has what this model needs</span><span><span class="chip w">2</span> Needs input — 2 flows still need inputs</span><span><span class="chip na">—</span> Not applicable — no flows included for this model</span></div>`,
+   'The status words are "Ready" and "Needs input", the same in every model. Readiness is worked out each time it is shown, never stored.'),
+ o: C(`<div class="row">${chips('✓','2','✓')}</div>`,
+   'A model with no flows included still shows ✓, and there is no "—" state.'),
+ fix:'<b>Change:</b> add the "—" state and use the words Ready and Needs input in tooltips, filters and messages.'},
+
+{id:'D7', k:'diff', v:['chg','Change ours'], t:'Where a value came from: Derived, Manual or ! Needed',
+ src:'Customer: spec §4, §8 · screens 2, 3, 5 · Ours: S chip, 🔒 lock and purple border',
+ c: C(`<div class="scroll"><table class="t"><tr><th>Field</th><th>Value</th></tr>
+   <tr><td>Tracking error</td><td class="num">4.20%<span class="tag der">Derived</span></td></tr>
+   <tr><td>Cash settlement</td><td class="num">01/15/2027<span class="tag man" title="Typed by Analyst A on 12/12/2026">Manual</span> <span class="small muted">Analyst A · 12/12/2026</span></td></tr>
+   <tr><td>Effective date</td><td>mm/dd/yyyy <span class="need">! Needed</span></td></tr></table></div>
+   <div class="legend"><span><span class="tag der">Derived</span> read live from the fund record, so it updates if the fund changes</span><span><span class="tag man">Manual</span> typed by a person; saves who and when</span></div>`),
+ o: C(`<div class="scroll"><table class="t"><tr><th>Fund</th><th>Beta</th><th>Tracking error</th></tr>
+   <tr><td>Hilo Treasury Ladder<span class="s">S</span></td><td class="num">0.05<span class="lock">🔒</span></td><td class="num">0.020<span class="lock">🔒</span></td></tr>
+   <tr class="mr"><td>Makai Credit Partners</td><td><span class="pb num">0.31</span></td><td><span class="amb">Needed</span></td></tr></table></div>`,
+   'The S chip and 🔒 mark Solovis values. The purple border means "changed since the last save". There is no Manual tag, and nothing records who typed a value or when.'),
+ fix:'<b>Change:</b> add the Derived, Manual and ! Needed tags, and save who typed each Manual value and when. The purple "changed" border can stay as our addition.'},
+
+{id:'D8', k:'diff', v:['chg','Change ours'], t:'Funds with no asset class: names, totals and a dropdown on the row',
+ src:'Customer: spec §4.1, §8 · screens 3 and 5 · Ours: "Not placed — asset class needed" in both models',
+ c: C(`<div class="small muted" style="margin-bottom:6px">Equity Beta</div><div class="scroll"><table class="t"><tr><th>Asset</th><th>Beta</th><th>Expected beta</th><th class="r">Flows</th></tr>
+   <tr class="un"><td colspan="4">Unassigned — no asset class, left out of the totals above · assign one to roll it up</td></tr>
+   <tr><td>Makai Credit Partners<span class="tag new">New fund</span> <span class="sel">Assign asset class… ▾</span></td><td class="need">! Needed</td><td class="muted">= Beta</td><td class="r num">+60.00</td></tr>
+   <tr class="tot"><td>Total endowment</td><td class="num">0.763</td><td class="num">0.769</td><td class="r num">0</td></tr></table></div>`,
+   'Choosing an asset class on the row moves the fund into that group and into the totals. On Risk the group is called "From the scenario — no asset class, so not rolled up yet".'),
+ o: C(`<div class="small muted" style="margin-bottom:6px">Equity Beta</div><div class="scroll"><table class="t"><tr><th>Asset</th><th>Beta</th><th class="r">Flows</th></tr>
+   <tr class="un"><td colspan="3">⚠ Not placed — asset class needed (added in Cash Forecast or Risk with a typed name)</td></tr>
+   <tr class="mr"><td>Makai Credit Partners</td><td><span class="amb">Needed</span></td><td class="r num">+60.00</td></tr></table></div>`,
+   'The asset class can only be set in the Add flow dialog or the review popup.'),
+ fix:'<b>Change:</b> use the customer\'s group names, keep these funds out of the totals, and add the asset-class dropdown on the row.'},
+
+{id:'D9', k:'diff', v:['chg','Change ours'], t:'Scenario picker',
+ src:'Customer: spec §3 · screens 1 and 10 · Ours: a plain dropdown on the scenario bar',
+ c: C(`<div class="list">
+   <div class="it"><span class="inp" style="width:100%">Search scenarios…</span><div class="small" style="margin-top:4px">☐ Only show scenarios ready for the Risk Model</div></div>
+   <div class="hd">My scenarios</div>
+   <div class="it on"><b>Q1 rebalance</b><div class="small muted">6 flows · built in Cash Forecast · edited 2h ago</div><div class="row">${chips('✓','1','2','Risk')}</div><div class="small need">2 flows need risk inputs</div></div>
+   <div class="it"><b>JPY hedge test</b><div class="small muted">3 flows · built in Equity Beta · Dec 3</div><div class="row">${chips('—','✓','3','Risk')}</div></div>
+   <div class="hd">Shared with me</div>
+   <div class="it"><b>FY27 pacing plan</b><div class="small muted">Analyst B · 11 flows · Dec 4 · read-only — duplicate to edit</div><div class="row">${chips('✓','✓','5','Risk')}</div></div>
+   <div class="it small" style="color:var(--blue)">Open full library →</div></div>`,
+   'Same list, order and words in all three models. The model you are in shows its badge in full colour, and each gap is described in that model\'s terms.'),
+ o: C(`<div class="row"><span class="sel">Q1 rebalance ▾</span>${chips('✓','1','2')}</div>
+   <div class="list" style="margin-top:6px"><div class="hd">Private</div><div class="it on">Q1 rebalance</div><div class="it">JPY hedge test</div>
+   <div class="hd">Shared by me</div><div class="it">Year-end cash</div><div class="hd">Shared with me</div><div class="it">Team base case</div></div>`,
+   'A plain dropdown with no search, no "ready" filter and no per-scenario details. Search and filters exist only in the separate scenario-list mockup.'),
+ fix:'<b>Change:</b> rebuild the picker: search, the "ready for this model" filter, My scenarios / Shared with me, a details line for each scenario, a gap line in this model\'s terms, and "Open full library →".'},
+
+{id:'D10', k:'diff', v:['chg','Change ours'], t:'Where Scenarios sits in the menu',
+ src:'Customer: README · every screen\'s sidebar · Ours: a separate Library group',
+ c: C(`<div class="sideui"><div class="g">MODELS</div><div class="i">Risk Model</div><div class="i">Cash Forecast Model</div><div class="i">Equity Beta Model</div><div class="i on">Scenarios</div></div>`),
+ o: C(`<div class="sideui"><div class="g">LIBRARY</div><div class="i on">Scenarios</div><div class="g">MODELS · SAME SCENARIO</div><div class="i">Cash Forecast</div><div class="i">Equity Beta</div><div class="i">Risk</div></div>`),
+ fix:'<b>Change:</b> put Scenarios under Models as the fourth item, and use the menu names the customer uses.'},
+
+/* ---------- missing in ours ---------- */
+{id:'M1', k:'miss', v:['add','Add to ours'], t:'Notice above the table when the scenario is incomplete',
+ src:'Customer: spec §5.1, §5.2 · screens 2, 3, 5',
+ c: C(`<div class="note"><b>!</b> 2 of 4 flows need settlement and effective dates. This scenario was built in the Risk Model, which carries no dates. <span class="btn" style="margin-left:6px">Enter dates</span></div>`,
+   'It appears whenever the loaded scenario is incomplete for this model, and disappears as soon as the last gap is filled. Nothing pops up on its own when the scenario is opened.'),
+ o: C(`<div class="row"><span class="sel">Q1 rebalance ▾</span>${chips('2','✓','✓','Cash')}</div>`,'Only the badge on the scenario bar. No notice.'),
+ fix:'<b>Add:</b> the notice, in all three models.'},
+
+{id:'M2', k:'miss', v:['add','Add to ours'], t:'Fill-inputs window: what was resolved automatically, then only the gaps',
+ src:'Customer: spec §5 · screens 7 and 8',
+ c: C(`<div class="dlg"><h4>Complete risk inputs</h4>
+   <div class="note ok small">✓ 4 flows resolved from fund data — Kona Ridge, Hilo, Pali, Manoa. Nothing needed from you.</div>
+   <div style="margin-top:8px"><b>Waimea Pacific Fund II</b><span class="tag new">New fund</span> <span class="small muted">+100.00 · Non-US Developed Equity<span class="tag man">Manual</span></span></div>
+   <div class="f"><span>Tracking error</span><span class="inp need">Needed</span></div>
+   <div class="f"><span>Benchmark</span><span class="sel">Choose a benchmark ▾</span></div>
+   <div class="f"><span>Alpha correlation</span><span class="inp need">Needed</span></div>
+   <div class="f"><span>Beta</span><span><span class="inp need">Needed</span> <span class="small muted">Also needed by Equity Beta</span></span></div>
+   <div class="row" style="margin-top:8px"><span class="small muted">You own this scenario · saves in place</span><span class="grow"></span><span class="btn">Back to flows</span></div></div>`,
+   'Opens from the notice, from any Needed cell (showing just that flow, with a link to all of them) or from "Fill missing inputs". A centred popup for up to 4 flows, a side panel for more. A blocked run opens it with two ways out: fill the values in, or leave those flows out of this model.'),
+ o: C(`<div class="dlg"><h4>Risk · 2 funds need inputs</h4><div class="small">Waimea Pacific Fund II — tracking error, benchmark, alpha</div>
+   <div class="row" style="margin-top:6px"><span class="btn">Leave this flow out of this model</span><span class="btn pri">Fill in Risk ▸</span></div></div>`,
+   'A list opened from the badge, plus a "Run held" dialog. It does not show what was resolved, and it is always the same size.'),
+ fix:'<b>Add:</b> the "N flows resolved from fund data" line, only the missing fields for each flow, the three ways to open it, and the side panel for more than 4 flows.'},
+
+{id:'M3', k:'miss', v:['add','Add to ours'], t:'Save as… in Equity Beta and Risk',
+ src:'Customer: spec §7, §8 · screens 3, 5, 6',
+ c: C(`<div class="row"><span class="sel">Q1 rebalance ▾</span>${chips('✓','1','2','Risk')}<span class="btn">+ New scenario</span><span class="btn">Save as…</span></div>
+   <div class="small muted" style="margin-top:6px">Typing flows without picking a scenario still works. Save as… turns what you typed into a scenario the other two models can open.</div>`),
+ o: C(`<div class="row"><span class="sel">Q1 rebalance ▾</span>${chips('✓','1','2')}<span class="btn">+ New scenario</span><span class="btn pri">Save to scenario</span></div>`,'There is no Save as…, and flows cannot be typed without a scenario open.'),
+ fix:'<b>Add:</b> Save as… in Equity Beta and Risk, and let people type flows before picking a scenario.'},
+
+{id:'M4', k:'miss', v:['add','Add to ours'], t:'Expected Beta column: "= Beta at fund level"',
+ src:'Customer: spec §8 · screens 3 and 4',
+ c: C(`<div class="scroll"><table class="t"><tr><th>Asset</th><th>Beta</th><th>Expected beta <span class="small muted">= Beta at fund level</span></th><th class="r">Scenario NAV</th></tr>
+   <tr class="grp"><td>Absolute Return</td><td class="num">0.311</td><td class="num">0.312</td><td class="r num">3,664.72</td></tr>
+   <tr><td>Kona Ridge Global Macro<span class="tag der">Derived</span></td><td class="num">0.100</td><td class="num">0.100</td><td class="r num">462.60</td></tr></table></div>`,
+   'Expected Beta is calculated, never typed. It only differs from Beta at the roll-up.'),
+ o: C(`<div class="scroll"><table class="t"><tr><th>Asset</th><th>Beta</th><th class="r">Scenario NAV</th></tr><tr class="grp"><td>Absolute Return</td><td class="num">0.311</td><td class="r num">3,664.72</td></tr></table></div>`,'No Expected Beta column.'),
+ fix:'<b>Add:</b> the Expected Beta column to Equity Beta and to the review popup.'},
+
+{id:'M5', k:'miss', v:['add','Add to ours'], t:'Scenarios page: one row per flow, every field of each model, and version history',
+ src:'Customer: spec §8 · screen 9',
+ c: C(`<div class="row"><b>Q1 rebalance</b>${chips('✓','1','2')}<span class="grow"></span><span class="btn">Share</span><span class="btn pri">Fill missing inputs</span><span class="btn">Version history</span></div>
+   <div class="small muted" style="margin:4px 0 6px">6 flows · built in Cash Forecast · shared with KS IMG · you own it, so every field is editable here</div>
+   <div class="scroll"><table class="t"><tr><th>Fund</th><th>Asset class</th><th class="r">Amount</th><th>Settle</th><th>Effective</th><th>Type</th><th>Beta</th><th>TE</th><th>Benchmark</th><th>α corr</th></tr>
+   <tr><td>Kona Ridge Global Macro</td><td>Absolute Return</td><td class="r num">+50.00</td><td class="num">01/15/27</td><td class="num">01/15/27</td><td>Trade Order</td><td class="num">0.100</td><td class="num">4.20%</td><td>HFRI Macro</td><td class="num">0.35</td></tr>
+   <tr><td>Waimea Pacific Fund II<span class="tag new">New</span></td><td>Non-US Dev Equity</td><td class="r num">+100.00</td><td class="num">03/01/27</td><td class="num">02/27/27</td><td>Trade Order</td><td class="need">Needed</td><td class="need">Needed</td><td class="need">Needed</td><td class="need">Needed</td></tr>
+   <tr><td>Makai Credit Partners<span class="tag new">New</span></td><td class="need">Needed</td><td class="r num">+60.00</td><td class="num">03/31/27</td><td class="num">03/30/27</td><td>Trade Order</td><td class="need">Needed</td><td class="need">Needed</td><td class="need">Needed</td><td class="need">Needed</td></tr></table></div>
+   <div class="small" style="margin-top:6px">Cash Forecast can run today. Beta needs 1 flow, Risk needs 2 — one of them an asset class.</div>`,
+   'Fill everything in here once, and the scenario opens complete in all three models. A shared scenario is read-only here, with "Duplicate to edit" and "Open in a model".'),
+ o: C(`<div class="scroll"><table class="t"><tr><th>Fund</th><th>Cash</th><th>Beta</th><th>Risk</th></tr>
+   <tr><td>Kona Ridge Global Macro</td><td class="need" style="color:var(--up)">✓</td><td style="color:var(--up)">✓</td><td style="color:var(--up)">✓</td></tr>
+   <tr><td>Makai Credit Partners</td><td style="color:var(--up)">✓</td><td class="need">Needed</td><td class="need">Needed</td></tr></table></div>
+   <div class="small muted" style="margin-top:6px">rev 11 · shared</div>`,
+   'One row per fund, showing ✓ or Needed for each model. It cannot be edited here, and the only history is a revision number.'),
+ fix:'<b>Add:</b> one row per flow with every field of each model, editable in place by the owner, plus Share, Fill missing inputs and version history.'},
+
+{id:'M6', k:'miss', v:['add','Add to ours'], t:'Warning: flows that settle after the Risk as-of date',
+ src:'Customer: spec §9 · screen 9 · Note: live v2 shows this warning with the wrong date (P4)',
+ c: C(`<div class="note"><b>!</b> 2 flows settle after the risk as-of date (12/11/2026). The Risk Model is point-in-time. Include them anyway, or run only flows effective on or before the as-of date?
+   <div class="row" style="margin-top:6px"><span class="btn">Include all</span><span class="btn">Filter to as-of date</span></div></div>`),
+ o: C(`<div class="small">☐ Filter to as-of date (only flows settling on or before it)</div>`,'Only a checkbox on the Risk page. No warning that says how many flows it affects.'),
+ fix:'<b>Add:</b> the warning on the Scenarios page and on Risk, using the Risk page\'s as-of date (which also fixes P4).'},
+
+{id:'M7', k:'miss', v:['add','Add to ours'], t:'Confirm before running Cash Forecast with new funds',
+ src:'Customer: spec §9 (text only, no screen; drawn here from the text)',
+ c: C(`<div class="dlg"><h4>2 new funds in this cash run</h4><div class="small">Waimea Pacific Fund II and Makai Credit Partners have no settlement history. Run with the dates you typed?</div>
+   <div class="row" style="margin-top:8px"><span class="grow"></span><span class="btn">Review dates</span><span class="btn pri">Run anyway</span></div></div>`,
+   'So that a typed date is never treated as known.'),
+ o: C(`<div class="row"><span class="grow"></span><span class="btn pri">▶ Calculate Impact</span></div>`,'Runs without asking.'),
+ fix:'<b>Add:</b> the confirmation. The wording is ours, because the customer has no screen for it.'},
+
+{id:'M8', k:'miss', v:['add','Add to ours'], t:'A duplicate remembers which scenario it was copied from',
+ src:'Customer: spec §6 · screen 9',
+ c: C(`<div class="row"><b>FY27 pacing plan (copy)</b><span class="small muted">Copied from "FY27 pacing plan" by Analyst B · independent from then on</span></div>`),
+ o: C(`<div class="row"><b>FY27 pacing plan (copy)</b><span class="small muted">private · yours</span></div>`,'It doesn\'t record where it was copied from.'),
+ fix:'<b>Add:</b> save the source scenario on each duplicate and show it under the name.'},
+
+{id:'M9', k:'miss', v:['add','Add to ours'], t:'Risk: drag a fund into a group, or add it with the group\'s +',
+ src:'Customer: spec §4.1 · screen 5',
+ c: C(`<div class="scroll"><table class="t"><tr><th>Asset</th><th class="r">Flows</th><th></th></tr>
+   <tr class="grp"><td>Absolute Return</td><td class="r num">+75.00</td><td class="r"><span class="btn">+</span></td></tr>
+   <tr class="un"><td colspan="3">From the scenario — no asset class, so not rolled up yet</td></tr>
+   <tr><td>⠿ Makai Credit Partners <span class="small muted">drag into a group</span></td><td class="r num">+60.00</td><td></td></tr></table></div>`,
+   'Adding a fund with + on a group sets its asset class automatically. The dropdown is only for flows that arrived from another model.'),
+ o: C(`<div class="row"><span class="btn">+ Add flow</span><span class="small muted">The asset class is picked in the dialog</span></div>`,'No + on each group, and no dragging.'),
+ fix:'<b>Add:</b> + on each asset-class group and drag into a group on Risk.'}
+];
+
+const SAME = [
+  ['One scenario library shared by all three models', 'screen 1'],
+  ['Three badges in the same order wherever a scenario appears', 'spec §3'],
+  ['Incomplete scenarios are never hidden by default; "ready only" is an opt-in filter', 'spec §3'],
+  ['Only the owner edits; anyone else uses Duplicate to edit', 'spec §6'],
+  ['Missing risk inputs stay empty and Needed, never v1 defaults', 'spec §4 · our PO question 3'],
+  ['Each flow can be included or left out per model', 'spec §3'],
+  ['One signed amount means the same thing in all three models', 'spec §2'],
+  ['A scenario built in Risk opens in Cash Forecast needing both dates', 'spec §4.1']
+];
+const OURS = [
+  ['Several cash rows per fund, with a read-only sum on Equity Beta and Risk', 'PO question 2; the customer only shows one flow per fund'],
+  ['Manual & changed funds review popup', 'walkthrough 10'],
+  ['Scenario list at scale: search tokens, pin, hide, sort, group, "You own 7/10"', 'separate mockup'],
+  ['Refusing a save over a colleague\'s newer save', 'PR 165 and PR 137; depends on item 1'],
+  ['A flow with no date counts on the as-of date', 'PO question 4'],
+  ['Remove confirms the row count; no row cap; fund Clone makes "… (clone)"; a "same fund, date & type" chip', 'PO questions 5, 6, 7, 9'],
+  ['Purple rows for manual funds and purple borders for changed fields', 'visual cues'],
+  ['A separate "Save risk draft" for the dated risk table', 'Risk only']
+];
+
+const KINDS = [['all','All'],['diff','Differences'],['miss','Missing in ours'],['same','Same'],['ours','Ours only']];
+const VIEWS = [['b','Side by side'],['c','Customer only'],['o','Ours only']];
+let kind = 'all', view = 'b';
+
+const card = x => `<section class="card k-${x.k}" id="${x.id}" data-k="${x.k}">
+  <div class="ch"><span class="id">${x.id}</span><h2>${x.t}</h2><span class="vd ${x.v[0]}">${x.v[1]}</span><div class="src">${x.src}</div></div>
+  <div class="panes"><div class="pane c"><div class="ph"><i></i>Customer design (wins)</div>${x.c}</div>
+  <div class="pane o"><div class="ph"><i></i>Our mockup today</div>${x.o}</div></div>
+  <div class="fix">${x.fix}</div></section>`;
+
+document.getElementById('cards').innerHTML = ITEMS.map(card).join('');
+document.getElementById('lists').innerHTML =
+  `<div class="box" data-k="same"><h3><span class="vd same">Same</span>Already the same in both (${SAME.length})</h3><ul>${SAME.map(s => `<li>${s[0]} <span>· ${s[1]}</span></li>`).join('')}</ul></div>
+   <div class="box" data-k="ours"><h3><span class="vd ours">Ours only</span>Not in the customer's design (${OURS.length})</h3><ul>${OURS.map(s => `<li>${s[0]} <span>· ${s[1]}</span></li>`).join('')}</ul>
+   <p class="small muted" style="margin-top:8px">Keep these as our proposals, and label them as going beyond the customer's design.</p></div>`;
+
+const count = k => ITEMS.filter(x => x.k === k).length;
+const FIGS = [['diff','fd',count('diff'),'differ, customer wins'],['miss','fm',count('miss'),'missing in ours'],['same','fs',SAME.length,'already the same'],['ours','fo',OURS.length,'ours only']];
+document.getElementById('figs').innerHTML = FIGS.map(f => `<button class="fig ${f[1]}" id="fig-${f[0]}" data-kind="${f[0]}"><div class="v num">${f[2]}</div><div class="k">${f[3]}</div></button>`).join('');
+
+const seg = (el, list, cur, key) => { el.innerHTML = list.map(o => `<button id="${key}-${o[0]}" data-${key}="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join(''); };
+const apply = () => {
+  seg(document.getElementById('kind'), KINDS, kind, 'kind');
+  seg(document.getElementById('view'), VIEWS, view, 'view');
+  document.body.className = 'v-' + view;
+  document.querySelectorAll('[data-k]').forEach(n => n.classList.toggle('hide', kind !== 'all' && n.dataset.k !== kind));
+  document.getElementById('lists').classList.toggle('hide', kind === 'diff' || kind === 'miss');
+  document.getElementById('lists').style.gridTemplateColumns = (kind === 'same' || kind === 'ours') ? 'minmax(0,1fr)' : '';
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-kind],[data-view]');
+  if (!b) return;
+  if (b.dataset.kind) { kind = b.dataset.kind; if (b.classList.contains('fig')) document.getElementById('kind').scrollIntoView({block:'nearest'}); }
+  if (b.dataset.view) view = b.dataset.view;
+  apply();
+});
+apply();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- context pack: aloha-ui-rewrite. Light theme measured on aloha-v2, same sheet as the KS-1241 series. -->
+<html lang="en"><head><meta charset="utf-8"><title>KS-1322 CC-1b Overview links</title>
+<link rel="stylesheet" href="../2026-11-30_ks-1266-pipeline/mockup.css">
+<style>
+  body { width: 980px; }
+  table { font-variant-numeric: tabular-nums; }
+  th.n, td.n { text-align: right; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; }
+  td.grp { font-weight: 700; }
+  td.plain { color: var(--t2); }
+  a.fund { color: var(--blue); font-weight: 600; text-decoration: underline; }
+  .where { display: block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; color: var(--t4); font-weight: 400; text-decoration: none; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="banner"><b>MOCKUP</b><span>KS-1322 · CC-1b — Asset Overview fund rows · relates KS-1316 · BA, 2026-12-10</span></div>
+<div class="main">
+  <h1 style="font-size:18px">Total Endowment → Overview → asset table</h1>
+  <div class="sub">A fund row opens its fund page in a new tab. Cash and the policy rows stay plain text. Figures are the 10 Dec 2026 book. Two funds are drawn; the sandbox table had 10 public links and 137 private links.</div>
+
+  <div class="ba" style="grid-template-columns:1fr">
+    <div class="now"><div class="lbl">CONCEPTIA TODAY · THE FUND NAME IS PLAIN TEXT</div><div class="box">
+      <table>
+        <thead><tr><th>Asset</th><th class="n">Beta</th><th class="n">Est daily NAV</th></tr></thead>
+        <tbody>
+          <tr><td class="grp">▼ Domestic Equity</td><td class="n"></td><td class="n"></td></tr>
+          <tr><td class="plain">Biotechnology Value Fund, L.P.</td><td class="n">1.09</td><td class="n">261,485,507</td></tr>
+          <tr><td class="grp">Total Cash</td><td class="n">0.00</td><td class="n">364,081,056</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:10px 12px 12px; font-size:13px; color:var(--dn)">Clicking Biotechnology Value Fund, L.P. stays on the dashboard. The cursor is not a pointer. There is no link.</div>
+    </div></div>
+
+    <div class="fix"><div class="lbl">EXPECTED · THE SANDBOX LINKS</div><div class="box">
+      <table>
+        <thead><tr><th>Asset</th><th class="n">Beta</th><th class="n">Est daily NAV</th></tr></thead>
+        <tbody>
+          <tr><td class="grp">▼ Domestic Equity</td><td class="n"></td><td class="n"></td></tr>
+          <tr><td class="hl"><span class="pin">1</span> <a class="fund">Biotechnology Value Fund, L.P.</a><span class="where">/funds/public/477?source=solovis · new tab</span></td><td class="n">1.09</td><td class="n">261,485,507</td></tr>
+          <tr><td class="grp">▼ US Venture Capital</td><td class="n"></td><td class="n"></td></tr>
+          <tr><td class="hl"><span class="pin">2</span> <a class="fund">YC II LP</a><span class="where">/managers/Y Combinator (YC)/funds/280?source=solovis · new tab</span></td><td class="n">1.52</td><td class="n">435,996,245</td></tr>
+          <tr><td><span class="pin">3</span> Total Cash</td><td class="n">0.00</td><td class="n">364,081,056</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="notes">
+    <h3>Expected (as the sandbox, 10 Dec 2026)</h3>
+    <ol>
+      <li><span class="pin">1</span> A public fund row is a link and opens <code>/funds/public/:id?source=solovis</code> in a new tab. Biotechnology Value Fund, L.P. is <code>/funds/public/477?source=solovis</code>.</li>
+      <li><span class="pin">2</span> A private fund row opens <code>/managers/:manager/funds/:id?source=solovis</code> in a new tab. YC II LP is <code>/managers/Y Combinator (YC)/funds/280?source=solovis</code>.</li>
+      <li><span class="pin">3</span> Total Cash stays plain text. The three policy rows stay plain text too. Group headers stay as they are.</li>
+    </ol>
+    <p class="src">Build status: shipped on the sandbox, not built on Conceptia. On Conceptia the checked row was <code>overview-row-148</code>. Group rows and the cash group were already plain there, which is what this ticket keeps.</p>
+  </div>
+</div>
+</body></html>

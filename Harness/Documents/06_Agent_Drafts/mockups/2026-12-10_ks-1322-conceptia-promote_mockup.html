@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- context pack: aloha-ui-rewrite. Tokens from Design_Reference.md. Dark is the base. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS-1322 mockup</title>
+<script>
+function setTheme(mode){
+  if(mode==="light") document.documentElement.setAttribute("data-theme","light");
+  else document.documentElement.removeAttribute("data-theme");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-theme-btn")===mode);
+  });
+}
+</script>
+<style>
+:root{--bg:#0d1117;--bg2:#161b27;--bg3:#1e2536;--bg4:#252e42;--t1:#f6f9ff;--t2:#e4ecf7;--t3:#c0cede;--t4:#90a4bc;
+--border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.07);
+--up:#10b981;--up-lt:rgba(16,185,129,.12);--dn:#f43f5e;--dn-lt:rgba(244,63,94,.12);
+--blue:#3b82f6;--blue-lt:rgba(59,130,246,.12);--amber:#f59e0b;--amber-lt:rgba(245,158,11,.12);
+--purple:#8b5cf6;--inp:#252e42}
+[data-theme="light"]{--bg:#eef2f7;--bg2:#ffffff;--bg3:#e2e8f0;--bg4:#d4dce8;--t1:#060d14;--t2:#0f1e2e;--t3:#1e3248;--t4:#3a536b;
+--border:rgba(0,0,0,.13);--border2:rgba(0,0,0,.08);
+--up:#047857;--up-lt:rgba(4,120,87,.10);--dn:#be123c;--dn-lt:rgba(190,18,60,.10);
+--blue:#1d4ed8;--blue-lt:rgba(29,78,216,.10);--amber:#b45309;--amber-lt:rgba(180,83,9,.10);
+--purple:#6d28d9;--inp:#e8edf4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t2);font:400 13px/1.5 Inter,system-ui,"Segoe UI",sans-serif}
+.pg{width:1180px;margin:0 auto;padding:28px 28px 40px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.key{font:500 12px "IBM Plex Mono",monospace;padding:3px 9px;border-radius:4px;color:#fff;background:var(--up)}
+.tag{font:500 11px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:4px;background:var(--bg3);color:var(--t3)}
+h1{font-size:21px;font-weight:500;color:var(--t1);margin:10px 0 4px}
+.lede{color:var(--t3);margin:0 0 14px;max-width:980px}
+.themes{margin-left:auto;display:flex;gap:6px}
+.themes button{font:500 11px "IBM Plex Mono",monospace;padding:4px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg3);color:var(--t3);cursor:pointer}
+.themes button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.pane{background:var(--bg2);border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.cap{padding:8px 12px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.cap.new{background:var(--up-lt);color:var(--up)}
+.stage{padding:14px;background:var(--bg);min-height:280px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:12px}
+.card h2{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--t1)}
+.muted{color:var(--t4);font-size:12px}
+.crumb{font-size:12px;color:var(--t4);margin-bottom:8px}
+.crumb b{color:var(--t1);font-weight:500}
+.banner{margin-top:10px;padding:8px 10px;border-radius:5px;background:var(--amber-lt);color:var(--amber);font-size:12px;position:relative}
+.link{color:var(--blue);text-decoration:underline;font-weight:500}
+.row{display:grid;grid-template-columns:16px 1.6fr .7fr .8fr;gap:6px;padding:6px 0;border-bottom:1px solid var(--border2);font-size:12px;color:var(--t3)}
+.row.h{font:500 10px "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--t4)}
+.grp{font-weight:500;color:var(--t1);padding-top:8px}
+.field{margin-top:8px}
+.lbl{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--t4)}
+.in{margin-top:3px;height:30px;border:1px solid var(--border);border-radius:5px;background:var(--inp);padding:5px 8px;color:var(--t1);display:flex;align-items:center}
+.n{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--amber);color:#fff;font:500 11px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.n.i{position:static;flex:none}
+.rel{position:relative}
+.notes{margin-top:16px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:14px 16px}
+.notes h3{margin:0 0 8px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--t4)}
+.nl{display:flex;gap:10px;align-items:flex-start;margin:7px 0;color:var(--t3)}
+.nl b{color:var(--t1);font-weight:500}
+.st{font:500 10.5px "IBM Plex Mono",monospace;padding:2px 7px;border-radius:4px}
+.st.no{background:var(--dn-lt);color:var(--dn)}
+.st.ok{background:var(--up-lt);color:var(--up)}
+.ft{margin-top:14px;font-size:11px;color:var(--t4)}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd">
+    <span class="key">KS-1322</span>
+    <span class="tag">Story · CC-1</span>
+    <span class="tag">Parent KS-1321</span>
+    <div class="themes">
+      <button type="button" data-theme-btn="dark" class="on" onclick="setTheme('dark')">Dark</button>
+      <button type="button" data-theme-btn="light" onclick="setTheme('light')">Light</button>
+    </div>
+  </div>
+  <h1>Conceptia shows the three results the sandbox already has</h1>
+  <p class="lede">This story does not invent a new screen. After the sandbox build is on Conceptia, these three places match the sandbox. On 10 Dec 2026 each one was <span class="st ok">on the sandbox</span> and <span class="st no">not on Conceptia</span>.</p>
+  <div class="grid3">
+    <div class="pane">
+      <div class="cap new">1 · Unknown fund</div>
+      <div class="stage">
+        <div class="card rel">
+          <span class="n">1</span>
+          <div class="crumb">Public Funds / <b>Fund not found</b> / Overview</div>
+          <h2>Fund not found</h2>
+          <p class="muted">This fund could not be found.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pane">
+      <div class="cap new">2 · Asset Overview row</div>
+      <div class="stage">
+        <div class="card rel">
+          <span class="n">2</span>
+          <div class="row h"><span></span><span>Asset</span><span>Beta</span><span>Est daily NAV</span></div>
+          <div class="grp">▼ Domestic Equity</div>
+          <div class="row"><span></span><span class="link">Biotechnology Value Fund, L.P.</span><span>1.09</span><span>261,485,507</span></div>
+          <div class="grp">▼ US Venture Capital</div>
+          <div class="row"><span></span><span class="link">YC II LP</span><span>1.52</span><span>435,996,245</span></div>
+          <div class="row"><span></span><span>Total Cash</span><span>0.00</span><span>364,081,056</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pane">
+      <div class="cap new">3 · Private manager defaults</div>
+      <div class="stage">
+        <div class="card rel">
+          <span class="n">3</span>
+          <div class="crumb">Private Funds / <b>Francisco Partners</b></div>
+          <div class="banner">Add a custom risk benchmark in Model Parameters to compare the funds.</div>
+          <div class="field"><div class="lbl">Asset class</div><div class="in">Buyout</div></div>
+          <div class="field"><div class="lbl">Geography</div><div class="in">United States</div></div>
+          <div class="field"><div class="lbl">Effective date</div><div class="in">2026-09-30</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">
+    <h3>Callouts</h3>
+    <div class="nl"><span class="n i">1</span><div><b>Fund not found.</b> <span class="mono">/funds/public/99999999</span> and a real id with no <span class="mono">?source=</span> both use this title and this sentence. The working fund address still needs <span class="mono">?source=solovis</span> or <span class="mono">?source=pipeline</span>. Build status: shipped on the sandbox, not built on Conceptia.</div></div>
+    <div class="nl"><span class="n i">2</span><div><b>The fund name is a link and opens a new tab.</b> A public row goes to <span class="mono">/funds/public/:id?source=solovis</span>. A private row goes to <span class="mono">/managers/:manager/funds/:id?source=solovis</span>. Cash rows and the policy rows stay plain text. Build status: shipped on the sandbox, not built on Conceptia.</div></div>
+    <div class="nl"><span class="n i">3</span><div><b>Defaults are filled, and the page asks only for a custom risk benchmark.</b> Asset Class is the first class (Buyout on this check). Geography is United States. The effective date is filled. No Cambridge comparison prompt. The report still waits until a benchmark is added. Build status: shipped on the sandbox, not built on Conceptia.</div></div>
+  </div>
+  <div class="ft">Proposal for KS-1322. It uses the Aloha v2 tokens. It is not a pixel spec. Figures are the 10 Dec 2026 book. Dark is the default theme; Light uses the same tokens.</div>
+</div>
+</body>
+</html>
