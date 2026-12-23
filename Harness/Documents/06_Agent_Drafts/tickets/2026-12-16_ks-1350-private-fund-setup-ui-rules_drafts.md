@@ -1,11 +1,11 @@
 # KS-1350 — Private Fund tab UI rules · ticket drafts
 
-**Status:** rev 1 · **PV-1 filed 2026-12-16 as [KS-1364](https://gendvn.atlassian.net/browse/KS-1364)** (parent KS-1343, 4 labels, Relates KS-670/KS-1158/KS-1350, sprint 7 - Aloha v2, assignee Bình Hà Khoa for review; Jira had defaulted it to quan) · **C1 posted on KS-1355 (comment 21746), C2 posted on KS-1350 (comment 21747)** 2026-12-16 · **Result doc attached to KS-1350 (attachment 16018; replaced 16016, which had the wrong Fund Name sentence)** · **Mockup attached to KS-1364 (attachment 16017)** · KS-1364 description corrected 2026-12-16 (Fund Name sentence) · PV-2, PV-3 held for PO · **Date:** 2026-12-16 · **Pack:** `aloha-ui-rewrite` · **Parent:** [KS-1343](https://gendvn.atlassian.net/browse/KS-1343)
+**Status:** rev 2 (2026-12-23): **PV-2 and PV-3 withdrawn** (test error), **PV-7 filed as [KS-1430](https://gendvn.atlassian.net/browse/KS-1430)** (parent KS-1343, Relates KS-1350/KS-760, assignee quan by Jira default, sprint 7 - Aloha v2) · **C3 posted over comment 21747** · **recheck doc attached to KS-1350 (attachment 16038)**; 16018 is still there · **PV-1 filed 2026-12-16 as [KS-1364](https://gendvn.atlassian.net/browse/KS-1364)** (parent KS-1343, 4 labels, Relates KS-670/KS-1158/KS-1350, sprint 7 - Aloha v2, assignee Bình Hà Khoa for review; Jira had defaulted it to quan) · **C1 posted on KS-1355 (comment 21746), C2 posted on KS-1350 (comment 21747)** 2026-12-16 · **Result doc attached to KS-1350 (attachment 16018; replaced 16016, which had the wrong Fund Name sentence)** · **Mockup attached to KS-1364 (attachment 16017)** · KS-1364 description corrected 2026-12-16 (Fund Name sentence) · **Date:** 2026-12-16 · **Pack:** `aloha-ui-rewrite` · **Parent:** [KS-1343](https://gendvn.atlassian.net/browse/KS-1343)
 **Result doc:** `Aloha Modernization/01_UI_Rewrite_KS-1102/Fund_Setup_UI_Rules_Private_v1_vs_v2lab_2026-12-16.md`
 
 ## Decide before filing
 
-1. **PV-2 and PV-3 depend on the PO.** v1 locks Lowest Level and Tracking Error on Private but not on Public. If the v1 Private lock is the rule, file both. If v2 meant to use the Public rule, drop them.
+1. **PV-2 and PV-3 are withdrawn.** v1 does not lock these fields on Private. C3 replaced comment 21747 on 2026-12-23. Attachment 16018 on KS-1350 still has the old claim.
 2. **PV-4 is not a new bug.** Post C1 on KS-1355 to widen it to Private, rather than filing a duplicate.
 3. **Assignee.** KS-1351 to KS-1356 went to quan. Use the same for PV-1 to PV-3?
 
@@ -14,8 +14,10 @@
 | Draft | Type | Summary | Sev | Links |
 |---|---|---|---|---|
 | PV-1 → [KS-1364](https://gendvn.atlassian.net/browse/KS-1364) | Bug | FT-PV1 — Private Fund Setup tab: no Fund List dropdown or Pipeline Link | Medium | parent KS-1343 · relates KS-1350, KS-670 |
-| PV-2 | Bug | FT-PV2 — Private Fund Setup tab: Lowest Level Sub-Asset Class editable and required | Medium | parent KS-1343 · relates KS-1350, KS-1356 |
-| PV-3 | Bug | FT-PV3 — Private Fund Setup tab: Tracking Error editable and required | Medium | parent KS-1343 · relates KS-1350 |
+| ~~PV-2~~ withdrawn | Bug | FT-PV2 — Private Fund Setup tab: Lowest Level Sub-Asset Class editable and required | Medium | parent KS-1343 · relates KS-1350, KS-1356 |
+| ~~PV-3~~ withdrawn | Bug | FT-PV3 — Private Fund Setup tab: Tracking Error editable and required | Medium | parent KS-1343 · relates KS-1350 |
+| PV-7 → [KS-1430](https://gendvn.atlassian.net/browse/KS-1430) | Bug | FT-PV7 — Fund Setup tab: Business Address has no address completion and loses line breaks | Medium | parent KS-1343 · relates KS-1350, KS-760 |
+| C3 → posted 21747 | Edit | on KS-1350: replace comment 21747 | — | — |
 | C1 → posted 21746 | Comment | on KS-1355: same rule gap on Private | — | — |
 | C2 → posted 21747 | Comment | on KS-1350: verdict | — | — |
 
@@ -60,7 +62,7 @@ KS-1343
 
 ---
 
-## PV-2 — Bug
+## PV-2 — Bug (WITHDRAWN 2026-12-23, do not file)
 
 **Summary:** `FT-PV2 — Private Fund Setup tab: Lowest Level Sub-Asset Class editable and required`
 
@@ -97,7 +99,7 @@ KS-1343
 
 ---
 
-## PV-3 — Bug
+## PV-3 — Bug (WITHDRAWN 2026-12-23, do not file)
 
 **Summary:** `FT-PV3 — Private Fund Setup tab: Tracking Error editable and required`
 
@@ -159,4 +161,61 @@ Posted text differs from this draft: PV-2/PV-3 lines say "bug drafted, held for 
 - Custom Risk Benchmark default row missing: same as Q3 / KS-1326.
 
 Not covered: Save, non-Drawdown Private funds. Result doc attached.
+```
+
+---
+
+## PV-7 — Bug (filed 2026-12-23 as KS-1430)
+
+**Summary:** `FT-PV7 — Fund Setup tab: Business Address has no address completion and loses line breaks`
+
+```markdown
+**Severity: Medium.** Users can't complete an address on v2, and saved addresses are hard to read.
+
+## Problem
+
+In v1, Business Address is a multi-line box with a "Perform address completion" button. v2 has a single-line box and no button, on both the Private and Public tabs. Addresses saved on several lines run together on v2.
+
+### Steps
+
+1. v1: open GSP 6.0 (fund 382220288) → Fund Setup. Type `1600 Amphitheatre Pkwy` in Business Address and click the yellow button. The field changes to "1600 Amphitheatre Parkway, Mountain View, CA 94043-1351, USA", with the message "The address is complete".
+2. v2 lab: same fund, same text. There is no button, and no suggestions appear.
+3. Open Coalesce Fund II (fund 361744384). v1 shows each address line on its own line. v2 shows "36th FloorNew York, NY 10158United States of America".
+
+### Expected
+
+- [ ] Business Address has the address completion button on Private and Public, as in v1
+- [ ] The button completes the address and shows v1's message
+- [ ] A saved multi-line address keeps its line breaks on screen
+- [ ] The button is disabled when Business Address is locked (Memo, RFA)
+
+### Environment
+
+v2 aloha-v2.lab.gend.vn `main-LFB2ESHE.js` · v1 workbench-app sandbox · funds 382220288, 361744384, Public 386570240 · 2026-12-23 · form only, no Save
+
+### Relates to
+
+KS-760 · KS-1350
+
+### Parent
+
+KS-1343
+```
+
+**Note:** KS-760, which specified the button, has status VOID, but the button works on the v1 sandbox today.
+
+## C3 — Replacement for comment 21747 on KS-1350 (posted 2026-12-23, with KS-1430 and the doc name filled in)
+
+```markdown
+**Private Fund tab UI rules, v1 sandbox vs v2 lab, corrected 2026-12-23 (no Save, v2 `main-LFB2ESHE.js`).** Nine Private funds compared across Pre-One Pager, One Pager, Memo, RFA, Back Burner, Turned Down, Exited and Zero Balance. Fields, required marks and locks match v1, with these gaps:
+
+* Business Address has no address completion and loses line breaks: <PV-7>.
+* Custom Risk Benchmark default row missing: same as Q3 / KS-1326.
+* Back Burner / Turned Down inline instead of a popup: same PO question as KS-1348.
+
+**Correction:** the 2026-12-16 version said v1 locks Lowest Level and Tracking Error on Private at every stage. That was a test error. Private follows the same rules as Public, so no PO decision is needed.
+
+**PO question:** 36 Private funds are saved with the group "Buyout and Growth Equity" as Lowest Level. v1 shows L2 = Buyout and Tracking Error 14. v2 shows L2 = Buyout and Growth Equity and a blank Tracking Error. Which should v2 show?
+
+Fixed since 2026-12-16: KS-1364, KS-1355. Not covered: Save.
 ```
